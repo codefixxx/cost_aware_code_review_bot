@@ -1,0 +1,24 @@
+policy_version: "routing-v1"
+thresholds:
+  max_small_changed_lines: 100
+  max_small_files: 3
+  max_pr_diff_lines: 1500
+  max_pr_files: 25
+
+high_risk_path_patterns:
+  - "auth"
+  - "security"
+  - "permission"
+  - "rbac"
+  - "payment"
+  - "billing"
+  - "migration"
+  - "crypto"
+  - "secret"
+  - "token"
+  - "session"
+
+low_risk_extensions:
+  - ".md"
+  - ".txt"
+  - ".rst"

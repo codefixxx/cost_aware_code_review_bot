@@ -1,0 +1,27 @@
+version: "models-v1"
+provider: "groq"
+allowed_model_ids:
+  - "openai/gpt-oss-20b"
+  - "openai/gpt-oss-120b"
+
+tiers:
+  small:
+    model_id: "openai/gpt-oss-20b"
+    max_output_tokens: 4096
+    timeout_seconds: 30.0
+    limits:
+      requests_per_minute: 10
+      requests_per_day: 100
+      tokens_per_minute: 8000
+      tokens_per_day: 200000
+      context_window: 131072
+  large:
+    model_id: "openai/gpt-oss-120b"
+    max_output_tokens: 4096
+    timeout_seconds: 45.0
+    limits:
+      requests_per_minute: 10
+      requests_per_day: 100
+      tokens_per_minute: 8000
+      tokens_per_day: 200000
+      context_window: 131072
