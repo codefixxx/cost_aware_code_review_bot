@@ -18,6 +18,26 @@ high_risk_path_patterns:
   - "token"
   - "session"
 
+high_risk_content_patterns:
+  - "jwt"
+  - "bcrypt"
+  - "argon2"
+  - "hmac"
+  - "oauth"
+  - "password"
+  - "api_key"
+  - "verify_signature"
+  - "eval("
+  - "exec("
+  - "subprocess."
+  - "pickle.loads"
+  - "cursor.execute"
+  - "COMMIT"
+  - "ROLLBACK"
+  - "asyncio.Lock"
+  - "threading."
+  - "Semaphore"
+
 low_risk_extensions:
   - ".md"
   - ".txt"

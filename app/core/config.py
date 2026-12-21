@@ -75,6 +75,7 @@ class RoutingConfig(BaseModel):
     policy_version: str = Field(min_length=1)
     thresholds: RoutingThresholds
     high_risk_path_patterns: list[str] = Field(default_factory=list)
+    high_risk_content_patterns: list[str] = Field(default_factory=list)
     low_risk_extensions: list[str] = Field(default_factory=list)
 
 
