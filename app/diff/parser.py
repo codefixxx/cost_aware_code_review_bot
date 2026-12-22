@@ -62,17 +62,21 @@ def compute_patch_hash(path: str, patch: str | None) -> str | None:
     return hashlib.sha256(payload).hexdigest()
 
 
-def parse_patch_lines(patch: str) -> tuple[int, int, set[int]]:
-    """Extract additions, deletions, and new-file changed line numbers from a unified patch."""
+def parse_patch_lines(patch: str) -> tuple[int, int, set[int], set[int], set[int]]:
+    """Extract additions, deletions, added lines, hunk lines, and deleted old-file lines."""
     additions = 0
     deletions = 0
     changed_lines: set[int] = set()
+    hunk_lines: set[int] = set()
+    deleted_lines: set[int] = set()
+    old_line = 0
     new_line = 0
     in_hunk = False
 
     for line in patch.splitlines():
         hunk_match = _HUNK_HEADER_RE.match(line)
         if hunk_match:
+            old_line = int(hunk_match.group(1))
             new_line = int(hunk_match.group(3))
             in_hunk = True
             continue
@@ -83,15 +87,20 @@ def parse_patch_lines(patch: str) -> tuple[int, int, set[int]]:
         if line.startswith("+") and not line.startswith("+++"):
             additions += 1
             changed_lines.add(new_line)
+            hunk_lines.add(new_line)
             new_line += 1
         elif line.startswith("-") and not line.startswith("---"):
             deletions += 1
+            deleted_lines.add(old_line)
+            old_line += 1
         elif line.startswith(" "):
+            hunk_lines.add(new_line)
+            old_line += 1
             new_line += 1
         elif line.startswith("\\ No newline at end of file"):
             continue
 
-    return additions, deletions, changed_lines
+    return additions, deletions, changed_lines, hunk_lines, deleted_lines
 
 
 def _split_git_diff_blocks(diff_text: str) -> list[list[str]]:
@@ -146,12 +155,15 @@ def _parse_single_diff_block(lines: list[str]) -> ChangedFile:
         previous_path = old_path
 
     patch = "\n".join(hunk_lines) if hunk_lines else None
-    additions, deletions, changed_lines = (
-        parse_patch_lines(patch) if (patch is not None and not is_binary) else (0, 0, set())
+    additions, deletions, changed_lines, visible_hunk_lines, deleted_lines = (
+        parse_patch_lines(patch)
+        if (patch is not None and not is_binary)
+        else (0, 0, set(), set(), set())
     )
 
     if change_type == FileChangeType.DELETED:
         changed_lines = set()
+        visible_hunk_lines = set()
 
     filtered = is_filtered_path(new_path)
     skip_reason: str | None = None
@@ -172,6 +184,8 @@ def _parse_single_diff_block(lines: list[str]) -> ChangedFile:
         deletions=deletions,
         patch=patch,
         changed_lines=changed_lines,
+        hunk_lines=visible_hunk_lines,
+        deleted_lines=deleted_lines,
         content_hash=compute_patch_hash(new_path, patch),
         is_binary=is_binary,
         is_filtered=filtered,

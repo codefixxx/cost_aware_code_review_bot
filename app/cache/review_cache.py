@@ -6,6 +6,7 @@ from redis.exceptions import RedisError
 
 from app.cache.protocol import RedisClientProtocol
 from app.domain.models import CacheStatus, ReviewFinding, ReviewStatus
+from app.reviewer.validator import UnanchoredFinding
 
 _CACHEABLE_STATUSES = frozenset({ReviewStatus.COMPLETED, ReviewStatus.NO_ISSUES})
 
@@ -30,6 +31,7 @@ class CachedReviewEntry(BaseModel):
     summary: str
     review_status: ReviewStatus
     valid_findings: list[ReviewFinding] = Field(default_factory=list)
+    unanchored_findings: list[UnanchoredFinding] = Field(default_factory=list)
     model_id: str
     actual_model: str
     provider: str

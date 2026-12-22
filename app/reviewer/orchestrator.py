@@ -1,0 +1,294 @@
+import hashlib
+import json
+import time
+
+from pydantic import BaseModel, Field
+
+from app.cache.rate_limiter import RateLimitCoordinator
+from app.cache.review_cache import (
+    CachedReviewEntry,
+    ReviewCache,
+    ReviewCacheKeyInputs,
+)
+from app.core.config import ModelsConfig, PricingConfig, RoutingConfig
+from app.diff.parser import DiffLimits, PreparedDiff, prepare_diff_for_review
+from app.domain.models import (
+    CacheStatus,
+    ModelTier,
+    PullRequestDiff,
+    ReviewFinding,
+    ReviewStatus,
+    RoutingDecision,
+    TokenUsage,
+)
+from app.integrations.llm.base import LLMProvider
+from app.integrations.llm.errors import (
+    LLMMalformedResponseError,
+    LLMModelUnavailableError,
+    LLMProviderError,
+    LLMQuotaExhaustedError,
+    LLMRateLimitError,
+    LLMTransientError,
+)
+from app.reviewer.cost import CostBreakdown, calculate_cost
+from app.reviewer.prompts import (
+    PROMPT_VERSION,
+    SCHEMA_VERSION,
+    build_system_prompt,
+    build_user_prompt,
+)
+from app.reviewer.validator import (
+    InvalidReviewOutputError,
+    RejectedFinding,
+    UnanchoredFinding,
+    validate_llm_review_output,
+)
+from app.routing.router import route_pull_request
+
+
+class ReviewExecutionResult(BaseModel):
+    """Complete outcome of executing the PR review pipeline."""
+
+    review_status: ReviewStatus
+    summary: str
+    valid_findings: list[ReviewFinding] = Field(default_factory=list)
+    unanchored_findings: list[UnanchoredFinding] = Field(default_factory=list)
+    rejected_findings: list[RejectedFinding] = Field(default_factory=list)
+    routing_decision: RoutingDecision
+    cache_status: CacheStatus
+    provider: str
+    requested_model: str
+    actual_model: str | None = None
+    usage: TokenUsage = Field(default_factory=TokenUsage)
+    cost: CostBreakdown
+    latency_ms: int = 0
+    failure_reason: str | None = None
+    skipped_files: dict[str, str] = Field(default_factory=dict)
+
+
+def _hash_text(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def _map_provider_error(exc: LLMProviderError) -> str:
+    if isinstance(exc, LLMQuotaExhaustedError):
+        return "QUOTA_EXHAUSTED"
+    if isinstance(exc, LLMRateLimitError):
+        return "RATE_LIMITED"
+    if isinstance(exc, LLMModelUnavailableError):
+        return "PROVIDER_UNAVAILABLE"
+    if isinstance(exc, LLMMalformedResponseError):
+        return "INVALID_OUTPUT"
+    if isinstance(exc, LLMTransientError):
+        return "PROVIDER_TRANSIENT_ERROR"
+    return "PROVIDER_ERROR"
+
+
+class ReviewOrchestrator:
+    """Coordinates diff prep, routing, caching, rate limiting, LLM call, and validation."""
+
+    def __init__(
+        self,
+        *,
+        provider: LLMProvider,
+        models_cfg: ModelsConfig,
+        routing_cfg: RoutingConfig,
+        pricing_cfg: PricingConfig,
+        cache: ReviewCache | None = None,
+        rate_limiter: RateLimitCoordinator | None = None,
+        diff_limits: DiffLimits | None = None,
+    ) -> None:
+        self._provider = provider
+        self._models_cfg = models_cfg
+        self._routing_cfg = routing_cfg
+        self._pricing_cfg = pricing_cfg
+        self._cache = cache
+        self._rate_limiter = rate_limiter
+        self._diff_limits = diff_limits
+
+    def _build_cache_inputs(
+        self,
+        pr_diff: PullRequestDiff,
+        prepared: PreparedDiff,
+        decision: RoutingDecision,
+    ) -> ReviewCacheKeyInputs:
+        patch_payload = json.dumps(
+            [(f.path, f.content_hash or "") for f in prepared.included_files],
+            sort_keys=True,
+        )
+        context_payload = f"{pr_diff.base_sha or ''}:{pr_diff.head_sha or ''}"
+        model_cfg_payload = self._models_cfg.model_dump_json()
+        routing_cfg_payload = self._routing_cfg.model_dump_json()
+
+        return ReviewCacheKeyInputs(
+            repository_id=pr_diff.repository,
+            patch_hash=_hash_text(patch_payload),
+            context_hash=_hash_text(context_payload),
+            prompt_version=PROMPT_VERSION,
+            model_id=decision.model_id,
+            model_config_hash=_hash_text(model_cfg_payload),
+            schema_version=SCHEMA_VERSION,
+            routing_config_hash=_hash_text(routing_cfg_payload),
+        )
+
+    async def review_pr(self, pr_diff: PullRequestDiff) -> ReviewExecutionResult:
+        """Run the end-to-end PR review pipeline without publishing to GitHub."""
+        start = time.perf_counter()
+        prepared = prepare_diff_for_review(pr_diff, limits=self._diff_limits)
+        decision = route_pull_request(pr_diff, self._routing_cfg, self._models_cfg)
+        profile = (
+            self._models_cfg.tiers.large
+            if decision.tier == ModelTier.LARGE
+            else self._models_cfg.tiers.small
+        )
+
+        if not prepared.included_files:
+            status = ReviewStatus.PARTIAL if prepared.is_partial else ReviewStatus.NO_ISSUES
+            return ReviewExecutionResult(
+                review_status=status,
+                summary="No reviewable files in diff.",
+                routing_decision=decision,
+                cache_status=CacheStatus.BYPASS,
+                provider=self._models_cfg.provider,
+                requested_model=decision.model_id,
+                cost=calculate_cost(decision.model_id, TokenUsage(), self._pricing_cfg),
+                latency_ms=int((time.perf_counter() - start) * 1000),
+                skipped_files=prepared.skipped_files,
+            )
+
+        cache_inputs = self._build_cache_inputs(pr_diff, prepared, decision)
+        cache_status = CacheStatus.BYPASS
+        if self._cache is not None and not prepared.is_partial:
+            cache_status, cached_entry = self._cache.get(cache_inputs)
+            if cache_status == CacheStatus.HIT and cached_entry is not None:
+                usage = TokenUsage(
+                    input_tokens=cached_entry.input_tokens,
+                    output_tokens=cached_entry.output_tokens,
+                )
+                return ReviewExecutionResult(
+                    review_status=cached_entry.review_status,
+                    summary=cached_entry.summary,
+                    valid_findings=cached_entry.valid_findings,
+                    unanchored_findings=cached_entry.unanchored_findings,
+                    routing_decision=decision,
+                    cache_status=CacheStatus.HIT,
+                    provider=cached_entry.provider,
+                    requested_model=decision.model_id,
+                    actual_model=cached_entry.actual_model,
+                    usage=usage,
+                    cost=calculate_cost(decision.model_id, usage, self._pricing_cfg),
+                    latency_ms=int((time.perf_counter() - start) * 1000),
+                    skipped_files=prepared.skipped_files,
+                )
+
+        system_prompt = build_system_prompt()
+        user_prompt = build_user_prompt(pr_diff, prepared)
+
+        if self._rate_limiter is not None:
+            estimated_tokens = max(1, (len(system_prompt) + len(user_prompt)) // 4)
+            rl_decision = self._rate_limiter.check_and_consume(
+                decision.model_id,
+                profile.limits,
+                estimated_tokens=estimated_tokens,
+            )
+            if not rl_decision.allowed:
+                reason = "QUOTA_EXHAUSTED" if rl_decision.quota_exhausted else "RATE_LIMITED"
+                return ReviewExecutionResult(
+                    review_status=ReviewStatus.FAILED,
+                    summary=f"Blocked by rate limiter: {rl_decision.reason}",
+                    routing_decision=decision,
+                    cache_status=cache_status,
+                    provider=self._models_cfg.provider,
+                    requested_model=decision.model_id,
+                    cost=calculate_cost(decision.model_id, TokenUsage(), self._pricing_cfg),
+                    latency_ms=int((time.perf_counter() - start) * 1000),
+                    failure_reason=reason,
+                    skipped_files=prepared.skipped_files,
+                )
+
+        try:
+            llm_resp = await self._provider.generate(
+                model=decision.model_id,
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                max_output_tokens=profile.max_output_tokens,
+                timeout_seconds=profile.timeout_seconds,
+            )
+        except LLMProviderError as exc:
+            return ReviewExecutionResult(
+                review_status=ReviewStatus.FAILED,
+                summary=f"Provider failure: {exc}",
+                routing_decision=decision,
+                cache_status=cache_status,
+                provider=self._models_cfg.provider,
+                requested_model=decision.model_id,
+                cost=calculate_cost(decision.model_id, TokenUsage(), self._pricing_cfg),
+                latency_ms=int((time.perf_counter() - start) * 1000),
+                failure_reason=_map_provider_error(exc),
+                skipped_files=prepared.skipped_files,
+            )
+
+        try:
+            validated = validate_llm_review_output(llm_resp.content, pr_diff)
+        except InvalidReviewOutputError as exc:
+            return ReviewExecutionResult(
+                review_status=ReviewStatus.FAILED,
+                summary=f"Invalid structured output: {exc}",
+                routing_decision=decision,
+                cache_status=cache_status,
+                provider=llm_resp.provider,
+                requested_model=llm_resp.requested_model,
+                actual_model=llm_resp.actual_model,
+                usage=llm_resp.usage,
+                cost=calculate_cost(
+                    decision.model_id,
+                    llm_resp.usage,
+                    self._pricing_cfg,
+                    provider_cost_usd=llm_resp.provider_cost_usd,
+                ),
+                latency_ms=int((time.perf_counter() - start) * 1000),
+                failure_reason="INVALID_OUTPUT",
+                skipped_files=prepared.skipped_files,
+            )
+
+        final_status = ReviewStatus.PARTIAL if prepared.is_partial else validated.review_status
+        if self._cache is not None and final_status in {
+            ReviewStatus.COMPLETED,
+            ReviewStatus.NO_ISSUES,
+        }:
+            self._cache.set(
+                cache_inputs,
+                CachedReviewEntry(
+                    summary=validated.summary,
+                    review_status=final_status,
+                    valid_findings=validated.valid_findings,
+                    unanchored_findings=validated.unanchored_findings,
+                    model_id=decision.model_id,
+                    actual_model=llm_resp.actual_model,
+                    provider=llm_resp.provider,
+                    input_tokens=llm_resp.usage.input_tokens,
+                    output_tokens=llm_resp.usage.output_tokens,
+                ),
+            )
+
+        return ReviewExecutionResult(
+            review_status=final_status,
+            summary=validated.summary,
+            valid_findings=validated.valid_findings,
+            unanchored_findings=validated.unanchored_findings,
+            rejected_findings=validated.rejected_findings,
+            routing_decision=decision,
+            cache_status=cache_status,
+            provider=llm_resp.provider,
+            requested_model=llm_resp.requested_model,
+            actual_model=llm_resp.actual_model,
+            usage=llm_resp.usage,
+            cost=calculate_cost(
+                decision.model_id,
+                llm_resp.usage,
+                self._pricing_cfg,
+                provider_cost_usd=llm_resp.provider_cost_usd,
+            ),
+            latency_ms=int((time.perf_counter() - start) * 1000),
+            skipped_files=prepared.skipped_files,
+        )

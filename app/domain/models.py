@@ -77,12 +77,28 @@ class FileChangeType(StrEnum):
     RENAMED = "RENAMED"
 
 
+class FindingStatus(StrEnum):
+    """Validation and anchoring outcome for a review finding."""
+
+    VALID = "VALID"
+    UNANCHORED = "UNANCHORED"
+    REJECTED = "REJECTED"
+
+
+class LineSide(StrEnum):
+    """Diff side for a finding's line numbers (mirrors GitHub LEFT/RIGHT)."""
+
+    RIGHT = "RIGHT"
+    LEFT = "LEFT"
+
+
 class ReviewFinding(BaseModel):
     """A single structured code review finding produced by an LLM."""
 
     file_path: str = Field(min_length=1, max_length=512)
     start_line: int = Field(ge=1)
     end_line: int = Field(ge=1)
+    line_side: LineSide = LineSide.RIGHT
     severity: Severity
     category: Category
     title: str = Field(min_length=1, max_length=200)
@@ -121,6 +137,8 @@ class ChangedFile(BaseModel):
     deletions: int = Field(ge=0)
     patch: str | None = None
     changed_lines: set[int] = Field(default_factory=set)
+    hunk_lines: set[int] = Field(default_factory=set)
+    deleted_lines: set[int] = Field(default_factory=set)
     content_hash: str | None = None
     is_binary: bool = False
     is_filtered: bool = False
