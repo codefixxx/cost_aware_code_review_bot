@@ -95,6 +95,8 @@ Binary files /dev/null and b/assets/logo.png differ
     assert deleted.change_type == FileChangeType.DELETED
     assert deleted.skip_reason == "deleted_file"
     assert deleted.changed_lines == set()
+    assert deleted.hunk_lines == set()
+    assert deleted.deleted_lines == {1, 2}
 
     assert binary.is_binary is True
     assert binary.skip_reason == "binary_file"
@@ -202,3 +204,26 @@ def test_content_hash_is_deterministic_and_sensitive_to_patch_changes() -> None:
 def test_empty_diff_raises_value_error() -> None:
     with pytest.raises(ValueError, match="empty"):
         parse_unified_diff("   \n  ", repository="org/repo")
+
+
+def test_parse_multiple_hunks_and_deletion_only_hunk() -> None:
+    diff_text = """diff --git a/src/service.py b/src/service.py
+index 111..222 100644
+--- a/src/service.py
++++ b/src/service.py
+@@ -5,3 +5,4 @@ def first():
+     a = 1
++    b = 2
+     return a
+@@ -20,3 +21,0 @@ def removed_guard():
+-    if not user.is_admin:
+-        raise PermissionError()
+-    audit_log()
+"""
+    pr_diff = parse_unified_diff(diff_text, repository="org/repo")
+    svc = pr_diff.files[0]
+    assert svc.changed_lines == {6}
+    assert svc.hunk_lines == {5, 6, 7}
+    assert svc.deleted_lines == {20, 21, 22}
+    assert svc.additions == 1
+    assert svc.deletions == 3

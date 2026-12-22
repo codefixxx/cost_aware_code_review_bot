@@ -40,6 +40,7 @@ from app.reviewer.prompts import (
 from app.reviewer.validator import (
     InvalidReviewOutputError,
     RejectedFinding,
+    UnanchoredFinding,
     validate_llm_review_output,
 )
 from app.routing.router import route_pull_request
@@ -51,6 +52,7 @@ class ReviewExecutionResult(BaseModel):
     review_status: ReviewStatus
     summary: str
     valid_findings: list[ReviewFinding] = Field(default_factory=list)
+    unanchored_findings: list[UnanchoredFinding] = Field(default_factory=list)
     rejected_findings: list[RejectedFinding] = Field(default_factory=list)
     routing_decision: RoutingDecision
     cache_status: CacheStatus
@@ -167,6 +169,7 @@ class ReviewOrchestrator:
                     review_status=cached_entry.review_status,
                     summary=cached_entry.summary,
                     valid_findings=cached_entry.valid_findings,
+                    unanchored_findings=cached_entry.unanchored_findings,
                     routing_decision=decision,
                     cache_status=CacheStatus.HIT,
                     provider=cached_entry.provider,
@@ -259,6 +262,7 @@ class ReviewOrchestrator:
                     summary=validated.summary,
                     review_status=final_status,
                     valid_findings=validated.valid_findings,
+                    unanchored_findings=validated.unanchored_findings,
                     model_id=decision.model_id,
                     actual_model=llm_resp.actual_model,
                     provider=llm_resp.provider,
@@ -271,6 +275,7 @@ class ReviewOrchestrator:
             review_status=final_status,
             summary=validated.summary,
             valid_findings=validated.valid_findings,
+            unanchored_findings=validated.unanchored_findings,
             rejected_findings=validated.rejected_findings,
             routing_decision=decision,
             cache_status=cache_status,

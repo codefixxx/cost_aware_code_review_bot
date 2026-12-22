@@ -77,6 +77,14 @@ class FileChangeType(StrEnum):
     RENAMED = "RENAMED"
 
 
+class FindingStatus(StrEnum):
+    """Validation and anchoring outcome for a review finding."""
+
+    VALID = "VALID"
+    UNANCHORED = "UNANCHORED"
+    REJECTED = "REJECTED"
+
+
 class ReviewFinding(BaseModel):
     """A single structured code review finding produced by an LLM."""
 
@@ -122,6 +130,7 @@ class ChangedFile(BaseModel):
     patch: str | None = None
     changed_lines: set[int] = Field(default_factory=set)
     hunk_lines: set[int] = Field(default_factory=set)
+    deleted_lines: set[int] = Field(default_factory=set)
     content_hash: str | None = None
     is_binary: bool = False
     is_filtered: bool = False
