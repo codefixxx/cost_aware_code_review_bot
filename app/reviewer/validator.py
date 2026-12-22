@@ -63,8 +63,8 @@ def validate_llm_review_output(
             f"LLM output failed ReviewEnvelope schema validation: {exc}"
         ) from exc
 
-    file_changed_lines = {
-        _normalize_path(f.path): f.changed_lines
+    file_allowed_lines = {
+        _normalize_path(f.path): (f.hunk_lines or f.changed_lines)
         for f in pr_diff.files
         if f.skip_reason is None
     }
@@ -74,7 +74,7 @@ def validate_llm_review_output(
 
     for finding in envelope.findings:
         norm_path = _normalize_path(finding.file_path)
-        if norm_path not in file_changed_lines:
+        if norm_path not in file_allowed_lines:
             rejected_findings.append(
                 RejectedFinding(
                     finding=finding,
@@ -84,7 +84,7 @@ def validate_llm_review_output(
             )
             continue
 
-        allowed_lines = file_changed_lines[norm_path]
+        allowed_lines = file_allowed_lines[norm_path]
         overlaps = any(
             line in allowed_lines for line in range(finding.start_line, finding.end_line + 1)
         )
@@ -95,7 +95,7 @@ def validate_llm_review_output(
                     validation_status="INVALID_LINE",
                     reason=(
                         f"Lines {finding.start_line}-{finding.end_line} do not overlap "
-                        f"changed lines in '{norm_path}'."
+                        f"diff hunk lines in '{norm_path}'."
                     ),
                 )
             )

@@ -23,6 +23,7 @@ def _sample_pr_diff() -> PullRequestDiff:
                 deletions=1,
                 patch="@@ -10,2 +10,4 @@\n+x = 1",
                 changed_lines={11, 12, 13},
+                hunk_lines={10, 11, 12, 13},
             )
         ],
         additions=3,
@@ -107,11 +108,20 @@ def test_hallucinated_file_path_is_rejected_and_not_in_valid_findings() -> None:
     assert result.rejected_findings[0].validation_status == "INVALID_PATH"
 
 
-def test_out_of_diff_line_number_is_rejected_and_not_in_valid_findings() -> None:
+def test_context_line_inside_hunk_is_accepted_while_outside_hunk_is_rejected() -> None:
     payload = json.dumps(
         {
-            "summary": "Out-of-diff line.",
+            "summary": "Context line and out-of-diff line.",
             "findings": [
+                {
+                    "file_path": "src/calc.py",
+                    "start_line": 10,
+                    "end_line": 10,
+                    "severity": "HIGH",
+                    "category": "RUNTIME",
+                    "title": "Exposed bug on context line",
+                    "description": "Line 10 is a context line inside the diff hunk.",
+                },
                 {
                     "file_path": "src/calc.py",
                     "start_line": 99,
@@ -119,13 +129,14 @@ def test_out_of_diff_line_number_is_rejected_and_not_in_valid_findings() -> None
                     "severity": "LOW",
                     "category": "LOGIC",
                     "title": "Unchanged line",
-                    "description": "Line 99 was not modified in this PR.",
-                }
+                    "description": "Line 99 is completely outside the diff hunk.",
+                },
             ],
             "review_status": "COMPLETED",
         }
     )
     result = validate_llm_review_output(payload, _sample_pr_diff())
-    assert len(result.valid_findings) == 0
+    assert len(result.valid_findings) == 1
+    assert result.valid_findings[0].start_line == 10
     assert len(result.rejected_findings) == 1
     assert result.rejected_findings[0].validation_status == "INVALID_LINE"

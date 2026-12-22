@@ -50,6 +50,7 @@ def test_parse_unified_diff_extracts_files_counts_and_changed_lines() -> None:
     assert calc.deletions == 1
     # Lines 10, 11 are context; line 12 was deleted; lines 12 and 13 are added in new file
     assert calc.changed_lines == {12, 13}
+    assert calc.hunk_lines == {10, 11, 12, 13}
     assert calc.content_hash is not None and len(calc.content_hash) == 64
 
     helper = pr_diff.files[1]

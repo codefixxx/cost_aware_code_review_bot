@@ -121,6 +121,7 @@ class ChangedFile(BaseModel):
     deletions: int = Field(ge=0)
     patch: str | None = None
     changed_lines: set[int] = Field(default_factory=set)
+    hunk_lines: set[int] = Field(default_factory=set)
     content_hash: str | None = None
     is_binary: bool = False
     is_filtered: bool = False
