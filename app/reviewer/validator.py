@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, ValidationError
 from app.domain.models import (
     FileChangeType,
     FindingStatus,
+    LineSide,
     PullRequestDiff,
     ReviewEnvelope,
     ReviewFinding,
@@ -25,6 +26,7 @@ class UnanchoredFinding(BaseModel):
 
     finding: ReviewFinding
     status: FindingStatus = FindingStatus.UNANCHORED
+    unanchored_reason: Literal["DELETED_FILE", "DELETED_CODE"]
     reason: str
 
 
@@ -109,6 +111,38 @@ def validate_llm_review_output(
             continue
 
         line_range = range(finding.start_line, finding.end_line + 1)
+        unanchored_kind: Literal["DELETED_FILE", "DELETED_CODE"] = (
+            "DELETED_FILE"
+            if target_file.change_type == FileChangeType.DELETED
+            else "DELETED_CODE"
+        )
+
+        if finding.line_side == LineSide.LEFT:
+            if any(line in target_file.deleted_lines for line in line_range):
+                unanchored_findings.append(
+                    UnanchoredFinding(
+                        finding=finding.model_copy(update={"file_path": norm_path}),
+                        unanchored_reason=unanchored_kind,
+                        reason=(
+                            f"Finding references deleted code (LEFT lines "
+                            f"{finding.start_line}-{finding.end_line}) in '{norm_path}' "
+                            "which has no new-file inline location; include in PR summary."
+                        ),
+                    )
+                )
+            else:
+                rejected_findings.append(
+                    RejectedFinding(
+                        finding=finding,
+                        validation_status="INVALID_LINE",
+                        reason=(
+                            f"LEFT lines {finding.start_line}-{finding.end_line} do not overlap "
+                            f"deleted lines in '{norm_path}'."
+                        ),
+                    )
+                )
+            continue
+
         allowed_hunk_lines = (
             (target_file.hunk_lines or target_file.changed_lines)
             if target_file.change_type != FileChangeType.DELETED
@@ -118,26 +152,13 @@ def validate_llm_review_output(
             valid_findings.append(finding.model_copy(update={"file_path": norm_path}))
             continue
 
-        if any(line in target_file.deleted_lines for line in line_range):
-            unanchored_findings.append(
-                UnanchoredFinding(
-                    finding=finding.model_copy(update={"file_path": norm_path}),
-                    reason=(
-                        f"Finding references deleted code (old lines "
-                        f"{finding.start_line}-{finding.end_line}) in '{norm_path}' "
-                        "which has no new-file inline location; include in PR summary."
-                    ),
-                )
-            )
-            continue
-
         rejected_findings.append(
             RejectedFinding(
                 finding=finding,
                 validation_status="INVALID_LINE",
                 reason=(
-                    f"Lines {finding.start_line}-{finding.end_line} do not overlap "
-                    f"diff hunk or deleted lines in '{norm_path}'."
+                    f"RIGHT lines {finding.start_line}-{finding.end_line} do not overlap "
+                    f"diff hunk lines in '{norm_path}'."
                 ),
             )
         )

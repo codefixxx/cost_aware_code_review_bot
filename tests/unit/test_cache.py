@@ -16,7 +16,15 @@ from app.cache.review_cache import (
     build_review_cache_key,
 )
 from app.core.config import ModelLimits
-from app.domain.models import CacheStatus, ReviewStatus
+from app.domain.models import (
+    CacheStatus,
+    Category,
+    LineSide,
+    ReviewFinding,
+    ReviewStatus,
+    Severity,
+)
+from app.reviewer.validator import UnanchoredFinding
 
 
 class FakeRedis:
@@ -128,6 +136,55 @@ def test_cache_hit_on_identical_inputs() -> None:
     assert status == CacheStatus.HIT
     assert entry is not None
     assert entry.summary == "Clean PR."
+
+
+def test_cache_roundtrip_preserves_line_side_and_unanchored_findings() -> None:
+    redis = FakeRedis()
+    cache = ReviewCache(redis, ttl_seconds=3600)
+    inputs = _base_key_inputs()
+    valid_finding = ReviewFinding(
+        file_path="src/a.py",
+        start_line=10,
+        end_line=10,
+        line_side=LineSide.RIGHT,
+        severity=Severity.MEDIUM,
+        category=Category.LOGIC,
+        title="Valid finding",
+        description="On right side.",
+    )
+    unanchored = UnanchoredFinding(
+        finding=ReviewFinding(
+            file_path="src/a.py",
+            start_line=10,
+            end_line=10,
+            line_side=LineSide.LEFT,
+            severity=Severity.HIGH,
+            category=Category.SECURITY,
+            title="Deleted check",
+            description="On left side.",
+        ),
+        unanchored_reason="DELETED_CODE",
+        reason="References deleted code.",
+    )
+    entry = CachedReviewEntry(
+        summary="Mixed findings.",
+        review_status=ReviewStatus.COMPLETED,
+        valid_findings=[valid_finding],
+        unanchored_findings=[unanchored],
+        model_id="openai/gpt-oss-20b",
+        actual_model="openai/gpt-oss-20b",
+        provider="mock",
+        input_tokens=100,
+        output_tokens=20,
+    )
+    assert cache.set(inputs, entry) is True
+    status, loaded = cache.get(inputs)
+    assert status == CacheStatus.HIT
+    assert loaded is not None
+    assert loaded.valid_findings[0].line_side == LineSide.RIGHT
+    assert len(loaded.unanchored_findings) == 1
+    assert loaded.unanchored_findings[0].finding.line_side == LineSide.LEFT
+    assert loaded.unanchored_findings[0].unanchored_reason == "DELETED_CODE"
 
 
 @pytest.mark.parametrize(

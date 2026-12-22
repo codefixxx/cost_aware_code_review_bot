@@ -6,6 +6,7 @@ from app.domain.models import (
     ChangedFile,
     FileChangeType,
     FindingStatus,
+    LineSide,
     PullRequestDiff,
     ReviewStatus,
 )
@@ -188,6 +189,7 @@ def test_deleted_code_finding_is_preserved_as_unanchored() -> None:
                     "file_path": "src/auth.py",
                     "start_line": 20,
                     "end_line": 21,
+                    "line_side": "LEFT",
                     "severity": "CRITICAL",
                     "category": "SECURITY",
                     "title": "Admin check removed",
@@ -197,6 +199,7 @@ def test_deleted_code_finding_is_preserved_as_unanchored() -> None:
                     "file_path": "src/old_guard.py",
                     "start_line": 5,
                     "end_line": 5,
+                    "line_side": "LEFT",
                     "severity": "HIGH",
                     "category": "SECURITY",
                     "title": "Deleted token verification",
@@ -204,12 +207,24 @@ def test_deleted_code_finding_is_preserved_as_unanchored() -> None:
                 },
                 {
                     "file_path": "src/auth.py",
-                    "start_line": 999,
-                    "end_line": 999,
+                    "start_line": 20,
+                    "end_line": 21,
+                    "line_side": "RIGHT",
+                    "severity": "MEDIUM",
+                    "category": "LOGIC",
+                    "title": "RIGHT on deleted-only line",
+                    "description": "RIGHT-side finding must not fall back to deleted_lines.",
+                },
+                {
+                    "file_path": "src/old_guard.py",
+                    "start_line": 5,
+                    "end_line": 5,
                     "severity": "LOW",
                     "category": "LOGIC",
-                    "title": "Arbitrary out-of-hunk line",
-                    "description": "Should still be rejected.",
+                    "title": "Missing line_side on deleted file",
+                    "description": (
+                        "Defaults to RIGHT and is rejected since no new-file lines exist."
+                    ),
                 },
             ],
             "review_status": "COMPLETED",
@@ -219,7 +234,80 @@ def test_deleted_code_finding_is_preserved_as_unanchored() -> None:
     assert len(result.valid_findings) == 0
     assert len(result.unanchored_findings) == 2
     assert all(f.status == FindingStatus.UNANCHORED for f in result.unanchored_findings)
+    assert result.unanchored_findings[0].unanchored_reason == "DELETED_CODE"
+    assert result.unanchored_findings[1].unanchored_reason == "DELETED_FILE"
     assert "deleted" in result.unanchored_findings[0].reason.lower()
+    assert len(result.rejected_findings) == 2
+    assert all(r.status == FindingStatus.REJECTED for r in result.rejected_findings)
+    assert all(r.validation_status == "INVALID_LINE" for r in result.rejected_findings)
+
+
+def test_ambiguous_same_line_number_distinguishes_left_deleted_from_right_new() -> None:
+    pr_diff = PullRequestDiff(
+        repository="org/repo",
+        pr_number=12,
+        files=[
+            ChangedFile(
+                path="src/auth.py",
+                change_type=FileChangeType.MODIFIED,
+                additions=1,
+                deletions=1,
+                patch="@@ -10,2 +10,2 @@\n-old_check()\n+new_check()\n keep()",
+                changed_lines={10},
+                hunk_lines={10, 11},
+                deleted_lines={10},
+            )
+        ],
+        additions=1,
+        deletions=1,
+        files_changed=1,
+    )
+    payload = json.dumps(
+        {
+            "summary": "Collision on line 10.",
+            "findings": [
+                {
+                    "file_path": "src/auth.py",
+                    "start_line": 10,
+                    "end_line": 10,
+                    "line_side": "LEFT",
+                    "severity": "HIGH",
+                    "category": "SECURITY",
+                    "title": "Removed old_check",
+                    "description": "Deleting old_check on LEFT line 10 removes guard.",
+                },
+                {
+                    "file_path": "src/auth.py",
+                    "start_line": 10,
+                    "end_line": 10,
+                    "line_side": "RIGHT",
+                    "severity": "MEDIUM",
+                    "category": "LOGIC",
+                    "title": "Issue in new_check",
+                    "description": "new_check on RIGHT line 10 has edge case.",
+                },
+                {
+                    "file_path": "src/auth.py",
+                    "start_line": 11,
+                    "end_line": 11,
+                    "line_side": "LEFT",
+                    "severity": "LOW",
+                    "category": "LOGIC",
+                    "title": "Invalid LEFT line",
+                    "description": "Line 11 is in hunk_lines (RIGHT), not deleted_lines (LEFT).",
+                },
+            ],
+            "review_status": "COMPLETED",
+        }
+    )
+    result = validate_llm_review_output(payload, pr_diff)
+    assert len(result.valid_findings) == 1
+    assert result.valid_findings[0].line_side == LineSide.RIGHT
+    assert result.valid_findings[0].title == "Issue in new_check"
+
+    assert len(result.unanchored_findings) == 1
+    assert result.unanchored_findings[0].finding.line_side == LineSide.LEFT
+    assert result.unanchored_findings[0].unanchored_reason == "DELETED_CODE"
+
     assert len(result.rejected_findings) == 1
-    assert result.rejected_findings[0].status == FindingStatus.REJECTED
     assert result.rejected_findings[0].validation_status == "INVALID_LINE"

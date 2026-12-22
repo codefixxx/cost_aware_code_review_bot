@@ -85,12 +85,20 @@ class FindingStatus(StrEnum):
     REJECTED = "REJECTED"
 
 
+class LineSide(StrEnum):
+    """Diff side for a finding's line numbers (mirrors GitHub LEFT/RIGHT)."""
+
+    RIGHT = "RIGHT"
+    LEFT = "LEFT"
+
+
 class ReviewFinding(BaseModel):
     """A single structured code review finding produced by an LLM."""
 
     file_path: str = Field(min_length=1, max_length=512)
     start_line: int = Field(ge=1)
     end_line: int = Field(ge=1)
+    line_side: LineSide = LineSide.RIGHT
     severity: Severity
     category: Category
     title: str = Field(min_length=1, max_length=200)

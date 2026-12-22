@@ -1,7 +1,7 @@
 from app.diff.parser import PreparedDiff
 from app.domain.models import PullRequestDiff
 
-PROMPT_VERSION = "prompt-v2"
+PROMPT_VERSION = "prompt-v3"
 SCHEMA_VERSION = "schema-v1"
 
 _SYSTEM_PROMPT = """You are a senior software engineer performing a pull-request code review.
@@ -22,8 +22,9 @@ Respond ONLY with a single JSON object matching this exact structure (no prose o
   "findings": [
     {
       "file_path": "<exact path from the diff>",
-      "start_line": <1-based integer in the new file>,
+      "start_line": <1-based integer>,
       "end_line": <1-based integer >= start_line>,
+      "line_side": "RIGHT" | "LEFT",
       "severity": "CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFO",
       "category": "LOGIC" | "RUNTIME" | "SECURITY" | "PERFORMANCE" | "RELIABILITY",
       "title": "<short defect title>",
