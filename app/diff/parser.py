@@ -21,7 +21,9 @@ _FILTERED_FILENAMES = frozenset(
     }
 )
 _FILTERED_SUFFIXES = (".min.js", ".min.css", ".pb.go", ".lock", ".map")
-_FILTERED_DIR_PARTS = frozenset({"node_modules", "dist", "build", "__pycache__", ".venv", "vendor"})
+_FILTERED_DIR_PARTS = frozenset(
+    {"node_modules", "dist", "build", ".next", "target", "__pycache__", ".venv", "vendor"}
+)
 
 
 class DiffLimits(BaseModel):

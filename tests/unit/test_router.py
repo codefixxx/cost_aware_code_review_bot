@@ -172,3 +172,64 @@ def test_ambiguous_missing_patch_defaults_conservatively_to_large_model() -> Non
     assert risk.risk_level == RiskLevel.HIGH
     assert decision.tier == ModelTier.LARGE
     assert decision.route_reason == "ambiguous_change"
+
+
+def test_multilang_ts_nestjs_and_go_risk_patterns_route_to_large_model() -> None:
+    models_cfg = load_models_config(Path("configs/models.yaml"))
+    routing_cfg = load_routing_config(Path("configs/routing.yaml"))
+
+    ts_diff = _make_diff(
+        [
+            _file(
+                "src/orders/runner.ts",
+                additions=2,
+                deletions=0,
+                patch=(
+                    "@@ -1,1 +1,2 @@\n"
+                    "+import { execSync } from 'child_process';\n"
+                    "+execSync(cmd);"
+                ),
+            )
+        ]
+    )
+    ts_decision = route_pull_request(ts_diff, routing_cfg, models_cfg)
+    assert ts_decision.tier == ModelTier.LARGE
+    assert ts_decision.route_reason == "high_risk_content"
+
+    go_diff = _make_diff(
+        [
+            _file(
+                "internal/cache/store.go",
+                additions=2,
+                deletions=0,
+                patch="@@ -5,1 +5,2 @@\n+var mu sync.Mutex\n+mu.Lock()",
+            )
+        ]
+    )
+    go_decision = route_pull_request(go_diff, routing_cfg, models_cfg)
+    assert go_decision.tier == ModelTier.LARGE
+    assert go_decision.route_reason == "high_risk_content"
+
+
+def test_multilang_low_risk_ts_and_go_route_to_small_model() -> None:
+    models_cfg = load_models_config(Path("configs/models.yaml"))
+    routing_cfg = load_routing_config(Path("configs/routing.yaml"))
+
+    ts_simple = _make_diff(
+        [
+            _file(
+                "src/utils/formatDate.ts",
+                additions=3,
+                deletions=1,
+                patch=(
+                    "@@ -1,2 +1,4 @@\n"
+                    "+export function formatIso(d: Date): string {\n"
+                    "+  return d.toISOString();\n"
+                    "+}"
+                ),
+            )
+        ]
+    )
+    decision = route_pull_request(ts_simple, routing_cfg, models_cfg)
+    assert decision.tier == ModelTier.SMALL
+    assert decision.route_reason == "small_low_risk"

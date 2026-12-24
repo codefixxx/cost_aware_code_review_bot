@@ -17,6 +17,10 @@ high_risk_path_patterns:
   - "secret"
   - "token"
   - "session"
+  - "guard"
+  - "middleware"
+  - "interceptor"
+  - "policy"
 
 high_risk_content_patterns:
   - "jwt"
@@ -37,6 +41,21 @@ high_risk_content_patterns:
   - "asyncio.Lock"
   - "threading."
   - "Semaphore"
+  - "dangerouslySetInnerHTML"
+  - "innerHTML"
+  - "child_process"
+  - "execSync"
+  - "spawn("
+  - "new Function("
+  - "UseGuards"
+  - "CanActivate"
+  - "sql.DB"
+  - "sync.Mutex"
+  - "sync.RWMutex"
+  - "exec.Command"
+  - "unsafe.Pointer"
+  - "Runtime.getRuntime("
+  - "PreparedStatement"
 
 low_risk_extensions:
   - ".md"
