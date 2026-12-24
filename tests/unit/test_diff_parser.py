@@ -227,3 +227,31 @@ index 111..222 100644
     assert svc.deleted_lines == {20, 21, 22}
     assert svc.additions == 1
     assert svc.deletions == 3
+
+
+def test_parse_typescript_and_go_diffs_accurately() -> None:
+    diff_text = """diff --git a/src/service.ts b/src/service.ts
+index 111..222 100644
+--- a/src/service.ts
++++ b/src/service.ts
+@@ -4,2 +4,3 @@ export function sum(a: number, b: number): number {
+   const base = a;
++  const extra = b;
+   return base + extra;
+diff --git a/pkg/math.go b/pkg/math.go
+index 111..222 100644
+--- a/pkg/math.go
++++ b/pkg/math.go
+@@ -1,2 +1,2 @@
+-func oldAdd(a, b int) int { return a + b }
++func add(a, b int) int { return a + b }
+ return
+"""
+    pr_diff = parse_unified_diff(diff_text, repository="org/multi")
+    assert pr_diff.files_changed == 2
+    ts_file, go_file = pr_diff.files
+    assert ts_file.changed_lines == {5}
+    assert ts_file.hunk_lines == {4, 5, 6}
+    assert go_file.changed_lines == {1}
+    assert go_file.deleted_lines == {1}
+    assert go_file.hunk_lines == {1, 2}
