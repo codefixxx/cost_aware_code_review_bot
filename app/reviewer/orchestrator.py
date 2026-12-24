@@ -31,6 +31,7 @@ from app.integrations.llm.errors import (
     LLMRateLimitError,
     LLMTransientError,
 )
+from app.observability.metrics import MetricsRecorder
 from app.observability.tracing import TraceEvent, TraceRecorderProtocol
 from app.reviewer.cost import CostBreakdown, calculate_cost
 from app.reviewer.prompts import (
@@ -100,6 +101,7 @@ class ReviewOrchestrator:
         rate_limiter: RateLimitCoordinator | None = None,
         diff_limits: DiffLimits | None = None,
         trace_recorder: TraceRecorderProtocol | None = None,
+        metrics: MetricsRecorder | None = None,
     ) -> None:
         self._provider = provider
         self._models_cfg = models_cfg
@@ -109,6 +111,7 @@ class ReviewOrchestrator:
         self._rate_limiter = rate_limiter
         self._diff_limits = diff_limits
         self._trace_recorder = trace_recorder
+        self._metrics = metrics
 
     def _build_cache_inputs(
         self,
@@ -297,6 +300,8 @@ class ReviewOrchestrator:
             skipped_files=prepared.skipped_files,
         )
         await self._emit_trace(pr_diff, result)
+        if self._metrics is not None:
+            self._metrics.record_review(result)
         return result
 
     async def _emit_trace(

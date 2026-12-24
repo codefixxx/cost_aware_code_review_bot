@@ -1,0 +1,34 @@
+{
+  "title": "Cost-Aware Code Review Bot — Cost & Evaluation",
+  "uid": "cost-aware-eval",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Model Usage & Cost Summary (Actual vs Estimated)",
+      "datasource": "PostgreSQL",
+      "targets": [
+        {
+          "rawSql": "SELECT tier, COALESCE(actual_model, requested_model) AS model, COUNT(*) AS reviews, COALESCE(SUM(input_tokens), 0) AS input_tokens, COALESCE(SUM(output_tokens), 0) AS output_tokens, COALESCE(SUM(actual_cost_usd), 0) AS actual_cost_usd, SUM(estimated_cost_usd) AS estimated_equivalent_cost_usd, PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY latency_ms) AS p95_latency_ms FROM reviews GROUP BY tier, COALESCE(actual_model, requested_model);",
+          "format": "table"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 0 }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Evaluation Matches by Experiment",
+      "datasource": "PostgreSQL",
+      "targets": [
+        {
+          "rawSql": "SELECT er.experiment_name, em.match_status, COUNT(*) AS count FROM evaluation_matches em JOIN evaluation_runs er ON er.id = em.evaluation_run_id GROUP BY er.experiment_name, em.match_status ORDER BY er.experiment_name, em.match_status;",
+          "format": "table"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 }
+    }
+  ]
+}

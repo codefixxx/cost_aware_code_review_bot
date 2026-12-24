@@ -24,6 +24,7 @@ from app.integrations.github.webhook import (
     verify_github_signature,
 )
 from app.integrations.llm.factory import build_llm_provider
+from app.observability.metrics import MetricsRecorder
 from app.persistence.service import ReviewPersistenceService
 from app.reviewer.orchestrator import ReviewOrchestrator
 from app.reviewer.prompts import PROMPT_VERSION, SCHEMA_VERSION
@@ -57,11 +58,13 @@ def create_app(
     redis_client: RedisClientProtocol | None = None,
     enqueuer: ReviewTaskEnqueuer | None = None,
     persistence: ReviewPersistenceService | None = None,
+    metrics: MetricsRecorder | None = None,
     readiness_probe: Callable[[], bool] | None = None,
 ) -> FastAPI:
     """Create and configure the FastAPI application."""
     active_settings = settings or Settings()
     active_enqueuer: ReviewTaskEnqueuer = enqueuer or NoOpEnqueuer()
+    active_metrics = metrics or MetricsRecorder()
 
     app = FastAPI(title="Cost-Aware Code Review Bot", version="0.1.0")
 
@@ -76,6 +79,13 @@ def create_app(
             response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
             return {"status": "degraded"}
         return {"status": "ready"}
+
+    @app.get("/metrics")
+    def prometheus_metrics() -> Response:
+        return Response(
+            content=active_metrics.render_latest(),
+            media_type=active_metrics.content_type,
+        )
 
     @app.post("/webhooks/github")
     async def github_webhook(
@@ -93,6 +103,7 @@ def create_app(
         raw_body = await request.body()
         secret_value = active_settings.github_webhook_secret.get_secret_value()
         if not verify_github_signature(raw_body, x_hub_signature_256, secret_value):
+            active_metrics.record_webhook("rejected")
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid webhook signature.",
@@ -105,6 +116,7 @@ def create_app(
             )
 
         if x_github_event != "pull_request":
+            active_metrics.record_webhook("ignored")
             return JSONResponse(
                 status_code=status.HTTP_200_OK,
                 content={"status": "ignored", "reason": f"unsupported_event:{x_github_event}"},
@@ -119,6 +131,7 @@ def create_app(
             ) from exc
 
         if event.action not in SUPPORTED_PR_ACTIONS:
+            active_metrics.record_webhook("ignored")
             return JSONResponse(
                 status_code=status.HTTP_200_OK,
                 content={"status": "ignored", "reason": f"unsupported_action:{event.action}"},
@@ -133,12 +146,14 @@ def create_app(
                     detail="Idempotency store unavailable.",
                 ) from exc
             if not claimed:
+                active_metrics.record_webhook("duplicate")
                 return JSONResponse(
                     status_code=status.HTTP_200_OK,
                     content={"status": "duplicate", "delivery_id": x_github_delivery},
                 )
 
         job_id = active_enqueuer.enqueue_pr_review(event)
+        active_metrics.record_webhook("accepted")
         payload: dict[str, Any] = {
             "status": "accepted",
             "delivery_id": x_github_delivery,
