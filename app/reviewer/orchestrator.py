@@ -1,6 +1,7 @@
 import hashlib
 import json
 import time
+from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
@@ -30,6 +31,7 @@ from app.integrations.llm.errors import (
     LLMRateLimitError,
     LLMTransientError,
 )
+from app.observability.tracing import TraceEvent, TraceRecorderProtocol
 from app.reviewer.cost import CostBreakdown, calculate_cost
 from app.reviewer.prompts import (
     PROMPT_VERSION,
@@ -97,6 +99,7 @@ class ReviewOrchestrator:
         cache: ReviewCache | None = None,
         rate_limiter: RateLimitCoordinator | None = None,
         diff_limits: DiffLimits | None = None,
+        trace_recorder: TraceRecorderProtocol | None = None,
     ) -> None:
         self._provider = provider
         self._models_cfg = models_cfg
@@ -105,6 +108,7 @@ class ReviewOrchestrator:
         self._cache = cache
         self._rate_limiter = rate_limiter
         self._diff_limits = diff_limits
+        self._trace_recorder = trace_recorder
 
     def _build_cache_inputs(
         self,
@@ -271,7 +275,7 @@ class ReviewOrchestrator:
                 ),
             )
 
-        return ReviewExecutionResult(
+        result = ReviewExecutionResult(
             review_status=final_status,
             summary=validated.summary,
             valid_findings=validated.valid_findings,
@@ -292,3 +296,38 @@ class ReviewOrchestrator:
             latency_ms=int((time.perf_counter() - start) * 1000),
             skipped_files=prepared.skipped_files,
         )
+        await self._emit_trace(pr_diff, result)
+        return result
+
+    async def _emit_trace(
+        self,
+        pr_diff: PullRequestDiff,
+        result: ReviewExecutionResult,
+    ) -> None:
+        if self._trace_recorder is None:
+            return
+        event = TraceEvent(
+            trace_id=str(uuid4()),
+            repository=pr_diff.repository,
+            pr_number=pr_diff.pr_number,
+            execution_mode=result.provider,
+            tier=result.routing_decision.tier.value,
+            requested_model=result.requested_model,
+            actual_model=result.actual_model,
+            route_reason=result.routing_decision.route_reason,
+            cache_status=result.cache_status.value,
+            review_status=result.review_status.value,
+            input_tokens=result.usage.input_tokens,
+            output_tokens=result.usage.output_tokens,
+            actual_cost_usd=result.cost.actual_cost_usd,
+            estimated_cost_usd=result.cost.estimated_equivalent_cost_usd,
+            latency_ms=result.latency_ms,
+            findings_count=len(result.valid_findings) + len(result.unanchored_findings),
+            failure_reason=result.failure_reason,
+            summary_preview=result.summary,
+        )
+        try:
+            await self._trace_recorder.record_review_trace(event)
+        except Exception:
+            # Observability failures must never abort a completed code review.
+            return
