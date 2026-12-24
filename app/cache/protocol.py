@@ -4,7 +4,7 @@ from typing import Protocol
 class RedisClientProtocol(Protocol):
     """Minimal Redis client interface satisfied by redis.Redis and in-memory test doubles."""
 
-    def get(self, key: str) -> str | None:
+    def get(self, key: str) -> str | bytes | None:
         ...
 
     def set(
@@ -14,7 +14,7 @@ class RedisClientProtocol(Protocol):
         *,
         ex: int | None = None,
         nx: bool = False,
-    ) -> bool | None:
+    ) -> bool | str | bytes | None:
         ...
 
     def delete(self, *keys: str) -> int:

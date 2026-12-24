@@ -1,19 +1,32 @@
 from collections.abc import Callable
 from typing import Any, Protocol
+from uuid import UUID
 
 from fastapi import FastAPI, Header, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
 from redis.exceptions import RedisError
 
 from app.cache.dedup import claim_webhook_delivery
 from app.cache.protocol import RedisClientProtocol
-from app.core.config import Settings
+from app.core.config import (
+    Settings,
+    load_models_config,
+    load_pricing_config,
+    load_routing_config,
+)
+from app.diff.parser import parse_unified_diff
+from app.domain.models import PublicationStatus
 from app.integrations.github.webhook import (
     SUPPORTED_PR_ACTIONS,
     GitHubPullRequestEvent,
     parse_pull_request_event,
     verify_github_signature,
 )
+from app.integrations.llm.factory import build_llm_provider
+from app.persistence.service import ReviewPersistenceService
+from app.reviewer.orchestrator import ReviewOrchestrator
+from app.reviewer.prompts import PROMPT_VERSION, SCHEMA_VERSION
 
 
 class ReviewTaskEnqueuer(Protocol):
@@ -30,11 +43,20 @@ class NoOpEnqueuer:
         return f"noop-{event.delivery_id}"
 
 
+class ReplayRequest(BaseModel):
+    """Request body for offline diff replay."""
+
+    case_id: str = Field(min_length=1, max_length=128)
+    repository: str = Field(default="local/replay", min_length=1)
+    diff_text: str = Field(min_length=1, max_length=500_000)
+
+
 def create_app(
     *,
     settings: Settings | None = None,
     redis_client: RedisClientProtocol | None = None,
     enqueuer: ReviewTaskEnqueuer | None = None,
+    persistence: ReviewPersistenceService | None = None,
     readiness_probe: Callable[[], bool] | None = None,
 ) -> FastAPI:
     """Create and configure the FastAPI application."""
@@ -123,5 +145,73 @@ def create_app(
             "job_id": job_id,
         }
         return JSONResponse(status_code=status.HTTP_202_ACCEPTED, content=payload)
+
+    @app.post("/api/v1/replays")
+    async def submit_replay(body: ReplayRequest) -> dict[str, Any]:
+        models_cfg = load_models_config(active_settings.models_config_path)
+        routing_cfg = load_routing_config(active_settings.routing_config_path)
+        pricing_cfg = load_pricing_config(active_settings.pricing_config_path)
+        provider = build_llm_provider(active_settings, models_cfg)
+
+        try:
+            pr_diff = parse_unified_diff(body.diff_text, repository=body.repository)
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=str(exc),
+            ) from exc
+
+        orchestrator = ReviewOrchestrator(
+            provider=provider,
+            models_cfg=models_cfg,
+            routing_cfg=routing_cfg,
+            pricing_cfg=pricing_cfg,
+        )
+        result = await orchestrator.review_pr(pr_diff)
+
+        review_id_str: str | None = None
+        if persistence is not None:
+            review_id = persistence.create_queued_review(
+                execution_mode=active_settings.execution_mode,
+                provider=result.provider,
+                tier=result.routing_decision.tier.value,
+                requested_model=result.requested_model,
+                route_reason=result.routing_decision.route_reason,
+                routing_policy_version=result.routing_decision.policy_version,
+                prompt_version=PROMPT_VERSION,
+                schema_version=SCHEMA_VERSION,
+                dataset_case_id=body.case_id,
+            )
+            persistence.save_review_outcome(
+                review_id=review_id,
+                result=result,
+                publication_status=PublicationStatus.NOT_APPLICABLE,
+            )
+            review_id_str = str(review_id)
+
+        return {
+            "review_id": review_id_str,
+            "case_id": body.case_id,
+            "review_status": result.review_status.value,
+            "model_id": result.actual_model or result.requested_model,
+            "route_reason": result.routing_decision.route_reason,
+            "valid_findings_count": len(result.valid_findings),
+            "unanchored_findings_count": len(result.unanchored_findings),
+        }
+
+    @app.get("/api/v1/reviews/{review_id}")
+    def get_review(review_id: UUID) -> dict[str, Any]:
+        if persistence is None:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Persistence service is not configured.",
+            )
+        detail = persistence.get_review_details(review_id)
+        if detail is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"Review '{review_id}' not found.",
+            )
+        return detail.model_dump(mode="json")
 
     return app
