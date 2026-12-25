@@ -56,3 +56,6 @@ grafana_data/
 .idea/
 .DS_Store
 Thumbs.db
+
+# === Raw dataset dumps ===
+datasets/raw/hf_sample.jsonl
