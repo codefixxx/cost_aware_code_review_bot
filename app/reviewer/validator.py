@@ -31,11 +31,11 @@ class UnanchoredFinding(BaseModel):
 
 
 class RejectedFinding(BaseModel):
-    """A finding rejected by path or diff-line validation (never published)."""
+    """A finding rejected by path, diff-line, or confidence validation (never published)."""
 
     finding: ReviewFinding
     status: FindingStatus = FindingStatus.REJECTED
-    validation_status: Literal["INVALID_PATH", "INVALID_LINE"]
+    validation_status: Literal["INVALID_PATH", "INVALID_LINE", "LOW_CONFIDENCE"]
     reason: str
 
 
@@ -119,6 +119,8 @@ def _normalize_envelope_payload(parsed_json: Any) -> Any:
 def validate_llm_review_output(
     raw_content: str,
     pr_diff: PullRequestDiff,
+    *,
+    min_confidence: float = 0.70,
 ) -> ValidatedReviewResult:
     """Parse and validate untrusted LLM output against schema, PR paths, and diff hunks."""
     cleaned = _strip_json_fences(raw_content)
@@ -151,6 +153,19 @@ def validate_llm_review_output(
     rejected_findings: list[RejectedFinding] = []
 
     for finding in envelope.findings:
+        if finding.confidence is not None and finding.confidence < min_confidence:
+            rejected_findings.append(
+                RejectedFinding(
+                    finding=finding,
+                    validation_status="LOW_CONFIDENCE",
+                    reason=(
+                        f"Finding confidence {finding.confidence:.2f} is below "
+                        f"minimum threshold {min_confidence:.2f}."
+                    ),
+                )
+            )
+            continue
+
         norm_path = _normalize_path(finding.file_path)
         target_file = eligible_files.get(norm_path) or deleted_files.get(norm_path)
         if target_file is None:

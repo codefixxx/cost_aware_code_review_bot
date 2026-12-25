@@ -3,8 +3,9 @@ from pathlib import Path
 import httpx
 import pytest
 import respx
+from pydantic import SecretStr
 
-from app.core.config import ExecutionMode, Settings, load_models_config
+from app.core.config import ExecutionMode, ModelsConfig, Settings, load_models_config
 from app.domain.models import LLMResponse, TokenUsage
 from app.integrations.llm.errors import (
     LLMModelUnavailableError,
@@ -15,6 +16,7 @@ from app.integrations.llm.errors import (
 from app.integrations.llm.factory import build_llm_provider
 from app.integrations.llm.groq import GroqProvider
 from app.integrations.llm.mock import MockLLMProvider
+from app.integrations.llm.openai_compat import OpenAICompatProvider
 from app.integrations.llm.replay import ReplayLLMProvider
 
 
@@ -306,3 +308,18 @@ async def test_groq_retries_429_using_message_try_again_delay() -> None:
     )
     assert route.call_count == 2
     assert resp.request_id == "chatcmpl-retry-ok"
+
+
+def test_factory_builds_gemini_provider() -> None:
+    models_cfg = load_models_config(Path("configs/models.yaml"))
+
+    gemini_settings = Settings(
+        execution_mode=ExecutionMode.LIVE,
+        llm_provider="gemini",
+        gemini_api_key=SecretStr("AIza_test"),
+    )
+    g_provider = build_llm_provider(gemini_settings, models_cfg)
+    assert isinstance(g_provider, OpenAICompatProvider)
+    assert g_provider._provider_name == "gemini"
+
+    assert isinstance(models_cfg, ModelsConfig)
