@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Security regression: authentication check removed from export_invoices, allowing unauthenticated access.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/routes.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Missing authentication check\",\n      \"description\": \"The function `export_invoices` previously called `require_auth(user)` to enforce that a user is authenticated before fetching invoices. The call has been replaced with a placeholder comment, effectively bypassing authentication and exposing invoice data to unauthenticated callers.\",\n      \"suggested_fix\": \"Reintroduce the authentication check, e.g., `require_auth(user)`, or implement proper authentication/authorization logic before accessing the database.\",\n      \"confidence\": 0.98\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 576,
+    "output_tokens": 537,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-30db4e31-d403-4f2b-afea-7c7c4ac9846c",
+  "finish_reason": "stop",
+  "latency_ms": 1353
+}

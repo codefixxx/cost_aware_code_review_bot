@@ -1,0 +1,22 @@
+diff --git a/rich/syntax.py b/rich/syntax.py
+--- a/rich/syntax.py
++++ b/rich/syntax.py
+@@ -690,6 +743,81 @@ def _get_syntax(
+                     yield from wrapped_line
+                     yield new_line
+ 
++    def _apply_stylized_ranges(self, *, code: str, text: Text) -> None:
++        """
++        Apply stylized ranges to a text instance,
++        using the given code to determine the right portion to apply the style to.
++
++        Args:
++            code (str): Code to highlight.
++            text (Text): Text instance to apply the style to.
++        """
++        # N.B. using "\n" here is much faster than using metacharacters such as "^" or "\Z":
++        newlines_offsets = [
++            match.start() for match in re.finditer("\n", code, flags=re.MULTILINE)
++        ]
++        # Let's add outer boundaries at each side of the list:
++        newlines_offsets.insert(0, -1)

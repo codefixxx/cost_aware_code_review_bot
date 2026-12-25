@@ -1,0 +1,85 @@
+diff --git a/tests/test_chat_to_files.py b/tests/test_chat_to_files.py
+--- a/tests/test_chat_to_files.py
++++ b/tests/test_chat_to_files.py
+@@ -1,6 +1,16 @@
+ import textwrap
+ 
+-from gpt_engineer.core.chat_to_files import to_files
++from gpt_engineer.core.chat_to_files import to_files_and_memory
++
++
++class DummyDBs:
++    memory = {}
++    logs = {}
++    preprompts = {}
++    input = {}
++    workspace = {}
++    archive = {}
++    project_metadata = {}
+ 
+ 
+ def test_to_files():
+@@ -21,10 +31,10 @@ def add(a, b):
+     """
+     )
+ 
+-    workspace = {}
+-    to_files(chat, workspace)
++    dbs = DummyDBs()
++    to_files_and_memory(chat, dbs)
+ 
+-    assert workspace["all_output.txt"] == chat
++    assert dbs.memory["all_output.txt"] == chat
+ 
+     expected_files = {
+         "file1.py": 'print("Hello, World!")\n',
+@@ -33,7 +43,7 @@ def add(a, b):
+     }
+ 
+     for file_name, file_content in expected_files.items():
+-        assert workspace[file_name] == file_content
++        assert dbs.workspace[file_name] == file_content
+ 
+ 
+ def test_to_files_with_square_brackets():
+@@ -53,10 +63,10 @@ def add(a, b):
+     ```
+     """
+     )
+-    workspace = {}
+-    to_files(chat, workspace)
++    dbs = DummyDBs()
++    to_files_and_memory(chat, dbs)
+ 
+-    assert workspace["all_output.txt"] == chat
++    assert dbs.memory["all_output.txt"] == chat
+ 
+     expected_files = {
+         "file1.py": 'print("Hello, World!")\n',
+@@ -65,7 +75,7 @@ def add(a, b):
+     }
+ 
+     for file_name, file_content in expected_files.items():
+-        assert workspace[file_name] == file_content
++        assert dbs.workspace[file_name] == file_content
+ 
+ 
+ def test_files_with_brackets_in_name():
+@@ -80,18 +90,18 @@ def test_files_with_brackets_in_name():
+     """
+     )
+ 
+-    workspace = {}
+-    to_files(chat, workspace)
++    dbs = DummyDBs()
++    to_files_and_memory(chat, dbs)
+ 
+-    assert workspace["all_output.txt"] == chat
++    assert dbs.memory["all_output.txt"] == chat
+ 
+     expected_files = {
+         "[id].jsx": 'console.log("Hello, World!")\n',
+         "README.md": "\nThis is a sample program.\n\n[id].jsx\n",
+     }
+ 
+     for file_name, file_c

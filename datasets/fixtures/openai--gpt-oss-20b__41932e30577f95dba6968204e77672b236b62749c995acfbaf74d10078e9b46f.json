@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR replaces a Set-based lookup with an array includes, degrading performance from O(n+m) to O(n*m). No functional bugs, but the change introduces a significant runtime inefficiency.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/search.ts\",\"start_line\":1,\"end_line\":6,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"PERFORMANCE\",\"title\":\"Inefficient lookup in findCommon\",\"description\":\"The updated implementation uses Array.includes for each element of `a`, resulting in O(n*m) time complexity. The original Set-based approach provided O(n+m) performance. For large input arrays, this change can cause noticeable slowdowns.\",\"suggested_fix\":\"Replace the includes loop with a Set lookup: const bSet = new Set(b); return a.filter(x => bSet.has(x));\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 579,
+    "output_tokens": 421,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-3a066279-cd51-4e5e-9f45-875d420a4366",
+  "finish_reason": "stop",
+  "latency_ms": 1098
+}

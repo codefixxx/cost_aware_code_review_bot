@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR introduces tests that rely on a new function and a dummy database class. Potential reliability issues arise from shared class-level state in DummyDBs, and a runtime risk exists if the expected function to_files_and_memory is not defined in the codebase.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"tests/test_chat_to_files.py\",\"start_line\":5,\"end_line\":12,\"line_side\":\"RIGHT\",\"severity\":\"MEDIUM\",\"category\":\"RELIABILITY\",\"title\":\"DummyDBs uses class-level attributes causing shared state\",\"description\":\"DummyDBs defines memory, logs, preprompts, input, workspace, archive, and project_metadata as class attributes. Instantiating DummyDBs multiple times will share these dictionaries across instances, leading to potential test interference and flaky behavior if tests modify these structures. This shared state can mask bugs or cause false positives/negatives in subsequent tests.\",\"suggested_fix\":\"Define these attributes as instance variables in __init__:\\n\\nclass DummyDBs:\\n    def __init__(self):\\n        self.memory = {}\\n        self.logs = {}\\n        self.preprompts = {}\\n        self.input = {}\\n        self.workspace = {}\\n        self.archive = {}\\n        self.project_metadata = {}\\n\",\"confidence\":0.9},{\"file_path\":\"tests/test_chat_to_files.py\",\"start_line\":3,\"end_line\":3,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"RUNTIME\",\"title\":\"Missing to_files_and_memory function\",\"description\":\"The tests import to_files_and_memory from gpt_engineer.core.chat_to_files, but the codebase may not provide this function. If it is absent, an ImportError will be raised, causing the entire test suite to fail. This indicates a mismatch between the test expectations and the implementation.\",\"suggested_fix\":\"Implement to_files_and_memory in gpt_engineer.core.chat_to_files with the expected signature, or adjust the tests to use the existing to_files function if appropriate.\",\"confidence\":0.8}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 1064,
+    "output_tokens": 2306,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-4760dcf1-2c34-487a-acd5-bac8b7c93098",
+  "finish_reason": "stop",
+  "latency_ms": 3847
+}

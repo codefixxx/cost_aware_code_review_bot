@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The changes modify the signature and behavior of `LinkBuffer.BookAck`, potentially breaking callers and altering allocation logic.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"nocopy_linkbuffer.go\",\n      \"start_line\": 545,\n      \"end_line\": 564,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"API\",\n      \"title\": \"Signature change breaks backward compatibility\",\n      \"description\": \"The method `BookAck` previously returned an `error` and accepted an `isEnd bool` flag. The new signature returns an `int` length and replaces the flag with `needSize int`. Existing callers that expect an error return value or pass a boolean will fail to compile or exhibit runtime errors, constituting a breaking API change without migration guidance.\",\n      \"suggested_fix\": \"Preserve the original signature (`func (b *LinkBuffer) BookAck(n int, isEnd bool) error`) and introduce a new method if additional functionality is required, or provide a wrapper that maintains compatibility.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"file_path\": \"nocopy_linkbuffer.go\",\n      \"start_line\": 553,\n      \"end_line\": 560,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Potential unintended node allocation due to `needSize` semantics\",\n      \"description\": \"The new condition `if length >= needSize && cap(b.flush.buf) > pagesize` may allocate a new tail node even when `needSize` is zero or small, because `length` (total buffer length) will almost always be >= 0. This can cause unnecessary node creation and increase memory usage, deviating from the original intent that allocation only occurs when `isEnd` is true.\",\n      \"suggested_fix\": \"Clarify the purpose of `needSize` and guard the allocation with an explicit check, e.g., `if needSize > 0 && length >= needSize && cap(b.flush.buf) > pagesize { ... }` or revert to the original `isEnd` flag logic.\",\n      \"confidence\": 0.78\n    },\n    {\n      \"file_path\": \"nocopy_linkbuffer.go\",\n      \"start_line\": 587,\n      \"end_line\": 592,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"LOW\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"`recalLen` now returns length but discards error handling\",\n      \"description\": \"`recalLen` previously returned an `error` (always nil). The new version returns the updated length as an `int`. While this change is harmless internally, any external code that relied on the error return signature will break.\",\n      \"suggested_fix\": \"If the error return is no longer needed, keep the function private or add a compatibility wrapper that returns `(int, error)`.\",\n      \"confidence\": 0.65\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 964,
+    "output_tokens": 1118,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-9e609744-b21f-49c8-a54e-45b3e8277bbc",
+  "finish_reason": "stop",
+  "latency_ms": 2511
+}

@@ -1,3 +1,4 @@
+import os
 from collections.abc import Callable
 from typing import Any, Protocol
 from uuid import UUID
@@ -25,7 +26,8 @@ from app.integrations.github.webhook import (
 )
 from app.integrations.llm.factory import build_llm_provider
 from app.observability.metrics import MetricsRecorder
-from app.persistence.service import ReviewPersistenceService
+from app.observability.tracing import build_trace_recorder
+from app.persistence.service import ReviewPersistenceService, create_session_factory
 from app.reviewer.orchestrator import ReviewOrchestrator
 from app.reviewer.prompts import PROMPT_VERSION, SCHEMA_VERSION
 
@@ -65,6 +67,11 @@ def create_app(
     active_settings = settings or Settings()
     active_enqueuer: ReviewTaskEnqueuer = enqueuer or NoOpEnqueuer()
     active_metrics = metrics or MetricsRecorder()
+    active_persistence = persistence
+    if active_persistence is None and os.getenv("AUTO_WIRE_DB", "").lower() == "true":
+        active_persistence = ReviewPersistenceService(
+            create_session_factory(active_settings.database_url)
+        )
 
     app = FastAPI(title="Cost-Aware Code Review Bot", version="0.1.0")
 
@@ -181,12 +188,14 @@ def create_app(
             models_cfg=models_cfg,
             routing_cfg=routing_cfg,
             pricing_cfg=pricing_cfg,
+            trace_recorder=build_trace_recorder(active_settings),
+            metrics=active_metrics,
         )
         result = await orchestrator.review_pr(pr_diff)
 
         review_id_str: str | None = None
-        if persistence is not None:
-            review_id = persistence.create_queued_review(
+        if active_persistence is not None:
+            review_id = active_persistence.create_queued_review(
                 execution_mode=active_settings.execution_mode,
                 provider=result.provider,
                 tier=result.routing_decision.tier.value,
@@ -197,7 +206,7 @@ def create_app(
                 schema_version=SCHEMA_VERSION,
                 dataset_case_id=body.case_id,
             )
-            persistence.save_review_outcome(
+            active_persistence.save_review_outcome(
                 review_id=review_id,
                 result=result,
                 publication_status=PublicationStatus.NOT_APPLICABLE,
@@ -216,12 +225,12 @@ def create_app(
 
     @app.get("/api/v1/reviews/{review_id}")
     def get_review(review_id: UUID) -> dict[str, Any]:
-        if persistence is None:
+        if active_persistence is None:
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail="Persistence service is not configured.",
             )
-        detail = persistence.get_review_details(review_id)
+        detail = active_persistence.get_review_details(review_id)
         if detail is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,

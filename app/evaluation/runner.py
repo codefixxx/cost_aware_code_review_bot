@@ -108,8 +108,9 @@ class RecordingFixtureProvider:
         max_output_tokens: int,
         timeout_seconds: float,
     ) -> LLMResponse:
-        key = ReplayLLMProvider.build_key(model, user_prompt).replace("::", "__")
-        fixture_path = self._fixtures_dir / f"{key}.json"
+        key = ReplayLLMProvider.build_key(model, user_prompt)
+        safe_name = key.replace("/", "--").replace("::", "__")
+        fixture_path = self._fixtures_dir / f"{safe_name}.json"
         if fixture_path.exists():
             return LLMResponse.model_validate_json(fixture_path.read_text(encoding="utf-8"))
 
@@ -132,7 +133,7 @@ def load_fixtures_from_dir(fixtures_dir: Path) -> dict[str, LLMResponse]:
         return fixtures
     for path in fixtures_dir.glob("*.json"):
         resp = LLMResponse.model_validate_json(path.read_text(encoding="utf-8"))
-        key = path.stem.replace("__", "::")
+        key = path.stem.replace("__", "::").replace("--", "/")
         fixtures[key] = resp
     return fixtures
 
@@ -185,6 +186,7 @@ async def run_evaluation(
 
         # Ensure fixture key matches system+user prompt deterministically
         _ = build_system_prompt(), build_user_prompt
+        calls_before = recorder.new_calls if recorder is not None else 0
         result: ReviewExecutionResult = await orchestrator.review_pr(pr_diff)
 
         all_findings = result.valid_findings + [u.finding for u in result.unanchored_findings]
@@ -214,7 +216,8 @@ async def run_evaluation(
             )
         )
 
-        if delay_seconds > 0 and idx + 1 < len(manifest.cases):
+        made_live_call = recorder is None or recorder.new_calls > calls_before
+        if delay_seconds > 0 and made_live_call and idx + 1 < len(manifest.cases):
             await asyncio.sleep(delay_seconds)
 
     return EvaluationRunResult(

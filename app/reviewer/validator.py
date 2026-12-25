@@ -1,6 +1,6 @@
 import json
 import re
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
@@ -31,11 +31,11 @@ class UnanchoredFinding(BaseModel):
 
 
 class RejectedFinding(BaseModel):
-    """A finding rejected by path or diff-line validation (never published)."""
+    """A finding rejected by path, diff-line, or confidence validation (never published)."""
 
     finding: ReviewFinding
     status: FindingStatus = FindingStatus.REJECTED
-    validation_status: Literal["INVALID_PATH", "INVALID_LINE"]
+    validation_status: Literal["INVALID_PATH", "INVALID_LINE", "LOW_CONFIDENCE"]
     reason: str
 
 
@@ -64,9 +64,63 @@ def _normalize_path(path: str) -> str:
     return normalized
 
 
+_CATEGORY_ALIASES: dict[str, str] = {
+    "COMPILATION": "LOGIC",
+    "SYNTAX": "LOGIC",
+    "TYPE": "LOGIC",
+    "TYPES": "LOGIC",
+    "CORRECTNESS": "LOGIC",
+    "BUG": "LOGIC",
+    "CONCURRENCY": "RUNTIME",
+    "ERROR_HANDLING": "RUNTIME",
+    "CRASH": "RUNTIME",
+    "EXCEPTION": "RUNTIME",
+    "VULNERABILITY": "SECURITY",
+    "AUTH": "SECURITY",
+    "EFFICIENCY": "PERFORMANCE",
+    "LATENCY": "PERFORMANCE",
+    "MEMORY": "PERFORMANCE",
+    "RESILIENCE": "RELIABILITY",
+    "AVAILABILITY": "RELIABILITY",
+    "MAINTAINABILITY": "RELIABILITY",
+    "STYLE": "RELIABILITY",
+}
+
+
+def _normalize_envelope_payload(parsed_json: Any) -> Any:
+    """Normalize common LLM enum casing and near-miss category aliases before Pydantic."""
+    if not isinstance(parsed_json, dict):
+        return parsed_json
+    findings = parsed_json.get("findings")
+    if not isinstance(findings, list):
+        return parsed_json
+
+    normalized_findings: list[Any] = []
+    for item in findings:
+        if not isinstance(item, dict):
+            normalized_findings.append(item)
+            continue
+        updated = dict(item)
+        raw_cat = updated.get("category")
+        if isinstance(raw_cat, str):
+            upper_cat = raw_cat.strip().upper().replace("-", "_").replace(" ", "_")
+            updated["category"] = _CATEGORY_ALIASES.get(upper_cat, upper_cat)
+        for field_name in ("severity", "line_side"):
+            raw_val = updated.get(field_name)
+            if isinstance(raw_val, str):
+                updated[field_name] = raw_val.strip().upper()
+        normalized_findings.append(updated)
+
+    result = dict(parsed_json)
+    result["findings"] = normalized_findings
+    return result
+
+
 def validate_llm_review_output(
     raw_content: str,
     pr_diff: PullRequestDiff,
+    *,
+    min_confidence: float = 0.70,
 ) -> ValidatedReviewResult:
     """Parse and validate untrusted LLM output against schema, PR paths, and diff hunks."""
     cleaned = _strip_json_fences(raw_content)
@@ -75,8 +129,9 @@ def validate_llm_review_output(
     except json.JSONDecodeError as exc:
         raise InvalidReviewOutputError(f"Malformed JSON in LLM output: {exc}") from exc
 
+    normalized_json = _normalize_envelope_payload(parsed_json)
     try:
-        envelope = ReviewEnvelope.model_validate(parsed_json)
+        envelope = ReviewEnvelope.model_validate(normalized_json)
     except ValidationError as exc:
         raise InvalidReviewOutputError(
             f"LLM output failed ReviewEnvelope schema validation: {exc}"
@@ -98,6 +153,19 @@ def validate_llm_review_output(
     rejected_findings: list[RejectedFinding] = []
 
     for finding in envelope.findings:
+        if finding.confidence is not None and finding.confidence < min_confidence:
+            rejected_findings.append(
+                RejectedFinding(
+                    finding=finding,
+                    validation_status="LOW_CONFIDENCE",
+                    reason=(
+                        f"Finding confidence {finding.confidence:.2f} is below "
+                        f"minimum threshold {min_confidence:.2f}."
+                    ),
+                )
+            )
+            continue
+
         norm_path = _normalize_path(finding.file_path)
         target_file = eligible_files.get(norm_path) or deleted_files.get(norm_path)
         if target_file is None:

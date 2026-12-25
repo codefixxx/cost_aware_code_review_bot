@@ -1,0 +1,9 @@
+diff --git a/server/models/systemSettings.js b/server/models/systemSettings.js
+--- a/server/models/systemSettings.js
++++ b/server/models/systemSettings.js
+@@ -677,18 +680,31 @@ const SystemSettings = {
+     };
+   },
+ 
+-  // For special retrieval of a key setting that does not expose any credential information
+-  brief: {

@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Documentation update only; no code changes introduced.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 516,
+    "output_tokens": 95,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-83014e3b-e3ac-4ada-9129-8666ce480e25",
+  "finish_reason": "stop",
+  "latency_ms": 1187
+}

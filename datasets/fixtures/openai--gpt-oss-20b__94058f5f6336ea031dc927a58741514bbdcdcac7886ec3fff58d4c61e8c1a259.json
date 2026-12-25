@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR replaces a safe string interpolation with dangerouslySetInnerHTML, introducing a high‑severity XSS vulnerability.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/components/Bio.tsx\",\"start_line\":2,\"end_line\":2,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"SECURITY\",\"title\":\"Potential XSS via dangerouslySetInnerHTML\",\"description\":\"The component now renders raw HTML directly using dangerouslySetInnerHTML without any sanitization. If the `html` prop contains malicious content, it can execute scripts in the user's browser, leading to cross‑site scripting attacks. This change removes the safety of the previous implementation that treated the content as plain text.\",\"suggested_fix\":\"Sanitize the `html` string before rendering, e.g., using DOMPurify or a similar library, or keep the original string interpolation if raw HTML is not required.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 542,
+    "output_tokens": 457,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-2cdc61b0-b577-409e-a1df-899f1fed61e3",
+  "finish_reason": "stop",
+  "latency_ms": 1168
+}

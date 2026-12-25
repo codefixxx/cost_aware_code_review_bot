@@ -1,0 +1,12 @@
+diff --git a/internal/llminternal/agent_transfer_test.go b/internal/llminternal/agent_transfer_test.go
+--- a/internal/llminternal/agent_transfer_test.go
++++ b/internal/llminternal/agent_transfer_test.go
+@@ -332,6 +334,43 @@ func TestAgentTransferRequestProcessor(t *testing.T) {
+ 	})
+ }
+ 
++func TestAgentTransferProcessRequest_(t *testing.T) {
++	// First Tool
++	var req llm.Request
++	printer := func(ctx tool.Context, input string) string {
++		fmt.Print(input)

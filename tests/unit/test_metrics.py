@@ -66,3 +66,19 @@ def test_metrics_endpoint_exposes_prometheus_format() -> None:
     assert "text/plain" in resp.headers["content-type"]
     assert "webhook_events_total" in resp.text
     assert 'outcome="accepted"' in resp.text
+
+    replay = client.post(
+        "/api/v1/replays",
+        json={
+            "case_id": "m-1",
+            "repository": "org/repo",
+            "diff_text": (
+                "diff --git a/a.py b/a.py\nindex 111..222 100644\n"
+                "--- a/a.py\n+++ a/a.py\n@@ -1 +1 @@\n-x=1\n+x=2\n"
+            ),
+        },
+    )
+    assert replay.status_code == 200
+    metrics_after = client.get("/metrics").text
+    assert "reviews_total" in metrics_after
+    assert 'model="openai/gpt-oss-20b"' in metrics_after

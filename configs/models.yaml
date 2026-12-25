@@ -7,7 +7,7 @@ allowed_model_ids:
 tiers:
   small:
     model_id: "openai/gpt-oss-20b"
-    max_output_tokens: 4096
+    max_output_tokens: 1800
     timeout_seconds: 30.0
     limits:
       requests_per_minute: 10

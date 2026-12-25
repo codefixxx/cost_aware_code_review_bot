@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Added a broad try/except around json.loads that silently swallows all exceptions and returns an empty dict, which can hide configuration errors and affect reliability.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/loader.py\",\n      \"start_line\": 2,\n      \"end_line\": 5,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RELIABILITY\",\n      \"title\": \"Overly broad exception handling hides parsing errors\",\n      \"description\": \"The new try/except block catches *all* exceptions (including KeyboardInterrupt, SystemExit, etc.) and returns an empty dictionary on any failure. This masks JSON parsing errors and can lead to downstream code operating on an empty config without any indication of the problem, making debugging difficult and potentially causing incorrect behavior.\",\n      \"suggested_fix\": \"Catch only json.JSONDecodeError (or ValueError for older Python versions), optionally log the error, and decide whether to return a default config or re‑raise the exception. Example:\\n```python\\nimport json\\n\\ndef parse_config(raw: str) -> dict:\\n    try:\\n        return json.loads(raw)\\n    except json.JSONDecodeError as e:\\n        logger.error(f\\\"Failed to parse config: {e}\\\")\\n        return {}\\n```\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 537,
+    "output_tokens": 523,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-fdadd6c8-092e-4e30-bd2b-27ca3c3c9798",
+  "finish_reason": "stop",
+  "latency_ms": 1642
+}

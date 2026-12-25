@@ -311,3 +311,54 @@ def test_ambiguous_same_line_number_distinguishes_left_deleted_from_right_new() 
 
     assert len(result.rejected_findings) == 1
     assert result.rejected_findings[0].validation_status == "INVALID_LINE"
+
+
+def test_normalizes_near_miss_category_aliases_and_casing() -> None:
+    payload = json.dumps(
+        {
+            "summary": "Normalized alias.",
+            "findings": [
+                {
+                    "file_path": "src/calc.py",
+                    "start_line": 11,
+                    "end_line": 11,
+                    "line_side": "right",
+                    "severity": "high",
+                    "category": "COMPILATION",
+                    "title": "Type mismatch",
+                    "description": "Invalid type passed to helper.",
+                }
+            ],
+            "review_status": "COMPLETED",
+        }
+    )
+    result = validate_llm_review_output(payload, _sample_pr_diff())
+    assert len(result.valid_findings) == 1
+    assert result.valid_findings[0].category.value == "LOGIC"
+    assert result.valid_findings[0].severity.value == "HIGH"
+    assert result.valid_findings[0].line_side == LineSide.RIGHT
+
+
+def test_low_confidence_finding_is_rejected() -> None:
+    payload = json.dumps(
+        {
+            "summary": "Speculative finding.",
+            "findings": [
+                {
+                    "file_path": "src/calc.py",
+                    "start_line": 11,
+                    "end_line": 11,
+                    "severity": "LOW",
+                    "category": "LOGIC",
+                    "title": "Maybe an edge case",
+                    "description": "Speculative issue.",
+                    "confidence": 0.45,
+                }
+            ],
+            "review_status": "COMPLETED",
+        }
+    )
+    result = validate_llm_review_output(payload, _sample_pr_diff())
+    assert len(result.valid_findings) == 0
+    assert len(result.rejected_findings) == 1
+    assert result.rejected_findings[0].validation_status == "LOW_CONFIDENCE"

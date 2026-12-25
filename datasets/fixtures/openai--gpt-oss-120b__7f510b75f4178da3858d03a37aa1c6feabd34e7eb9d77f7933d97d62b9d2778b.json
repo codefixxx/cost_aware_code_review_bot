@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The updated CSV conversion adds new columns but does not safely escape all fields, exposing CSV injection and malformed output risks.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"server/utils/helpers/chat/convertTo.js\",\n      \"start_line\": 9,\n      \"end_line\": 20,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Insufficient CSV field escaping\",\n      \"description\": \"The new implementation builds CSV rows by manually quoting only a subset of fields (id, username, workspace, sent_at) and escaping only prompt and response. It does not escape double quotes, commas, line breaks, or leading characters (=,+,-,@,|) in the other fields, which can corrupt the CSV format and enable CSV injection attacks when the file is opened in spreadsheet software.\",\n      \"suggested_fix\": \"Use a robust CSV serialization library (e.g., csv-stringify) or implement proper escaping for every field: wrap each field in double quotes, double any internal double quotes, replace line breaks, and optionally prefix fields that start with =,+,-,@,| with a single quote to mitigate injection.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 839,
+    "output_tokens": 666,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-5f7b83e2-e06b-42f6-9ad6-ba11dc8dc5d2",
+  "finish_reason": "stop",
+  "latency_ms": 2048
+}

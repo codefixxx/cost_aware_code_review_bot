@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The async function poll_job now blocks the event loop by calling time.sleep, which is a serious performance and reliability issue.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/worker.py\",\"start_line\":2,\"end_line\":3,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"PERFORMANCE\",\"title\":\"Blocking sleep in async function\",\"description\":\"The async function poll_job uses time.sleep(2), which blocks the entire event loop for 2 seconds, negating the benefits of async and potentially freezing other coroutines. This can lead to degraded performance and unresponsive behavior.\",\"suggested_fix\":\"Replace time.sleep(2) with await asyncio.sleep(2) or remove the async keyword if the function is intended to be synchronous.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 532,
+    "output_tokens": 719,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-febbfe2a-4fbb-4c23-90db-b00cd7ff0b6d",
+  "finish_reason": "stop",
+  "latency_ms": 1527
+}

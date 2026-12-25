@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The added _apply_stylized_ranges method introduces no obvious logic, security, performance, or reliability issues based on the provided snippet.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 690,
+    "output_tokens": 273,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-cd2e880d-5b7c-4eb8-8e5e-44058bb84bf7",
+  "finish_reason": "stop",
+  "latency_ms": 1124
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR introduces a logic error in the checkout flow by passing cents directly to a tax calculation function that expects dollar amounts, resulting in incorrect tax computation.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/orders.py\",\"start_line\":1,\"end_line\":2,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Incorrect tax calculation due to passing cents instead of dollars\",\"description\":\"The checkout function now calls compute_tax with amount_cents directly. compute_tax expects a dollar amount, so passing cents causes the tax to be calculated on the cent value (e.g., 100 cents → tax 15 cents instead of 15 cents of $1.00). This leads to incorrect tax amounts and potentially incorrect total charges.\",\"suggested_fix\":\"Convert cents to dollars before calling compute_tax: return compute_tax(amount_cents / 100)\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 599,
+    "output_tokens": 943,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-ed419c5c-436e-478c-854a-3b7fdfeaf873",
+  "finish_reason": "stop",
+  "latency_ms": 1867
+}

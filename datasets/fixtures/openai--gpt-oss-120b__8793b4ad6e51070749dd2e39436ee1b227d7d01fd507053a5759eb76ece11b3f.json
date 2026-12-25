@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The checkout function now passes cents directly to compute_tax, causing unit mismatch and incorrect tax calculation.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/orders.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Unit mismatch in tax calculation\",\n      \"description\": \"checkout receives amount in cents but calls compute_tax with the raw cent value. compute_tax expects a dollar amount, so the tax is computed on a value 100x larger than intended, leading to severe overcharging.\",\n      \"suggested_fix\": \"Convert cents to dollars before calling compute_tax, e.g., `return compute_tax(amount_cents / 100.0)`.\",\n      \"confidence\": 0.98\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 599,
+    "output_tokens": 546,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-81dea886-8256-4634-838c-aafb547197d0",
+  "finish_reason": "stop",
+  "latency_ms": 1492
+}

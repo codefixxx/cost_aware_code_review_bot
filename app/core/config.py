@@ -109,8 +109,11 @@ class Settings(BaseSettings):
     )
 
     execution_mode: ExecutionMode = ExecutionMode.TEST
+    llm_provider: str | None = None
     groq_api_key: SecretStr | None = None
     groq_base_url: str = "https://api.groq.com/openai/v1"
+    gemini_api_key: SecretStr | None = None
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
 
     small_model_id: str = "openai/gpt-oss-20b"
     large_model_id: str = "openai/gpt-oss-120b"
@@ -135,9 +138,17 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def _validate_live_credentials(self) -> "Settings":
         if self.execution_mode == ExecutionMode.LIVE:
-            raw_key = self.groq_api_key.get_secret_value() if self.groq_api_key else ""
+            provider = (self.llm_provider or "groq").lower()
+            key_map = {
+                "groq": ("GROQ_API_KEY", self.groq_api_key),
+                "gemini": ("GEMINI_API_KEY", self.gemini_api_key),
+            }
+            if provider not in key_map:
+                raise ValueError(f"Unsupported LLM_PROVIDER '{provider}'.")
+            env_name, secret = key_map[provider]
+            raw_key = secret.get_secret_value() if secret else ""
             if not raw_key.strip():
-                raise ValueError("GROQ_API_KEY is required when EXECUTION_MODE=LIVE.")
+                raise ValueError(f"{env_name} is required when EXECUTION_MODE=LIVE.")
         return self
 
     @property

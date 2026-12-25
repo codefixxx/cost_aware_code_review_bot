@@ -21,6 +21,7 @@ class EvaluationMetrics(BaseModel):
     needs_adjudication: int
     precision: float
     recall: float
+    line_match_recall: float
     f1: float
     clean_pr_fpr: float
     total_input_tokens: int
@@ -92,6 +93,7 @@ def compute_evaluation_metrics(run: EvaluationRunResult) -> EvaluationMetrics:
 
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
     recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    line_match_recall = (tp + adj) / (tp + adj + fn) if (tp + adj + fn) > 0 else 0.0
     f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0
     clean_fpr = clean_with_fp / clean_total if clean_total > 0 else 0.0
 
@@ -108,6 +110,7 @@ def compute_evaluation_metrics(run: EvaluationRunResult) -> EvaluationMetrics:
         needs_adjudication=adj,
         precision=round(precision, 4),
         recall=round(recall, 4),
+        line_match_recall=round(line_match_recall, 4),
         f1=round(f1, 4),
         clean_pr_fpr=round(clean_fpr, 4),
         total_input_tokens=total_in,
@@ -136,7 +139,8 @@ def format_markdown_report(metrics: EvaluationMetrics) -> str:
             f"| TP / FP / FN / Needs Adj | {metrics.tp} / {metrics.fp} / "
             f"{metrics.fn} / {metrics.needs_adjudication} |",
             f"| Precision | {metrics.precision:.2%} |",
-            f"| Recall | {metrics.recall:.2%} |",
+            f"| Recall (Strict Category) | {metrics.recall:.2%} |",
+            f"| Line-Match Recall (TP + Adj) | {metrics.line_match_recall:.2%} |",
             f"| F1 Score | {metrics.f1:.2%} |",
             f"| Clean-PR False-Positive Rate | {metrics.clean_pr_fpr:.2%} |",
             f"| Tokens (Input / Output) | {metrics.total_input_tokens} / "

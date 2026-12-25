@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The recent change to normalize_email removes its safe handling of None, which can cause an AttributeError at runtime.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/profile.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Removed None handling causing AttributeError\",\n      \"description\": \"The function now calls email.strip() without checking for None. If callers pass None (as previously allowed), the code will raise an AttributeError, breaking functionality that relied on the original safe behavior.\",\n      \"suggested_fix\": \"Restore the original safe handling, e.g., `return (email or \\\"\\\").strip().lower()` or add an explicit `if email is None: return \\\"\\\"` guard before stripping.\",\n      \"confidence\": 0.98\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 531,
+    "output_tokens": 510,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-6792248f-cd76-4a11-aefe-2b2715b85838",
+  "finish_reason": "stop",
+  "latency_ms": 1436
+}

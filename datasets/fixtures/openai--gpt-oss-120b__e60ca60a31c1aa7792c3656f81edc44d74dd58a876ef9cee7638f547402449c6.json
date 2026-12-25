@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Added new test cases for zero-width characters; no functional changes or defects introduced.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 807,
+    "output_tokens": 285,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-9f1a9380-8d26-4d2f-88d8-aead4328a045",
+  "finish_reason": "stop",
+  "latency_ms": 1049
+}

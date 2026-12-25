@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR introduces signature changes to `BookAck` and `recalLen` that are not reflected in the rest of the codebase, likely causing compile-time failures. Additionally, the new logic may split nodes unnecessarily when `needSize` is zero or not properly validated.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"nocopy_linkbuffer.go\",\n      \"start_line\": 543,\n      \"end_line\": 543,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"BookAck signature changed without updating callers\",\n      \"description\": \"The `BookAck` function signature was changed from returning an error to returning a length. Existing callers that expect an error return will fail to compile. This change also alters the function's contract, potentially breaking runtime behavior if callers are not updated accordingly.\",\n      \"suggested_fix\": \"Update all callers of `BookAck` to match the new signature, or revert the signature change and keep the original error return.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"file_path\": \"nocopy_linkbuffer.go\",\n      \"start_line\": 587,\n      \"end_line\": 587,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"recalLen signature changed without updating callers\",\n      \"description\": \"The `recalLen` method now returns an int instead of an error. Callers that previously ignored the return value or expected an error will no longer compile. This change also modifies the method's side effects, potentially affecting length tracking logic elsewhere.\",\n      \"suggested_fix\": \"Adjust all invocations of `recalLen` to handle the new int return value, or restore the original error-return signature if the int return is not required.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"file_path\": \"nocopy_linkbuffer.go\",\n      \"start_line\": 561,\n      \"end_line\": 561,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Potential unnecessary node splitting when needSize <= 0\",\n      \"description\": \"The new logic splits the tail node when `length >= needSize && cap(b.flush.buf) > pagesize`. If `needSize` is zero or negative, the condition will always be true, causing the buffer to split nodes unnecessarily and potentially degrade performance.\",\n      \"suggested_fix\": \"Validate `needSize` to be positive before using it in the split condition, or add a guard clause to skip splitting when `needSize <= 0`.\",\n      \"confidence\": 0.8\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 964,
+    "output_tokens": 3878,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-4e78074b-0b55-4073-91dc-65855f4ddb1b",
+  "finish_reason": "stop",
+  "latency_ms": 5140
+}

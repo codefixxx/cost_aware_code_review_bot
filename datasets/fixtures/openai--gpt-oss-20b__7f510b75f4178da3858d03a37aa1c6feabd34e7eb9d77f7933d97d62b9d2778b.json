@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The updated CSV conversion logic introduces potential runtime errors and reliability issues due to insufficient input validation and incomplete escaping of CSV fields.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"server/utils/helpers/chat/convertTo.js\",\n      \"start_line\": 5,\n      \"end_line\": 18,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Potential TypeError when accessing .replace on undefined or non-string fields\",\n      \"description\": \"The code assumes that `item.prompt` and `item.response` are always strings. If either is undefined, null, or a non-string value, calling `.replace` will throw a TypeError, causing the entire CSV generation to fail.\",\n      \"suggested_fix\": \"Coerce the values to strings before calling replace, e.g. `String(item.prompt || '').replace(...)`, and similarly for `item.response`. Add defensive checks or default empty strings.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"file_path\": \"server/utils/helpers/chat/convertTo.js\",\n      \"start_line\": 5,\n      \"end_line\": 18,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RELIABILITY\",\n      \"title\": \"Missing escaping for id, username, workspace, and sent_at fields\",\n      \"description\": \"Only `prompt` and `response` are escaped for double quotes and newlines. If `id`, `username`, `workspace`, or `sent_at` contain commas, quotes, or newlines, the resulting CSV will be malformed, leading to data corruption or parsing errors.\",\n      \"suggested_fix\": \"Apply the same escaping logic to these fields, e.g. `const escapedId = \\`\"\\${String(item.id).replace(/\\\"/g, '\"\"')}\"\\`;` and use them in the row construction.\",\n      \"confidence\": 0.8\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 839,
+    "output_tokens": 2310,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-1f7cde8d-2747-4e9d-af63-990f2281793e",
+  "finish_reason": "stop",
+  "latency_ms": 3250
+}

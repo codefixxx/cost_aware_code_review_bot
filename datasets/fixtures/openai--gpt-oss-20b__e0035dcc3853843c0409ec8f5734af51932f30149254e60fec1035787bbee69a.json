@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR introduces an incomplete test function that will cause compile errors.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"internal/llminternal/agent_transfer_test.go\",\"start_line\":334,\"end_line\":338,\"line_side\":\"RIGHT\",\"severity\":\"CRITICAL\",\"category\":\"RUNTIME\",\"title\":\"Incomplete test function causing compile errors\",\"description\":\"The added test function TestAgentTransferProcessRequest_ is incomplete: it lacks closing braces for the function and the printer closure, and it never uses the declared variable `req`. This will result in a compile-time syntax error. Additionally, the function references fmt.Print, which may not be imported in this file, further risking a compile error.\",\"suggested_fix\":\"Add the missing closing braces to complete the printer function and the test function, use or remove the unused variable `req`, and ensure that fmt is imported if not already.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 571,
+    "output_tokens": 1343,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-0d8a1ffb-86bf-43f9-96b9-4835f17a9c07",
+  "finish_reason": "stop",
+  "latency_ms": 2237
+}

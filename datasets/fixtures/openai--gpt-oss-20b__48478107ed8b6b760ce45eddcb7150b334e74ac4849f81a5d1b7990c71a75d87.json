@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR replaces a simple space-to-hyphen replacement with a split-and-join approach, unintentionally altering whitespace handling. This change may break existing expectations for inputs containing tabs, newlines, or other non-space whitespace, and collapses multiple spaces into a single hyphen. No other critical defects are introduced.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/strings.py\",\"start_line\":1,\"end_line\":2,\"line_side\":\"RIGHT\",\"severity\":\"MEDIUM\",\"category\":\"LOGIC\",\"title\":\"Behavior change: whitespace handling\",\"description\":\"The new implementation uses split() which splits on any whitespace (spaces, tabs, newlines, etc.) and then joins with hyphens. The original code only replaced literal spaces. As a result, inputs containing tabs, newlines, or other whitespace will now produce hyphens where the original would preserve the whitespace, potentially breaking expected slug output. Additionally, multiple consecutive spaces are collapsed into a single hyphen, whereas the original produced multiple hyphens.\",\"suggested_fix\":\"If the intended behavior is to only replace spaces, revert to the original replace(' ', '-') logic or use split(' ') to preserve other whitespace characters. Alternatively, document the new behavior and update tests accordingly.\",\"confidence\":0.9}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 537,
+    "output_tokens": 2709,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-3f0193d9-cbff-4709-bd8d-9da4c558b7cd",
+  "finish_reason": "stop",
+  "latency_ms": 3538
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Blocking call introduced in async function poll_job, which can stall the event loop.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/worker.py\",\n      \"start_line\": 3,\n      \"end_line\": 3,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Blocking call in async function\",\n      \"description\": \"The async function `poll_job` now uses `time.sleep(2)`, which blocks the event loop. This defeats the purpose of async code, can cause performance degradation, and may lead to deadlocks or unresponsiveness in an asynchronous application.\",\n      \"suggested_fix\": \"Replace `time.sleep(2)` with `await asyncio.sleep(2)`. Ensure `import asyncio` is present and remove the unnecessary `import time` if not used elsewhere.\",\n      \"confidence\": 0.98\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 532,
+    "output_tokens": 574,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-11f8cd5f-a644-4b7e-80a0-546452ba7f02",
+  "finish_reason": "stop",
+  "latency_ms": 1582
+}

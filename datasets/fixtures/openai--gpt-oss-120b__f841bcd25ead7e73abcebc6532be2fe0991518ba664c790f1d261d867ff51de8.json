@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Added code creates a CONSOLE_CURSOR_INFO struct but does not initialize it, leading to use of uninitialized data at runtime.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"rich/_win32_console.py\",\n      \"start_line\": 364,\n      \"end_line\": 367,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Uninitialized CONSOLE_CURSOR_INFO struct\",\n      \"description\": \"The new code instantiates a CONSOLE_CURSOR_INFO object without calling the Windows API to fill it. The struct's fields will contain garbage values, and any later use (e.g., restoring cursor size) will produce undefined behavior or raise errors.\",\n      \"suggested_fix\": \"After creating the struct, call GetConsoleCursorInfo(handle, ctypes.byref(initial_cursor_info)) to populate it, and store the needed fields (e.g., dwSize) for later restoration.\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 585,
+    "output_tokens": 342,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-6384aae7-9d80-4b65-83a1-0333407cb048",
+  "finish_reason": "stop",
+  "latency_ms": 1246
+}

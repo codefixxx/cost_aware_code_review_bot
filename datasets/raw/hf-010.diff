@@ -1,0 +1,18 @@
+diff --git a/server/models/user.js b/server/models/user.js
+--- a/server/models/user.js
++++ b/server/models/user.js
+@@ -121,6 +122,16 @@ const User = {
+       return { user: this.filterFields(user), error: null };
+     } catch (error) {
+       console.error("FAILED TO CREATE USER.", error.message);
++      if (error instanceof Prisma.PrismaClientKnownRequestError) {
++        // P2002 is the unique constraint violation error code
++        if (error.code === "P2002") {
++          const target = error.meta?.target;
++          return {
++            user: null,
++            error: `A user with that ${target?.join(", ")} already exists`,
++          };
++        }
++      }
+       return { user: null, error: error.message };

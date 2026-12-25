@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The change removes the `brief` property from `SystemSettings`, which could cause runtime errors if other parts of the code rely on it.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"server/models/systemSettings.js\",\n      \"start_line\": 677,\n      \"end_line\": 680,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RELIABILITY\",\n      \"title\": \"Removal of `brief` property may break dependent code\",\n      \"description\": \"The diff deletes the `brief` property from the exported `SystemSettings` object. If any other module accesses `SystemSettings.brief`, it will now receive `undefined`, potentially leading to uncaught exceptions or incorrect behavior at runtime.\",\n      \"suggested_fix\": \"Search the codebase for references to `SystemSettings.brief` and either reintroduce the property with appropriate handling or update those references to use an alternative mechanism.\",\n      \"confidence\": 0.78\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 540,
+    "output_tokens": 481,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-39452638-96ee-4866-9584-c279afae373b",
+  "finish_reason": "stop",
+  "latency_ms": 1556
+}

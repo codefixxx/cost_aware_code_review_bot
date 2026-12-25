@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR introduces critical concurrency and runtime issues: missing imports, improper lock handling, and potential nil map writes.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pkg/types.go\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Missing import for sync\",\n      \"description\": \"The struct uses sync.Mutex but the sync package is not imported, causing a compile error.\",\n      \"suggested_fix\": \"Add `import \\\"sync\\\"` at the top of the file.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"file_path\": \"pkg/types.go\",\n      \"start_line\": 3,\n      \"end_line\": 3,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RELIABILITY\",\n      \"title\": \"Data map not initialized\",\n      \"description\": \"The `data` map field is declared but never initialized, leading to nil map writes and panics.\",\n      \"suggested_fix\": \"Initialize the map in a constructor or inline, e.g., `data: make(map[string]string)`.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"file_path\": \"pkg/store.go\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Missing unlock after lock\",\n      \"description\": \"The lock is acquired with `c.mu.Lock()` but never released, causing a deadlock.\",\n      \"suggested_fix\": \"Add `defer c.mu.Unlock()` immediately after acquiring the lock.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"file_path\": \"pkg/store.go\",\n      \"start_line\": 3,\n      \"end_line\": 3,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Early return without unlocking\",\n      \"description\": \"If the key is empty, the function returns while still holding the lock, leading to a deadlock.\",\n      \"suggested_fix\": \"Unlock before returning or use `defer` to ensure the lock is released.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"file_path\": \"pkg/store.go\",\n      \"start_line\": 4,\n      \"end_line\": 4,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Potential nil map write\",\n      \"description\": \"The `c.data` map may be nil if not initialized, causing a panic on assignment.\",\n      \"suggested_fix\": \"Check for nil before writing or ensure the map is initialized during construction.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 577,
+    "output_tokens": 3325,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-61891d2e-9037-4058-83f7-2a69fd95c4f6",
+  "finish_reason": "stop",
+  "latency_ms": 4473
+}

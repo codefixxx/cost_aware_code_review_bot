@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"No issues detected in the modified __getitem__ logic.\",\"review_status\":\"NO_ISSUES\",\"findings\":[]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 629,
+    "output_tokens": 504,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-62a68ed1-c4a6-41cb-b3bf-bedd62600b64",
+  "finish_reason": "stop",
+  "latency_ms": 1752
+}

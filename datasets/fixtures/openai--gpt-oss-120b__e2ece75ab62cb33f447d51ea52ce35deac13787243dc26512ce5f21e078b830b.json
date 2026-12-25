@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Logic error introduced: retry condition inverted, causing incorrect retry behavior.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pkg/retry.go\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect retry condition\",\n      \"description\": \"The function now returns true when `attempts > maxRetries` instead of the intended `attempts < maxRetries`. This will cause the system to retry after exceeding the maximum number of attempts and skip retries before reaching the limit, leading to potential infinite loops or premature termination of retry logic.\",\n      \"suggested_fix\": \"Revert the condition to `if attempts < maxRetries {`.\",\n      \"confidence\": 0.98\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 541,
+    "output_tokens": 362,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-2729113a-ddc3-438e-80d7-94b81e8a19b1",
+  "finish_reason": "stop",
+  "latency_ms": 1437
+}

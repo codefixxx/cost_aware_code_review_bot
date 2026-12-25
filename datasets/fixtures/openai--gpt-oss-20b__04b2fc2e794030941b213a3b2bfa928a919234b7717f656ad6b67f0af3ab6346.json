@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR introduces a subtle data corruption risk by converting all values to strings in __setitem__, potentially masking type errors and corrupting stored data.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"gpt_engineer/db.py\",\"start_line\":17,\"end_line\":23,\"line_side\":\"RIGHT\",\"severity\":\"MEDIUM\",\"category\":\"RELIABILITY\",\"title\":\"Unintended type conversion in __setitem__\",\"description\":\"The change casts the value to a string before writing it to disk. If the caller passes a non-string type (e.g., bytes, dict, or custom object), the original implementation would raise a TypeError, making the issue obvious. The new implementation silently writes the string representation (e.g., \\\"b'...'\\\") which can corrupt data and lead to hard-to-diagnose bugs. This is especially problematic if the database is expected to store binary or structured data.\",\"suggested_fix\":\"Remove the str() conversion and write the value directly, or explicitly validate that val is a string before writing. For example:\\n\\n```python\\nif not isinstance(val, str):\\n    raise TypeError(\\\"Value must be a string\\\")\\nwith open(self.path / key, 'w', encoding='utf-8') as f:\\n    f.write(val)\\n```\",\"confidence\":0.9}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 667,
+    "output_tokens": 2633,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-dc908c73-2cf4-4e3c-bccb-867ef0698e97",
+  "finish_reason": "stop",
+  "latency_ms": 3750
+}

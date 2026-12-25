@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The added per‑user query introduces an N+1 query pattern, which can cause significant performance degradation for large user lists.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/reports.py\",\n      \"start_line\": 4,\n      \"end_line\": 4,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"PERFORMANCE\",\n      \"title\": \"Inefficient per‑user database queries (N+1 problem)\",\n      \"description\": \"The function now executes a separate SELECT statement for each user ID in the list. For many users this results in a large number of round‑trips to the database, increasing latency and load. This pattern is known as the N+1 query problem.\",\n      \"suggested_fix\": \"Replace the loop with a single query that retrieves orders for all requested users, e.g.:\\n```python\\ndef load_user_orders(db, user_ids: list[int]) -> list[object]:\\n    if not user_ids:\\n        return []\\n    placeholders = ','.join(['%s'] * len(user_ids))\\n    query = f\\\"SELECT * FROM orders WHERE user_id IN ({placeholders})\\\"\\n    rows = db.query(query, tuple(user_ids))\\n    return list(rows) if rows else []\\n```\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 555,
+    "output_tokens": 744,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-1fff336a-b8c4-460a-b5dd-e7a7b7f059ef",
+  "finish_reason": "stop",
+  "latency_ms": 1919
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR introduces a runtime bug by removing the await on an async function call, causing getUserEmail to return undefined.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/userHandler.ts\",\"start_line\":2,\"end_line\":2,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"RUNTIME\",\"title\":\"Missing await on async fetchUser call\",\"description\":\"fetchUser returns a Promise; without await, the variable `user` holds a Promise, so accessing `user.email` yields undefined and getUserEmail resolves to undefined.\",\"suggested_fix\":\"Add `await` before `fetchUser(id)` to correctly await the Promise.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 540,
+    "output_tokens": 426,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-f62b6d68-b349-4efb-821f-81499cf0a5fb",
+  "finish_reason": "stop",
+  "latency_ms": 1359
+}

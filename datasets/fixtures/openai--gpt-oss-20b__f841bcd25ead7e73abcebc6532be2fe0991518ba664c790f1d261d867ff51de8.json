@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR adds an unused, uninitialized cursor info variable with a misleading comment, potentially causing incorrect behavior if the variable is later used.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"rich/_win32_console.py\",\n      \"start_line\": 364,\n      \"end_line\": 366,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Uninitialized cursor info variable\",\n      \"description\": \"The added code creates a new CONSOLE_CURSOR_INFO instance but never populates it with the current cursor state. The comment claims it stores the current cursor size, yet no API call (e.g., GetConsoleCursorInfo) is made to fill the structure. If the variable is used later, it will contain zeroed data, leading to incorrect cursor handling or silent failures.\",\n      \"suggested_fix\": \"Replace the line with a call to GetConsoleCursorInfo(handle, byref(initial_cursor_info)) to actually retrieve the cursor information, or remove the variable if it is not needed.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 585,
+    "output_tokens": 1076,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-f7a717f4-2272-4a88-be9c-7a7afb2691cf",
+  "finish_reason": "stop",
+  "latency_ms": 2083
+}

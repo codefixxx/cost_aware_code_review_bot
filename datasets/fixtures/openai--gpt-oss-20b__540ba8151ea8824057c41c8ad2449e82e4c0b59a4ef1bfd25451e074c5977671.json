@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The added AuthInterceptor.Intercept method lacks required return statements, causing a compile error.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"examples/web/main.go\",\"start_line\":48,\"end_line\":67,\"line_side\":\"RIGHT\",\"severity\":\"CRITICAL\",\"category\":\"LOGIC\",\"title\":\"Missing return statement in Intercept method\",\"description\":\"The Intercept method declares a return type of (context.Context, error) but does not return any values, leading to a compile-time error and preventing the interceptor from being used.\",\"suggested_fix\":\"Add a return statement such as `return ctx, nil` at the end of the method.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 624,
+    "output_tokens": 1161,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-92a29000-1beb-47f4-9f30-26bc73eb1d42",
+  "finish_reason": "stop",
+  "latency_ms": 1993
+}

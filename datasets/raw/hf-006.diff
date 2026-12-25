@@ -1,0 +1,10 @@
+diff --git a/rich/_win32_console.py b/rich/_win32_console.py
+--- a/rich/_win32_console.py
++++ b/rich/_win32_console.py
+@@ -340,6 +364,12 @@ def __init__(self, file: "IO[str]") -> None:
+         default_text = GetConsoleScreenBufferInfo(handle).wAttributes
+         self._default_text = default_text
+ 
++        # Store the current cursor size
++        # @link https://docs.microsoft.com/en-us/windows/console/console-cursor-info-str
++        initial_cursor_info = CONSOLE_CURSOR_INFO()

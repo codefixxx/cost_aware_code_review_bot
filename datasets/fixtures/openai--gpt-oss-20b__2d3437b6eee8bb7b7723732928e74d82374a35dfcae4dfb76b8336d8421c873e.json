@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Added MAX_RETRIES constant; no defects detected.\",\"review_status\":\"NO_ISSUES\",\"findings\":[]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 520,
+    "output_tokens": 167,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-2ed885fe-f24c-4781-8c01-4960927b60a1",
+  "finish_reason": "stop",
+  "latency_ms": 1136
+}

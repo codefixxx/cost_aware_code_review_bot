@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The change replaces proper map initialization with a nil map, leading to a runtime panic when assigning to the map.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pkg/config.go\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Nil map assignment causes panic\",\n      \"description\": \"The modification changes `h := make(map[string]string)` to `var h map[string]string`. In Go, a map declared without initialization is nil. The subsequent statement `h[\\\"Accept\\\"] = \\\"application/json\\\"` attempts to write to a nil map, which triggers a runtime panic, breaking the application.\",\n      \"suggested_fix\": \"Initialize the map before use, e.g., `h := make(map[string]string)` or `h = map[string]string{}`.\",\n      \"confidence\": 0.99\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 538,
+    "output_tokens": 470,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-04fdb073-eea9-401d-8ae6-6dd9ba9d84d8",
+  "finish_reason": "stop",
+  "latency_ms": 1488
+}
