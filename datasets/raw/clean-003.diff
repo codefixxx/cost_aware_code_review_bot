@@ -1,0 +1,10 @@
+diff --git a/pkg/strings.go b/pkg/strings.go
+index 111..222 100644
+--- a/pkg/strings.go
++++ b/pkg/strings.go
+@@ -1,3 +1,4 @@
++import "strings"
+ func normalizeHost(host string) string {
+-	return host
++	return strings.TrimSpace(strings.ToLower(host))
+ }

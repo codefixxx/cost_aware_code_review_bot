@@ -1,0 +1,10 @@
+diff --git a/src/userHandler.ts b/src/userHandler.ts
+index 111..222 100644
+--- a/src/userHandler.ts
++++ b/src/userHandler.ts
+@@ -1,4 +1,4 @@
+ export async function getUserEmail(id: string): Promise<string> {
+-  const user = await fetchUser(id);
++  const user = fetchUser(id);
+   return user.email;
+ }

@@ -1,0 +1,16 @@
+diff --git a/src/tax.py b/src/tax.py
+index 111..222 100644
+--- a/src/tax.py
++++ b/src/tax.py
+@@ -1,2 +1,2 @@
+ def compute_tax(amount_dollars: float) -> float:
+-    return round(amount_dollars * 0.1, 2)
++    return round(amount_dollars * 0.15, 2)
+diff --git a/src/orders.py b/src/orders.py
+index 111..222 100644
+--- a/src/orders.py
++++ b/src/orders.py
+@@ -1,2 +1,2 @@
+ def checkout(amount_cents: int) -> float:
+-    return compute_tax(amount_cents / 100)
++    return compute_tax(amount_cents)

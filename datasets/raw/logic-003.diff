@@ -1,0 +1,12 @@
+diff --git a/src/pricing.ts b/src/pricing.ts
+index 111..222 100644
+--- a/src/pricing.ts
++++ b/src/pricing.ts
+@@ -1,4 +1,4 @@
+ export function isFreeTier(plan: string): boolean {
+-  if (plan === "free") {
++  if ((plan = "free")) {
+     return true;
+   }
+   return false;
+ }

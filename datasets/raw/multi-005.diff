@@ -1,0 +1,16 @@
+diff --git a/src/producer.py b/src/producer.py
+index 111..222 100644
+--- a/src/producer.py
++++ b/src/producer.py
+@@ -1,2 +1,2 @@
+ def build_event(uid: int) -> dict[str, int]:
+-    return {"userId": uid}
++    return {"user_id": uid}
+diff --git a/src/consumer.py b/src/consumer.py
+index 111..222 100644
+--- a/src/consumer.py
++++ b/src/consumer.py
+@@ -1,2 +1,2 @@
+ def handle_event(event: dict[str, int]) -> int:
+-    return event["userId"]
++    return int(event["userId"])

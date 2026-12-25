@@ -1,0 +1,9 @@
+diff --git a/src/auth/admin_api.py b/src/auth/admin_api.py
+index 111..222 100644
+--- a/src/auth/admin_api.py
++++ b/src/auth/admin_api.py
+@@ -1,4 +1,2 @@
+ def delete_account(actor, account_id: str) -> None:
+-    if not actor.is_admin:
+-        raise PermissionError("Admin required")
+     repo.delete(account_id)
