@@ -101,3 +101,34 @@ Replay recorded fixtures offline for zero-cost routing experiments:
 ```bash
 python -m app.evaluation.cli run --experiment routed --mode EVALUATION
 ```
+
+---
+
+## Benchmark Results (Free-Tier Evaluation)
+
+### 1. Synthetic Multi-Language Benchmark (`datasets/manifests/v1.json`, 30 PRs)
+
+| Provider / Model | Completed / Failed | Precision | Strict Recall | Line-Match Recall | F1 Score | Clean-PR FPR | Latency (p50) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Groq `gpt-oss-20b` (small) | 24 / 6 | 68.18% | 71.43% | — | 69.77% | 14.29% | 2.8s |
+| Groq `gpt-oss-120b` (large) | 22 / 8 | 89.47% | 77.27% | — | 82.93% | 14.29% | 1.9s |
+| Groq `routed` | 26 / 4 | 80.95% | 80.95% | 82.61% | 80.95% | 14.29% | — |
+| Gemini `gemini-3.5-flash-lite` (small) | 29 / 1 | 95.00% | 95.00% | 95.65% | 95.00% | 14.29% | 2.1s |
+| Gemini `gemini-3.5-flash` (large) | 15 / 15 | 100.00% | 63.64% | 65.22% | 77.78% | 0.00% | 27.2s |
+| Gemini `routed` | 27 / 3 | 94.74% | 85.71% | 86.96% | 90.00% | 14.29% | — |
+
+### 2. Real GitHub PR Sample (`datasets/manifests/hf-v1.json`, 18 PRs from `ronantakizawa/github-codereview`)
+
+| Provider / Model | Completed / Failed | Precision | Strict Recall | Line-Match Recall | Clean-PR FPR | Output Tokens | Latency (p50) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Groq `gpt-oss-20b` (small) | 13 / 5 | 28.57% | 25.00% | — | 40.00% | 27,934 | 5.1s |
+| Groq `gpt-oss-120b` (large) | 17 / 1 | 25.00% | 33.33% | 69.23% | 20.00% | 9,923 | 8.3s |
+| Gemini `gemini-3.5-flash-lite` (small) | 18 / 0 | 16.67% | 11.11% | 38.46% | 40.00% | 2,660 | 2.1s |
+
+---
+
+## Known Limitations (By Design)
+
+- **Diff-only context:** Reviews only the PR diff hunks and metadata, not untouched repository files, imports, or cross-file callers.
+- **No code or linter execution:** Does not execute `pytest`, `mypy`, `tsc`, `eslint`, or `ruff` in a sandbox; relies on CI for compilation, type checking, and style rules.
+- **No subjective style enforcement:** Without repo-specific guidelines, it targets concrete logic, runtime, security, performance, and reliability defects rather than naming/formatting preferences.

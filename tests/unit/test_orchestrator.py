@@ -248,3 +248,74 @@ async def test_orchestrator_returns_failed_on_invalid_json_output() -> None:
     res = await orchestrator.review_pr(pr_diff)
     assert res.review_status == ReviewStatus.FAILED
     assert res.failure_reason == "INVALID_OUTPUT"
+
+
+async def test_orchestrator_escalates_on_invalid_output_and_low_confidence() -> None:
+    models_cfg = load_models_config(Path("configs/models.yaml"))
+    routing_cfg = load_routing_config(Path("configs/routing.yaml"))
+    pricing_cfg = load_pricing_config(Path("configs/pricing.yaml"))
+
+    class EscalatingFakeProvider:
+        def __init__(self, small_content: str, large_content: str) -> None:
+            self.small_content = small_content
+            self.large_content = large_content
+            self.models_called: list[str] = []
+
+        async def generate(
+            self,
+            *,
+            model: str,
+            system_prompt: str,
+            user_prompt: str,
+            max_output_tokens: int,
+            timeout_seconds: float,
+        ) -> LLMResponse:
+            self.models_called.append(model)
+            content = (
+                self.small_content
+                if model == models_cfg.tiers.small.model_id
+                else self.large_content
+            )
+            return LLMResponse(
+                content=content,
+                provider="mock",
+                requested_model=model,
+                actual_model=model,
+                usage=TokenUsage(input_tokens=10, output_tokens=5),
+                latency_ms=10,
+            )
+
+    pr_diff = parse_unified_diff(SAMPLE_DIFF, repository="org/repo", pr_number=5)
+    valid_large = (
+        '{"summary":"Confirmed bug","review_status":"COMPLETED","findings":[{'
+        '"file_path":"src/math_utils.py",'
+        '"start_line":2,"end_line":2,"line_side":"RIGHT","severity":"HIGH","category":"LOGIC",'
+        '"title":"Bug","description":"Desc","confidence":0.95}]}'
+    )
+
+    p1 = EscalatingFakeProvider("not-json", valid_large)
+    orch1 = ReviewOrchestrator(
+        provider=p1, models_cfg=models_cfg, routing_cfg=routing_cfg, pricing_cfg=pricing_cfg
+    )
+    res1 = await orch1.review_pr(pr_diff)
+    assert p1.models_called == [models_cfg.tiers.small.model_id, models_cfg.tiers.large.model_id]
+    assert res1.review_status == ReviewStatus.COMPLETED
+    assert res1.routing_decision.tier.value == "large"
+    assert "escalated:INVALID_OUTPUT" in res1.routing_decision.route_reason
+    assert res1.usage.input_tokens == 20
+
+    low_conf_small = (
+        '{"summary":"Unsure","review_status":"COMPLETED","findings":[{'
+        '"file_path":"src/math_utils.py",'
+        '"start_line":2,"end_line":2,"line_side":"RIGHT","severity":"LOW","category":"LOGIC",'
+        '"title":"Maybe","description":"Speculative","confidence":0.40}]}'
+    )
+    p2 = EscalatingFakeProvider(low_conf_small, valid_large)
+    orch2 = ReviewOrchestrator(
+        provider=p2, models_cfg=models_cfg, routing_cfg=routing_cfg, pricing_cfg=pricing_cfg
+    )
+    res2 = await orch2.review_pr(pr_diff)
+    assert p2.models_called == [models_cfg.tiers.small.model_id, models_cfg.tiers.large.model_id]
+    assert res2.review_status == ReviewStatus.COMPLETED
+    assert "escalated:LOW_CONFIDENCE" in res2.routing_decision.route_reason
+    assert len(res2.valid_findings) == 1

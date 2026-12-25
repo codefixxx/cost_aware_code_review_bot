@@ -11,7 +11,7 @@ from app.cache.review_cache import (
     ReviewCache,
     ReviewCacheKeyInputs,
 )
-from app.core.config import ModelsConfig, PricingConfig, RoutingConfig
+from app.core.config import ModelProfile, ModelsConfig, PricingConfig, RoutingConfig
 from app.diff.parser import DiffLimits, PreparedDiff, prepare_diff_for_review
 from app.domain.models import (
     CacheStatus,
@@ -44,6 +44,7 @@ from app.reviewer.validator import (
     InvalidReviewOutputError,
     RejectedFinding,
     UnanchoredFinding,
+    ValidatedReviewResult,
     validate_llm_review_output,
 )
 from app.routing.router import route_pull_request
@@ -85,6 +86,19 @@ def _map_provider_error(exc: LLMProviderError) -> str:
     if isinstance(exc, LLMTransientError):
         return "PROVIDER_TRANSIENT_ERROR"
     return "PROVIDER_ERROR"
+
+
+def _combine_usage(first: TokenUsage | None, second: TokenUsage) -> TokenUsage:
+    if first is None:
+        return second
+    has_in = first.input_tokens is not None or second.input_tokens is not None
+    has_out = first.output_tokens is not None or second.output_tokens is not None
+    in_tok = (first.input_tokens or 0) + (second.input_tokens or 0)
+    out_tok = (first.output_tokens or 0) + (second.output_tokens or 0)
+    return TokenUsage(
+        input_tokens=in_tok if has_in else None,
+        output_tokens=out_tok if has_out else None,
+    )
 
 
 class ReviewOrchestrator:
@@ -191,70 +205,138 @@ class ReviewOrchestrator:
         system_prompt = build_system_prompt()
         user_prompt = build_user_prompt(pr_diff, prepared)
 
-        if self._rate_limiter is not None:
-            estimated_tokens = max(1, (len(system_prompt) + len(user_prompt)) // 4)
-            rl_decision = self._rate_limiter.check_and_consume(
-                decision.model_id,
-                profile.limits,
-                estimated_tokens=estimated_tokens,
-            )
-            if not rl_decision.allowed:
-                reason = "QUOTA_EXHAUSTED" if rl_decision.quota_exhausted else "RATE_LIMITED"
-                return ReviewExecutionResult(
-                    review_status=ReviewStatus.FAILED,
-                    summary=f"Blocked by rate limiter: {rl_decision.reason}",
-                    routing_decision=decision,
-                    cache_status=cache_status,
-                    provider=self._models_cfg.provider,
-                    requested_model=decision.model_id,
-                    cost=calculate_cost(decision.model_id, TokenUsage(), self._pricing_cfg),
-                    latency_ms=int((time.perf_counter() - start) * 1000),
-                    failure_reason=reason,
-                    skipped_files=prepared.skipped_files,
+        async def _run_tier(
+            target_profile: ModelProfile,
+        ) -> tuple[
+            ValidatedReviewResult | None,
+            TokenUsage,
+            str,
+            str | None,
+            float | None,
+            str | None,
+        ]:
+            if self._rate_limiter is not None:
+                estimated_tokens = max(1, (len(system_prompt) + len(user_prompt)) // 4)
+                rl_decision = self._rate_limiter.check_and_consume(
+                    target_profile.model_id,
+                    target_profile.limits,
+                    estimated_tokens=estimated_tokens,
+                )
+                if not rl_decision.allowed:
+                    reason = "QUOTA_EXHAUSTED" if rl_decision.quota_exhausted else "RATE_LIMITED"
+                    return (
+                        None,
+                        TokenUsage(),
+                        self._models_cfg.provider,
+                        None,
+                        None,
+                        reason,
+                    )
+
+            try:
+                resp = await self._provider.generate(
+                    model=target_profile.model_id,
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    max_output_tokens=target_profile.max_output_tokens,
+                    timeout_seconds=target_profile.timeout_seconds,
+                )
+            except LLMProviderError as exc:
+                return (
+                    None,
+                    TokenUsage(),
+                    self._models_cfg.provider,
+                    None,
+                    None,
+                    _map_provider_error(exc),
                 )
 
-        try:
-            llm_resp = await self._provider.generate(
-                model=decision.model_id,
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                max_output_tokens=profile.max_output_tokens,
-                timeout_seconds=profile.timeout_seconds,
-            )
-        except LLMProviderError as exc:
-            return ReviewExecutionResult(
-                review_status=ReviewStatus.FAILED,
-                summary=f"Provider failure: {exc}",
-                routing_decision=decision,
-                cache_status=cache_status,
-                provider=self._models_cfg.provider,
-                requested_model=decision.model_id,
-                cost=calculate_cost(decision.model_id, TokenUsage(), self._pricing_cfg),
-                latency_ms=int((time.perf_counter() - start) * 1000),
-                failure_reason=_map_provider_error(exc),
-                skipped_files=prepared.skipped_files,
+            try:
+                val = validate_llm_review_output(resp.content, pr_diff)
+            except InvalidReviewOutputError:
+                return (
+                    None,
+                    resp.usage,
+                    resp.provider,
+                    resp.actual_model,
+                    resp.provider_cost_usd,
+                    "INVALID_OUTPUT",
+                )
+
+            return (
+                val,
+                resp.usage,
+                resp.provider,
+                resp.actual_model,
+                resp.provider_cost_usd,
+                None,
             )
 
-        try:
-            validated = validate_llm_review_output(llm_resp.content, pr_diff)
-        except InvalidReviewOutputError as exc:
+        (
+            validated,
+            total_usage,
+            resp_provider,
+            actual_model,
+            provider_cost_usd,
+            err_reason,
+        ) = await _run_tier(profile)
+
+        escalation_reason: str | None = None
+        can_escalate = (
+            decision.tier == ModelTier.SMALL
+            and self._models_cfg.tiers.large.model_id != decision.model_id
+        )
+        if can_escalate:
+            if err_reason == "INVALID_OUTPUT":
+                escalation_reason = "INVALID_OUTPUT"
+            elif validated is not None and any(
+                rf.validation_status == "LOW_CONFIDENCE" for rf in validated.rejected_findings
+            ):
+                escalation_reason = "LOW_CONFIDENCE"
+
+        if escalation_reason is not None:
+            large_profile = self._models_cfg.tiers.large
+            (
+                esc_validated,
+                esc_usage,
+                esc_provider,
+                esc_actual_model,
+                esc_cost_usd,
+                esc_err_reason,
+            ) = await _run_tier(large_profile)
+            total_usage = _combine_usage(total_usage, esc_usage)
+            if esc_validated is not None or err_reason == "INVALID_OUTPUT":
+                validated = esc_validated
+                resp_provider = esc_provider
+                actual_model = esc_actual_model
+                provider_cost_usd = esc_cost_usd
+                err_reason = esc_err_reason
+                decision = decision.model_copy(
+                    update={
+                        "tier": ModelTier.LARGE,
+                        "model_id": large_profile.model_id,
+                        "route_reason": f"{decision.route_reason}+escalated:{escalation_reason}",
+                    }
+                )
+
+        if validated is None:
             return ReviewExecutionResult(
                 review_status=ReviewStatus.FAILED,
-                summary=f"Invalid structured output: {exc}",
+                summary=f"Review failed ({err_reason}).",
                 routing_decision=decision,
                 cache_status=cache_status,
-                provider=llm_resp.provider,
-                requested_model=llm_resp.requested_model,
-                actual_model=llm_resp.actual_model,
-                usage=llm_resp.usage,
+                provider=resp_provider,
+                requested_model=decision.model_id,
+                actual_model=actual_model,
+                usage=total_usage,
                 cost=calculate_cost(
                     decision.model_id,
-                    llm_resp.usage,
+                    total_usage,
                     self._pricing_cfg,
-                    provider_cost_usd=llm_resp.provider_cost_usd,
+                    provider_cost_usd=provider_cost_usd,
                 ),
                 latency_ms=int((time.perf_counter() - start) * 1000),
-                failure_reason="INVALID_OUTPUT",
+                failure_reason=err_reason,
                 skipped_files=prepared.skipped_files,
             )
 
@@ -271,10 +353,10 @@ class ReviewOrchestrator:
                     valid_findings=validated.valid_findings,
                     unanchored_findings=validated.unanchored_findings,
                     model_id=decision.model_id,
-                    actual_model=llm_resp.actual_model,
-                    provider=llm_resp.provider,
-                    input_tokens=llm_resp.usage.input_tokens,
-                    output_tokens=llm_resp.usage.output_tokens,
+                    actual_model=actual_model,
+                    provider=resp_provider,
+                    input_tokens=total_usage.input_tokens,
+                    output_tokens=total_usage.output_tokens,
                 ),
             )
 
@@ -286,15 +368,15 @@ class ReviewOrchestrator:
             rejected_findings=validated.rejected_findings,
             routing_decision=decision,
             cache_status=cache_status,
-            provider=llm_resp.provider,
-            requested_model=llm_resp.requested_model,
-            actual_model=llm_resp.actual_model,
-            usage=llm_resp.usage,
+            provider=resp_provider,
+            requested_model=decision.model_id,
+            actual_model=actual_model,
+            usage=total_usage,
             cost=calculate_cost(
                 decision.model_id,
-                llm_resp.usage,
+                total_usage,
                 self._pricing_cfg,
-                provider_cost_usd=llm_resp.provider_cost_usd,
+                provider_cost_usd=provider_cost_usd,
             ),
             latency_ms=int((time.perf_counter() - start) * 1000),
             skipped_files=prepared.skipped_files,
