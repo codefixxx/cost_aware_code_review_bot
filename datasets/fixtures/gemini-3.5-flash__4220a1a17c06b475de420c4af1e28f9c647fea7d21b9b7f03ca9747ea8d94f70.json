@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Found a critical runtime panic introduced by writing to an uninitialized nil map.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pkg/config.go\",\n      \"start_line\": 2,\n      \"end_line\": 3,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Assignment to entry in nil map panics\",\n      \"description\": \"Declaring `var h map[string]string` leaves `h` as a `nil` map. Writing key-value entries to a `nil` map in Go triggers an unrecoverable runtime panic.\",\n      \"suggested_fix\": \"Initialize the map using `h := make(map[string]string)` or a map literal `h := map[string]string{\\\"Accept\\\": \\\"application/json\\\"}`.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 590,
+    "output_tokens": 235,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "Z3Qua53zBYrFg8UPz8eA6QU",
+  "finish_reason": "stop",
+  "latency_ms": 26050
+}

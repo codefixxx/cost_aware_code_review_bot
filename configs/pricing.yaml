@@ -15,3 +15,15 @@ models:
     output_per_million_usd: 0.0
     equivalent_input_per_million_usd: null
     equivalent_output_per_million_usd: null
+  "gemini-3.5-flash-lite":
+    actual_tier: "free"
+    input_per_million_usd: 0.0
+    output_per_million_usd: 0.0
+    equivalent_input_per_million_usd: null
+    equivalent_output_per_million_usd: null
+  "gemini-3.5-flash":
+    actual_tier: "free"
+    input_per_million_usd: 0.0
+    output_per_million_usd: 0.0
+    equivalent_input_per_million_usd: null
+    equivalent_output_per_million_usd: null

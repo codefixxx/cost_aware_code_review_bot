@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Added helper functions and constants for user namespace artifacts without using them in the service methods.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 640,
+    "output_tokens": 45,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "CHYua-T6G8m_694PqdXWmQ8",
+  "finish_reason": "stop",
+  "latency_ms": 1157
+}

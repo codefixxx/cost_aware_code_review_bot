@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Replacing constant-time token comparison with standard string equality introduces a timing side-channel vulnerability.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/auth/verify.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Timing attack vulnerability in token comparison\",\n      \"description\": \"Using standard string equality (==) for sensitive token verification exposes the comparison to timing side-channel attacks, allowing an attacker to infer token contents through response timing variations.\",\n      \"suggested_fix\": \"Use `hmac.compare_digest(provided, expected)` to perform a constant-time comparison.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 583,
+    "output_tokens": 206,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "HXUua9jpBNLB694Pnuix4As",
+  "finish_reason": "stop",
+  "latency_ms": 27333
+}

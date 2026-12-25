@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR modifies checkout to pass amount_cents directly to compute_tax instead of converting to dollars, causing a currency unit mismatch.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/orders.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Passing cents instead of dollars to compute_tax\",\n      \"description\": \"compute_tax expects a dollar amount (`amount_dollars`), but `checkout` now passes `amount_cents` directly without dividing by 100, resulting in incorrect tax calculations.\",\n      \"suggested_fix\": \"return compute_tax(amount_cents / 100)\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 656,
+    "output_tokens": 219,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "cXIua4moC7q_694PgaDc4A8",
+  "finish_reason": "stop",
+  "latency_ms": 1608
+}

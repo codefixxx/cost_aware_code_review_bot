@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR removes secure timing-attack resistant comparison in favor of standard string equality.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/auth/verify.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Timing attack vulnerability in token verification\",\n      \"description\": \"Using standard equality (`==`) to compare tokens leaks timing information, allowing attackers to guess tokens character by character.\",\n      \"suggested_fix\": \"Restore `hmac.compare_digest(provided, expected)` for constant-time comparison.\",\n      \"confidence\": 0.99\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 583,
+    "output_tokens": 192,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "XXIua8ObCYWR694PgOPakAc",
+  "finish_reason": "stop",
+  "latency_ms": 1507
+}

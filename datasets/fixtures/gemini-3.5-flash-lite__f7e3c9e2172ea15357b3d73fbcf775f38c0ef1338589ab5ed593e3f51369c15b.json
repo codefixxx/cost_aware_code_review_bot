@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR adds a new method to apply stylized ranges to syntax highlighting, but the implementation is currently incomplete and cuts off mid-logic.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"rich/syntax.py\",\n      \"start_line\": 743,\n      \"end_line\": 823,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incomplete implementation of _apply_stylized_ranges\",\n      \"description\": \"The method _apply_stylized_ranges is cut off immediately after calculating newline offsets, leaving the core styling logic unimplemented.\",\n      \"suggested_fix\": \"Complete the method logic or remove it if it is not ready for review.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 759,
+    "output_tokens": 215,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "5XUua6j9OO7dg8UPsKeYwAc",
+  "finish_reason": "stop",
+  "latency_ms": 1893
+}

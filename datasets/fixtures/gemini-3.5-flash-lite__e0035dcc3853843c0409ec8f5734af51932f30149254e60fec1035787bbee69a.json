@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR introduces an incomplete unit test function `TestAgentTransferProcessRequest_` which is left cut off and fails to compile.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"internal/llminternal/agent_transfer_test.go\",\n      \"start_line\": 337,\n      \"end_line\": 376,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Incomplete test function causes compilation failure\",\n      \"description\": \"The test function TestAgentTransferProcessRequest_ is abruptly cut off and lacks closing braces and function completion, causing a compilation error.\",\n      \"suggested_fix\": \"Complete the implementation of TestAgentTransferProcessRequest_ or remove it if it is unfinished work.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 631,
+    "output_tokens": 222,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "-3Uua_frOaTm694Pwu-8oQk",
+  "finish_reason": "stop",
+  "latency_ms": 3381
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Added Prisma unique constraint error handling to User creation.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 714,
+    "output_tokens": 38,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "AnYua4D1JuOjqfkPwNaKQQ",
+  "finish_reason": "stop",
+  "latency_ms": 3072
+}

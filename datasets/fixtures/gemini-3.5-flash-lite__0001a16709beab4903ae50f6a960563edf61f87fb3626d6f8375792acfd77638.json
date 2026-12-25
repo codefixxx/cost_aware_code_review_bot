@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR adds a documentation line to the README file.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 554,
+    "output_tokens": 39,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "3nIua_atO9y54t4PpPvmoAY",
+  "finish_reason": "stop",
+  "latency_ms": 1864
+}

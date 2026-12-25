@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes null-handling from `normalize_email`, which introduces a runtime `AttributeError` when `None` is passed.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/profile.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Unhandled `None` value causing `AttributeError`\",\n      \"description\": \"Removing `(email or \\\"\\\")` causes an `AttributeError` at runtime whenever `email` is `None`, despite the type hint explicitly accepting `str | None`.\",\n      \"suggested_fix\": \"Restore the fallback for `None`: `return (email or \\\"\\\").strip().lower()`.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 573,
+    "output_tokens": 224,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "6HMua--ELKvFg8UPt9zsqQE",
+  "finish_reason": "stop",
+  "latency_ms": 14219
+}

@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Replaced non-blocking asynchronous sleep with synchronous blocking sleep inside an async function.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/worker.py\",\n      \"start_line\": 2,\n      \"end_line\": 4,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"PERFORMANCE\",\n      \"title\": \"Blocking synchronous sleep in async function\",\n      \"description\": \"Using time.sleep(2) inside an async function blocks the entire event loop, preventing any concurrent asynchronous tasks from executing during the sleep duration.\",\n      \"suggested_fix\": \"Change time.sleep(2) back to await asyncio.sleep(2).\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 574,
+    "output_tokens": 200,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "rXIua4idO5fRg8UPhOrmuAI",
+  "finish_reason": "stop",
+  "latency_ms": 4279
+}

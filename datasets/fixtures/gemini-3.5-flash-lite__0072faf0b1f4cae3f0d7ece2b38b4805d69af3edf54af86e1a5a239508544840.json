@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Authorization check was removed from the invoice export route, exposing sensitive data to unauthenticated users.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/routes.py\",\n      \"start_line\": 1,\n      \"end_line\": 3,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Removed authentication requirement from sensitive endpoint\",\n      \"description\": \"The call to require_auth(user) was removed from export_invoices, allowing any unauthenticated user to access all invoices.\",\n      \"suggested_fix\": \"Restore the require_auth(user) check at the beginning of export_invoices.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 630,
+    "output_tokens": 201,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "gXIua6j7OdHE694P0pPxEA",
+  "finish_reason": "stop",
+  "latency_ms": 3295
+}

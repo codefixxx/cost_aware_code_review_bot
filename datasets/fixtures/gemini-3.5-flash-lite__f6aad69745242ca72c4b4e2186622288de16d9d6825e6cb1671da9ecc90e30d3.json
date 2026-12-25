@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes division by max(len(values), 1), introducing a ZeroDivisionError vulnerability when an empty list is passed.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/metrics.py\",\n      \"start_line\": 1,\n      \"end_line\": 3,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Potential ZeroDivisionError on empty list\",\n      \"description\": \"Dividing 'total' by 'len(values)' without checking if the list is empty will raise a ZeroDivisionError when an empty list is provided.\",\n      \"suggested_fix\": \"Return 0.0 or handle empty lists safely, e.g., return total / len(values) if values else 0.0.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 586,
+    "output_tokens": 226,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "L3Iua62lJajeg8UPyN-UsAE",
+  "finish_reason": "stop",
+  "latency_ms": 1358
+}

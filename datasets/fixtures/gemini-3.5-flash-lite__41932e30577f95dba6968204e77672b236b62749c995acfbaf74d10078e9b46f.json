@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR replaces an efficient O(N + M) Set-based intersection algorithm with an O(N * M) nested iteration using Array.includes().\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/search.ts\",\n      \"start_line\": 1,\n      \"end_line\": 6,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"PERFORMANCE\",\n      \"title\": \"Performance degradation from Set lookup to Array.includes\",\n      description\": \"Using `b.includes(x)` inside a loop over array `a` results in O(N * M) time complexity, whereas the previous `Set` implementation ran in O(N + M) time.\",\n      \"suggested_fix\": \"Restore the Set-based lookup: const bSet = new Set(b); return a.filter((x) => bSet.has(x));\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 635,
+    "output_tokens": 249,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "pHIua_n8I57E694P4rfK6A8",
+  "finish_reason": "stop",
+  "latency_ms": 4308
+}

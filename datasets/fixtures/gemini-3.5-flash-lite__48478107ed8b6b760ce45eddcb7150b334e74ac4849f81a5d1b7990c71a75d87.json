@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR updates the slugify function to use split() and join() instead of replace(), which correctly handles multiple consecutive spaces.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 580,
+    "output_tokens": 58,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "yHIua6uuMK6l0r4P7Zfl2AI",
+  "finish_reason": "stop",
+  "latency_ms": 865
+}

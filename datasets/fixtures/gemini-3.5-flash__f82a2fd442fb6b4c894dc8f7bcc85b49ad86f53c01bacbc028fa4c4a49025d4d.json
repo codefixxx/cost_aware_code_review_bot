@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR introduces a critical logic bug in `isFreeTier` where an assignment operator is used instead of a comparison operator.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/pricing.ts\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Assignment operator used instead of equality check\",\n      \"description\": \"Using `=` assigns `\\\"free\\\"` to `plan` rather than comparing it. This evaluates to a truthy string value, causing `isFreeTier` to always return `true` regardless of the input `plan`.\",\n      \"suggested_fix\": \"Replace `(plan = \\\"free\\\")` with `plan === \\\"free\\\"`.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 586,
+    "output_tokens": 229,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "bHMua_znNuWy694PvrDA8As",
+  "finish_reason": "stop",
+  "latency_ms": 13109
+}

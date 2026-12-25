@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR updates `sendEvent` to require a `tenantId` parameter, but updates a call site in `trackLogin` without supplying the required argument.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/client.ts\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Missing required argument in sendEvent call\",\n      \"description\": \"trackLogin calls sendEvent with only one argument (\\\"login_v2\\\"), but sendEvent now requires a second argument (tenantId), causing a compilation or runtime parameter mismatch.\",\n      \"suggested_fix\": \"Pass the required tenantId to sendEvent, e.g., sendEvent(\\\"login_v2\\\", currentTenantId).\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 635,
+    "output_tokens": 229,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "d3Iua4HSG_Gz4t4Pv_XN4QU",
+  "finish_reason": "stop",
+  "latency_ms": 5452
+}

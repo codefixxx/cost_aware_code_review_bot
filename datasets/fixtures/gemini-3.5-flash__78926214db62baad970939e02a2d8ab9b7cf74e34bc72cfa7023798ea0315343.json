@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR contains a critical logic inversion defect in the discount calculation function.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/discount.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Inverted VIP discount condition\",\n      \"description\": \"The condition `if not is_vip:` inverts the business logic, resulting in non-VIP users receiving a 20% discount while VIP users pay full price.\",\n      \"suggested_fix\": \"Revert the check back to `if is_vip:` so VIP users receive the discount.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 585,
+    "output_tokens": 204,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "WHMua8rXI--i694Psv7MyQc",
+  "finish_reason": "stop",
+  "latency_ms": 15256
+}

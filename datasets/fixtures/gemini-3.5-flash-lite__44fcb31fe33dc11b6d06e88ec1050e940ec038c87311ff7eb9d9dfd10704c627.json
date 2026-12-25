@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR modifies LinkBuffer.BookAck signature and logic, but its call sites in the repository are not updated, causing compilation errors.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"nocopy_linkbuffer.go\",\n      \"start_line\": 546,\n      \"end_line\": 546,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Signature change of BookAck breaks existing callers\",\n      \"description\": \"Changing BookAck's signature from (n int, isEnd bool) (err error) to (n int, needSize int) (length int) without updating callers will cause compilation failures across the package.\",\n      \"suggested_fix\": \"Ensure all usages of BookAck across the codebase are updated to match the new signature.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1115,
+    "output_tokens": 234,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "IXYua-2vCOSi4t4P54q9sQo",
+  "finish_reason": "stop",
+  "latency_ms": 4460
+}

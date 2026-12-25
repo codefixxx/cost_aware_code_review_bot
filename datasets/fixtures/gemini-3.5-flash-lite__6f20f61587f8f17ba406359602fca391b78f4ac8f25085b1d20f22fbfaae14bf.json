@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR refactors the file existence check in the database `__getitem__` method, which is functionally equivalent and correct.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 700,
+    "output_tokens": 58,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "F3Yua6HaMorO4t4PpfzEiQs",
+  "finish_reason": "stop",
+  "latency_ms": 1151
+}

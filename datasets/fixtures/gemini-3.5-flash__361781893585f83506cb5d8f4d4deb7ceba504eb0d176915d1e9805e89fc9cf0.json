@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The pull request introduces an off-by-one error in ID collection logic.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/pagination.py\",\n      \"start_line\": 3,\n      \"end_line\": 4,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Off-by-one error excludes last item from collection\",\n      \"description\": \"Iterating over `range(len(items) - 1)` stops before the last element, causing the function to omit the ID of the final item in `items`.\",\n      \"suggested_fix\": \"Revert to direct iteration over the list using `for item in items:`.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 614,
+    "output_tokens": 211,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "NnMua4uLLbHB694Pibe1oQI",
+  "finish_reason": "stop",
+  "latency_ms": 28860
+}
