@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The changes add proper KeyError handling for missing files and ensure values are written as strings, which are reasonable improvements without introducing new defects.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 667,
+    "output_tokens": 342,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-9aa6a207-a5f5-4298-b1da-850d5ec79b1d",
+  "finish_reason": "stop",
+  "latency_ms": 1484
+}

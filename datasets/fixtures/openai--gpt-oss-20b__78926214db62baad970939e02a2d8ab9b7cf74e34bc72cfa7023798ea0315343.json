@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR inverts the discount logic, applying a discount to non‑VIP customers instead of VIPs.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/discount.py\",\"start_line\":2,\"end_line\":2,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Incorrect discount logic for VIP customers\",\"description\":\"The function now applies a 20% discount when is_vip is False, meaning non‑VIP customers receive the discount while VIP customers do not. This is the opposite of the intended behavior.\",\"suggested_fix\":\"Revert the condition to `if is_vip:` so that only VIP customers receive the discount.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 545,
+    "output_tokens": 525,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-7f49d932-c24d-4241-9560-87b2db0b6683",
+  "finish_reason": "stop",
+  "latency_ms": 1249
+}

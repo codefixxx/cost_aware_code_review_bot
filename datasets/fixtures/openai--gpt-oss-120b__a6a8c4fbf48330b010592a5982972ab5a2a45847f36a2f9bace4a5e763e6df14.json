@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The changes only adjust CSS class names for layout and styling without affecting application logic, security, performance, or reliability.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 690,
+    "output_tokens": 176,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-395a8d43-7f93-4e70-a66f-87dd6e897b39",
+  "finish_reason": "stop",
+  "latency_ms": 1124
+}

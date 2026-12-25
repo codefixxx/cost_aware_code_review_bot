@@ -1,0 +1,14 @@
+diff --git a/artifact/inmemory.go b/artifact/inmemory.go
+--- a/artifact/inmemory.go
++++ b/artifact/inmemory.go
+@@ -41,6 +43,14 @@ func InMemoryService() Service {
+ 	return &inMemoryService{}
+ }
+ 
++// fileHasUserNamespace checks if a filename indicates a user scoped artifact.
++func fileHasUserNamespace(filename string) bool {
++	return strings.HasPrefix(filename, "user:")
++}
++
++// userPathPart defines the stirng for the part of the path used by user scope files
++const userPathPart = "user"

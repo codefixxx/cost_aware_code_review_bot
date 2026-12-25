@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removed await from async fetch call causing a Promise to be treated as a User object, leading to runtime errors.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/userHandler.ts\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Missing await on async fetchUser call\",\n      \"description\": \"The function `getUserEmail` is declared as async and expects `fetchUser(id)` to resolve to a user object. The recent change removed the `await`, so `user` becomes a Promise. Accessing `user.email` will result in `undefined` or a TypeError at runtime, breaking the API contract.\",\n      \"suggested_fix\": \"Restore the await: `const user = await fetchUser(id);` or handle the promise correctly (e.g., `return fetchUser(id).then(u => u.email);`).\",\n      \"confidence\": 0.99\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 540,
+    "output_tokens": 418,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-e25fff2c-7122-42cd-b486-cfbcacc6869f",
+  "finish_reason": "stop",
+  "latency_ms": 1484
+}

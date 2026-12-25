@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Critical security regression: admin permission check removed, allowing unrestricted account deletion.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/auth/admin_api.py\",\n      \"start_line\": 2,\n      \"end_line\": 3,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Missing admin permission check\",\n      \"description\": \"The diff removes the guard that verifies `actor.is_admin` before performing `repo.delete(account_id)`. This permits any caller, regardless of privileges, to delete accounts, leading to unauthorized data loss and privilege escalation.\",\n      \"suggested_fix\": \"Re‑introduce the admin check (or replace with a proper authorization mechanism). For example:\\n```python\\nif not getattr(actor, \\\"is_admin\\\", False):\\n    raise PermissionError(\\\"Admin required\\\")\\n```\",\n      \"confidence\": 0.98\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 538,
+    "output_tokens": 453,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-ccf75fbb-da84-4dc3-89fd-396742104f10",
+  "finish_reason": "stop",
+  "latency_ms": 1436
+}

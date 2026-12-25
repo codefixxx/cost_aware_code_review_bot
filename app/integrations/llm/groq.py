@@ -1,5 +1,6 @@
 import asyncio
 import random
+import re
 import time
 from typing import Any
 
@@ -23,14 +24,26 @@ def _is_daily_quota_error(message: str) -> bool:
     )
 
 
-def _parse_retry_after(headers: httpx.Headers) -> float | None:
+_RETRY_AFTER_MSG_RE = re.compile(
+    r"try again in\s+(\d+(?:\.\d+)?)\s*(ms|s)\b",
+    re.IGNORECASE,
+)
+
+
+def _parse_retry_after(headers: httpx.Headers, message: str = "") -> float | None:
     raw = headers.get("retry-after")
-    if raw is None:
-        return None
-    try:
-        return max(0.0, float(raw))
-    except ValueError:
-        return None
+    if raw is not None:
+        try:
+            return min(60.0, max(0.0, float(raw)))
+        except ValueError:
+            pass
+    match = _RETRY_AFTER_MSG_RE.search(message)
+    if match:
+        val = float(match.group(1))
+        unit = match.group(2).lower()
+        seconds = val / 1000.0 if unit == "ms" else val
+        return min(60.0, max(0.0, seconds + 0.5))
+    return None
 
 
 def _extract_error_message(response: httpx.Response) -> str:
@@ -56,8 +69,8 @@ class GroqProvider:
         api_key: str,
         base_url: str,
         allowed_model_ids: set[str],
-        max_retries: int = 2,
-        base_backoff_seconds: float = 1.0,
+        max_retries: int = 3,
+        base_backoff_seconds: float = 2.0,
     ) -> None:
         self._api_key = api_key
         self._base_url = base_url.rstrip("/")
@@ -181,7 +194,7 @@ class GroqProvider:
             if response.status_code == 429:
                 if _is_daily_quota_error(err_msg):
                     raise LLMQuotaExhaustedError(f"Groq daily quota exhausted: {err_msg}")
-                retry_after = _parse_retry_after(response.headers)
+                retry_after = _parse_retry_after(response.headers, err_msg)
                 if attempt < self._max_retries:
                     await asyncio.sleep(self._compute_sleep(attempt, retry_after))
                     continue

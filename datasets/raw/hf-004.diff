@@ -1,0 +1,16 @@
+diff --git a/examples/web/main.go b/examples/web/main.go
+--- a/examples/web/main.go
++++ b/examples/web/main.go
+@@ -47,6 +48,20 @@ func saveReportfunc(ctx agent.CallbackContext, llmResponse *model.LLMResponse, l
+ 	return llmResponse, llmResponseError
+ }
+ 
++type AuthInterceptor struct {
++}
++
++// Intercept implements a2asrv.RequestContextInterceptor.
++func (a *AuthInterceptor) Intercept(ctx context.Context, reqCtx *a2asrv.RequestContext) (context.Context, error) {
++	if reqCtx.Metadata == nil {
++		reqCtx.Metadata = make(map[string]any)
++	}
++	reqCtx.Metadata["adk_user_id"] = "user"

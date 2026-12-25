@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The modification adds a strings import and normalizes host strings by trimming whitespace and converting to lowercase. No functional or security issues detected.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 529,
+    "output_tokens": 253,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-abd1794b-6e76-48da-b3f2-b86297c50944",
+  "finish_reason": "stop",
+  "latency_ms": 1272
+}

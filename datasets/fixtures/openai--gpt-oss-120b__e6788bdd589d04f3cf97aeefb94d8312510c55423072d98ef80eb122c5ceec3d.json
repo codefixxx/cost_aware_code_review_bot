@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Added contains_cjko function but may raise NameError due to missing import of re.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"app/utils/results.py\",\n      \"start_line\": 45,\n      \"end_line\": 63,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Potential NameError: 're' not imported\",\n      \"description\": \"The newly added `contains_cjko` function uses `re.search` but the module does not import the `re` library in this file. If `re` is not already imported elsewhere in the file, calling this function will raise a NameError at runtime, breaking any code path that relies on it.\",\n      \"suggested_fix\": \"Add `import re` (or `from re import search`) at the top of `app/utils/results.py` alongside other imports.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 756,
+    "output_tokens": 881,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-d3fb2e0e-9571-4be4-8e83-bd6c4da1065e",
+  "finish_reason": "stop",
+  "latency_ms": 2068
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR removes authentication enforcement from the invoice export route, creating a critical security vulnerability by allowing unauthenticated access to sensitive data.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/routes.py\",\"start_line\":2,\"end_line\":2,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"SECURITY\",\"title\":\"Authentication bypass in export_invoices\",\"description\":\"The export_invoices function no longer calls require_auth, so any caller can fetch all invoices without providing a valid user. This exposes sensitive data to unauthenticated users and violates the intended access control.\",\"suggested_fix\":\"Re‑enable the authentication check by calling require_auth(user) before accessing the database, e.g.:\\n\\n    def export_invoices(user):\\n        require_auth(user)\\n        return db.fetch_all_invoices()\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 576,
+    "output_tokens": 660,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-2a6cd897-9856-4a83-ba9c-7532a6c0a127",
+  "finish_reason": "stop",
+  "latency_ms": 2942
+}

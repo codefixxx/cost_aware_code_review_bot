@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The modification changes the return value of `toIsoDate` from a full ISO timestamp to only the date portion, which may break callers expecting the original format.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/dates.ts\",\n      \"start_line\": 1,\n      \"end_line\": 4,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Changed function semantics without updating name or documentation\",\n      \"description\": \"`toIsoDate` originally returned the complete ISO 8601 string (e.g., `2023-09-01T12:34:56.789Z`). The new implementation returns only the first 10 characters (`2023-09-01`). This alters the contract of the function, potentially causing runtime errors or incorrect data handling in code that relies on the full timestamp. The function name and any existing documentation no longer reflect its behavior.\",\n      \"suggested_fix\": \"Either rename the function to reflect the new behavior (e.g., `toIsoDateOnly` or `formatDateYYYYMMDD`) and update all callers, or keep the original behavior and introduce a separate helper for the date‑only format.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 534,
+    "output_tokens": 509,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-bc779a0f-07ca-4c64-839e-c58b6f351fb6",
+  "finish_reason": "stop",
+  "latency_ms": 1615
+}

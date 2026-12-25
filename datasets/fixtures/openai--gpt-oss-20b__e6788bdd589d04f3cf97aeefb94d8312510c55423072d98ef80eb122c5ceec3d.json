@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The added contains_cjko function contains a logic bug: the regex pattern uses a raw string with \\\\u escapes, causing it to search for literal backslashes rather than Unicode characters, so it will never detect CJK characters.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"app/utils/results.py\",\"start_line\":44,\"end_line\":63,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Incorrect regex pattern for Unicode ranges\",\"description\":\"The regex pattern is defined as a raw string r'[...]' containing \\\\u escape sequences. In Python, raw strings do not interpret \\\\u escapes, so the pattern literally looks for the characters \\\"\\\\u4e00\\\" etc., not the intended Unicode ranges. Consequently, contains_cjko will always return False unless the input string contains those literal sequences. This defeats the purpose of the function and introduces a logic defect.\",\"suggested_fix\":\"Remove the raw string prefix so that the \\\\u escapes are interpreted, e.g. use a normal string: '[\\\\u4e00-\\\\u9fff\\\\u3040-\\\\u309f\\\\u30a0-\\\\u30ff\\\\u4e00-\\\\u9faf\\\\uac00-\\\\ud7af\\\\u1100-\\\\u11ff]'. Alternatively, use actual Unicode characters or a compiled regex with the appropriate flags.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 756,
+    "output_tokens": 2097,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-2d471105-24b2-4097-a143-8bbe514d38fc",
+  "finish_reason": "stop",
+  "latency_ms": 3064
+}

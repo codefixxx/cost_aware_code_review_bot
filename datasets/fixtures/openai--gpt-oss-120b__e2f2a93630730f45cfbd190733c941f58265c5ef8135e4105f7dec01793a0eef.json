@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Introduces a SQL injection vulnerability by interpolating user input directly into the query string.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/db/users.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"SECURITY\",\n      \"title\": \"SQL injection risk from unparameterized query\",\n      \"description\": \"The updated code builds the SQL statement using an f-string with the raw `username` value. This allows an attacker to inject malicious SQL through specially crafted usernames, compromising the database. The previous implementation used a parameterized query, which safely escaped input.\",\n      \"suggested_fix\": \"Revert to a parameterized query, e.g., `cursor.execute(\\\"SELECT * FROM users WHERE username = %s\\\", (username,))`, or use the database library's safe query construction methods.\",\n      \"confidence\": 0.99\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 547,
+    "output_tokens": 394,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-47cf1f40-8fe7-4cc2-ad57-6e958fca8d89",
+  "finish_reason": "stop",
+  "latency_ms": 1326
+}

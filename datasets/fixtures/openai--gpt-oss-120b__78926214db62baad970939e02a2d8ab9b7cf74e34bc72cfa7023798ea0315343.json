@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Logic error: discount applied to non‑VIP customers instead of VIPs.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/discount.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect VIP discount condition\",\n      \"description\": \"The condition was changed from `if is_vip:` to `if not is_vip:` causing a 20% discount to be applied to non‑VIP customers while VIPs receive no discount. This violates the intended business rule and leads to incorrect pricing.\",\n      \"suggested_fix\": \"Revert the condition to `if is_vip:` or adjust the logic to correctly apply the discount only for VIP customers.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 545,
+    "output_tokens": 365,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-5425e229-fa14-44d0-9936-0e3068e4f1e3",
+  "finish_reason": "stop",
+  "latency_ms": 6466
+}

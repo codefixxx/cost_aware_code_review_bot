@@ -1,0 +1,279 @@
+{
+  "dataset_version": "hf-codereview-v1",
+  "cases": [
+    {
+      "case_id": "hf-001",
+      "diff_file": "raw/hf-001.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "Textualize/rich",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-001-b1",
+          "category": "LOGIC",
+          "severity": "MEDIUM",
+          "file_path": "tests/test_cells.py",
+          "start_line": 187,
+          "end_line": 187,
+          "description": "Remove the `print(spans)` debug output from this test; it will add noise to test runs/CI output and isn't needed for assertions."
+        }
+      ]
+    },
+    {
+      "case_id": "hf-002",
+      "diff_file": "raw/hf-002.diff",
+      "contains_bug": true,
+      "language": "JavaScript",
+      "source_repo": "Mintplex-Labs/anything-llm",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-002-b1",
+          "category": "SECURITY",
+          "severity": "HIGH",
+          "file_path": "server/models/systemSettings.js",
+          "start_line": 680,
+          "end_line": 680,
+          "description": "Ah, I see, brief was to prevent sending the raw credentials back to the frontend since it is the direct SQL connection information - even if read-only.\r\n\r\nI suppose all this did prior was send back all information in JSON form with the exception of `connectionString` - which at the time would just be\r\n```json\r\n[\r\n    {\r\n        \"database_id\": \"myuniquedb\",\r\n        \"engine\": \"postgresql\"\r\n    }\r\n]\r\n```\r\n\r\nThus, not expose any information to the UI via this call. I did go ahead and check and non-"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-003",
+      "diff_file": "raw/hf-003.diff",
+      "contains_bug": true,
+      "language": "JavaScript",
+      "source_repo": "covid19india/covid19india-react",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-003-b1",
+          "category": "PERFORMANCE",
+          "severity": "MEDIUM",
+          "file_path": "src/components/Charts/agechart.js",
+          "start_line": 30,
+          "end_line": 30,
+          "description": "Simpler complexity could be - \r\n```js\r\nlet itr = parseInt(age/10);\r\nif(age!=0 && age%10 == 0){\r\n    itr--;\r\n}\r\nages[itr]++;\r\n```"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-004",
+      "diff_file": "raw/hf-004.diff",
+      "contains_bug": true,
+      "language": "Go",
+      "source_repo": "google/adk-go",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-004-b1",
+          "category": "SECURITY",
+          "severity": "HIGH",
+          "file_path": "examples/web/main.go",
+          "start_line": 48,
+          "end_line": 48,
+          "description": "Metadata here is taken from SendMessageRequest, it's better to use `WithCallInterceptor` for auth:\n```go\ntype AuthInterceptor struct {\n\ta2asrv.PassthroughCallInterceptor\n}\n\nfunc (AuthInterceptor) Before(ctx context.Context, callCtx *CallContext, req *Request) (context.Context, error) {\n\tcallCtx.User = &AuthenticatedUser{UserName: \"user\"}\n\treturn ctx, nil\n}\n```\nand modify adka2a to use it:\n```go\nif callCtx, ok := a2asrv.CallContextFrom(ctx); ok && callCtx.User.Name() != \"\" {\n   userID = callCtx.U"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-005",
+      "diff_file": "raw/hf-005.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "Textualize/rich",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-005-b1",
+          "category": "PERFORMANCE",
+          "severity": "MEDIUM",
+          "file_path": "rich/syntax.py",
+          "start_line": 743,
+          "end_line": 743,
+          "description": "Inserts at 0 are inefficient. Could you create the list in a single expression?\r\n\r\n```python\r\nnewlines_offsets = [0, *(match.start ...), len(code)]\r\n```"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-006",
+      "diff_file": "raw/hf-006.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "Textualize/rich",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-006-b1",
+          "category": "LOGIC",
+          "severity": "MEDIUM",
+          "file_path": "rich/_win32_console.py",
+          "start_line": 364,
+          "end_line": 364,
+          "description": "I don't think we should be storing the cursor size in the constructor. Consider if the user changes the cursor size after this object has been created (hardly likely, but possible). Now if they call `hide_cursor` or `show_cursor` the cursor size may be incorrect.\r\n\r\nWe should add this to `hide_cursor` and `show_cursor`. i.e. get the cursor info first, modify the visible flag, and then set the cursor info in a single operation."
+        }
+      ]
+    },
+    {
+      "case_id": "hf-007",
+      "diff_file": "raw/hf-007.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "benbusby/whoogle-search",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-007-b1",
+          "category": "SECURITY",
+          "severity": "HIGH",
+          "file_path": "app/utils/results.py",
+          "start_line": 44,
+          "end_line": 44,
+          "description": "I think I'd prefer if the unicode ranges were defined inline with the code instead of in the function documentation. That way it's a bit easier to visually parse if/when one of the ranges ever needs to be updated in the future, and the change would only have to be made to one spot. Thoughts?\r\n\r\n```suggestion\r\ndef contains_cjko(s: str) -> bool:\r\n    \"\"\"This function check whether or not a string contains Chinese, Japanese,\r\n    or Korean characters. It employs regex and uses the u escape sequence"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-008",
+      "diff_file": "raw/hf-008.diff",
+      "contains_bug": true,
+      "language": "JavaScript",
+      "source_repo": "Mintplex-Labs/anything-llm",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-008-b1",
+          "category": "SECURITY",
+          "severity": "HIGH",
+          "file_path": "server/utils/helpers/chat/convertTo.js",
+          "start_line": 19,
+          "end_line": 19,
+          "description": "It would probably be more readable to define a data array that then makes the string\r\n```javascript\r\nconst record = [\r\nitem.id,\r\nescape(item.username), // we dont validate this to not contain quotes and better safe??\r\nescape(item.workspace), // this needs to be escape because we dont validate this on backend.\r\nescape(item.prompt)\r\nescape(item.response)\r\nitem.sent_at\r\n].join(',')\r\n\r\nrow.push(record)\r\n```"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-009",
+      "diff_file": "raw/hf-009.diff",
+      "contains_bug": true,
+      "language": "Go",
+      "source_repo": "google/adk-go",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-009-b1",
+          "category": "LOGIC",
+          "severity": "MEDIUM",
+          "file_path": "internal/llminternal/agent_transfer_test.go",
+          "start_line": 334,
+          "end_line": 334,
+          "description": "left over for debug, or intended because it's a printer? :-)\nIt looks like what the function tool does is irrelevant to the tests. So, avoid `fmt.Print` and replace this with a more trivial function. (e.g. `sum`, `identity` ...) Same for other tests in tool/function_test.go"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-010",
+      "diff_file": "raw/hf-010.diff",
+      "contains_bug": true,
+      "language": "JavaScript",
+      "source_repo": "Mintplex-Labs/anything-llm",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-010-b1",
+          "category": "LOGIC",
+          "severity": "MEDIUM",
+          "file_path": "server/models/user.js",
+          "start_line": 122,
+          "end_line": 122,
+          "description": "Can be replaced with util function like this\n\n```\n} catch (error) {                                                                                                             \n    console.error(\"FAILED TO CREATE USER.\", error.message);                                                                     \n    return { user: null, error: this._handlePrismaError(error) || error.message };                                              \n  } \n```"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-011",
+      "diff_file": "raw/hf-011.diff",
+      "contains_bug": true,
+      "language": "Go",
+      "source_repo": "google/adk-go",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-011-b1",
+          "category": "LOGIC",
+          "severity": "MEDIUM",
+          "file_path": "artifact/inmemory.go",
+          "start_line": 43,
+          "end_line": 43,
+          "description": "There's a high chance somebody may create a session with `session_id=user`. Then it will be possible to read artifacts of `user` session from any other by passing `user:key` (although it's still scoped within this one user sessions only so it's not that bad).\n\nIs it viable to have a separate storage for user-scoped artifacts: `inMemoryService.userArtifacts` to avoid any potential bugs.\nOr to have some unique key to store user-visible artifacts?\n"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-012",
+      "diff_file": "raw/hf-012.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "dogecoin/dogecoin",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-012-b1",
+          "category": "LOGIC",
+          "severity": "MEDIUM",
+          "file_path": "qa/rpc-tests/p2p-acceptblock.py",
+          "start_line": 291,
+          "end_line": 291,
+          "description": "```suggestion\r\n        block_1444 = create_block(block_1443.sha256, create_coinbase(1444), block_1443.nTime+1)\r\n        block_1444.solve()\r\n```\r\nI think the block number in the variable name is wrong"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-013",
+      "diff_file": "raw/hf-013.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "AntonOsika/gpt-engineer",
+      "expected_bugs": [
+        {
+          "bug_id": "hf-013-b1",
+          "category": "LOGIC",
+          "severity": "MEDIUM",
+          "file_path": "gpt_engineer/db.py",
+          "start_line": 24,
+          "end_line": 24,
+          "description": "```suggestion\r\n            f.write(val)\r\n```\r\n\r\nI think we should only allow str as input here, it's probably something wrong if it's not a string"
+        }
+      ]
+    },
+    {
+      "case_id": "hf-014",
+      "diff_file": "raw/hf-014.diff",
+      "contains_bug": false,
+      "language": "Python",
+      "source_repo": "AntonOsika/gpt-engineer",
+      "expected_bugs": []
+    },
+    {
+      "case_id": "hf-015",
+      "diff_file": "raw/hf-015.diff",
+      "contains_bug": false,
+      "language": "Python",
+      "source_repo": "AntonOsika/gpt-engineer",
+      "expected_bugs": []
+    },
+    {
+      "case_id": "hf-016",
+      "diff_file": "raw/hf-016.diff",
+      "contains_bug": false,
+      "language": "Go",
+      "source_repo": "cloudwego/netpoll",
+      "expected_bugs": []
+    },
+    {
+      "case_id": "hf-017",
+      "diff_file": "raw/hf-017.diff",
+      "contains_bug": false,
+      "language": "TypeScript",
+      "source_repo": "gitbutlerapp/gitbutler",
+      "expected_bugs": []
+    },
+    {
+      "case_id": "hf-018",
+      "diff_file": "raw/hf-018.diff",
+      "contains_bug": false,
+      "language": "TypeScript",
+      "source_repo": "cloudflare/wildebeest",
+      "expected_bugs": []
+    }
+  ]
+}

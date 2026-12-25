@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Inconsistent event key between producer and consumer causes runtime KeyError and unnecessary type casting.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/producer.py\",\"start_line\":1,\"end_line\":2,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Event key mismatch: producer uses 'user_id' instead of 'userId'\",\"description\":\"The producer now emits an event with key 'user_id', but the consumer expects 'userId', leading to a KeyError at runtime. The type hint remains dict[str, int] but the key change breaks the contract.\",\"suggested_fix\":\"Change the key back to 'userId' or update the consumer to use 'user_id'.\",\"confidence\":1.0},{\"file_path\":\"src/consumer.py\",\"start_line\":1,\"end_line\":2,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Consumer expects wrong event key and casts unnecessarily\",\"description\":\"The consumer accesses event['userId'] which does not exist, causing a KeyError. It also casts the value to int unnecessarily since the value is already an int.\",\"suggested_fix\":\"Use event['user_id'] or adjust the producer to emit 'userId', and remove the unnecessary int cast.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 585,
+    "output_tokens": 1056,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-3a911f7b-cfb2-495d-929f-3b731ee65b0f",
+  "finish_reason": "stop",
+  "latency_ms": 1985
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR replaces a safe execFileSync call with an execSync string command, introducing a potential shell injection vulnerability and reducing argument safety.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/runner.ts\",\"start_line\":2,\"end_line\":3,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"SECURITY\",\"title\":\"Potential shell injection via execSync\",\"description\":\"The updated checkoutBranch function uses execSync with a template literal to construct the git command. execSync runs the command through a shell by default, meaning that if the branch name contains shell metacharacters or malicious content, it could be executed as part of the shell command, leading to arbitrary code execution. The original implementation used execFileSync with an argument array, which bypasses the shell and safely passes the branch name as a single argument. This change removes that safety and introduces a security risk.\",\"suggested_fix\":\"Replace execSync with execFileSync or spawnSync and pass the command and arguments as an array, e.g.:\\n\\nimport { execFileSync } from \\\"child_process\\\";\\nexport function checkoutBranch(branch: string): void {\\n  execFileSync(\\\"git\\\", [\\\"checkout\\\", branch]);\\n}\\n\",\"confidence\":0.95}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 546,
+    "output_tokens": 980,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-52c810a7-b830-4365-b6a1-80d91a8a0115",
+  "finish_reason": "stop",
+  "latency_ms": 2009
+}

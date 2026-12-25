@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The patch introduces a runtime panic by assigning to a nil map.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"pkg/config.go\",\"start_line\":1,\"end_line\":5,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"RUNTIME\",\"title\":\"Nil map assignment causes panic\",\"description\":\"The function declares a nil map variable and attempts to assign a key, which will panic at runtime. The original code correctly initialized the map with make().\",\"suggested_fix\":\"Replace the nil declaration with an initialized map, e.g., `h := make(map[string]string)` or `h := map[string]string{}`.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 538,
+    "output_tokens": 368,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-289bf648-0ebe-4113-a062-da01cf8addf3",
+  "finish_reason": "stop",
+  "latency_ms": 1218
+}

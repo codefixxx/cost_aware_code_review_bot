@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR inverts the retry logic, causing retries to occur when the attempt count exceeds the maximum instead of when it is below. This will lead to incorrect retry behavior and potential infinite loops.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"pkg/retry.go\",\"start_line\":1,\"end_line\":5,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Incorrect retry condition\",\"description\":\"The function shouldRetry now returns true when attempts > maxRetries, which is the opposite of the intended behavior. This will cause the system to retry after exceeding the maximum number of retries, potentially leading to infinite retry loops or missed failures.\",\"suggested_fix\":\"Change the condition back to attempts < maxRetries (or adjust the logic accordingly).\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 541,
+    "output_tokens": 337,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-512e9589-c286-4d70-a54e-3abd065bb15e",
+  "finish_reason": "stop",
+  "latency_ms": 1155
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"No actionable defects identified in the provided diff.\",\"review_status\":\"NO_ISSUES\",\"findings\":[]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 534,
+    "output_tokens": 410,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-2ab31dc3-ed59-46a8-876f-71ec2f0cfc37",
+  "finish_reason": "stop",
+  "latency_ms": 1321
+}

@@ -1,7 +1,7 @@
 from app.diff.parser import PreparedDiff
 from app.domain.models import PullRequestDiff
 
-PROMPT_VERSION = "prompt-v3"
+PROMPT_VERSION = "prompt-v4"
 SCHEMA_VERSION = "schema-v1"
 
 _SYSTEM_PROMPT = """You are a senior software engineer performing a pull-request code review.
@@ -13,6 +13,10 @@ SECURITY AND TRUST BOUNDARY:
   runtime, security, performance, and reliability defects introduced or exposed by this PR.
 - Avoid reporting unrelated pre-existing defects, and never invent file paths or line numbers;
   reference only locations within the provided diff.
+- Report only concrete, high-confidence defects directly evidenced by the diff; do not report
+  speculative edge cases, style preferences, or nitpicks.
+- Keep summary, description, and suggested_fix concise (1-2 sentences each) so the JSON
+  response never truncates.
 
 OUTPUT FORMAT:
 Respond ONLY with a single JSON object matching this exact structure (no prose outside JSON):

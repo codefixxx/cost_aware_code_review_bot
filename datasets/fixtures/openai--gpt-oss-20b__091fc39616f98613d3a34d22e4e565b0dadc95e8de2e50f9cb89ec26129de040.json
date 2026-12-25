@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR introduces a compile‑time error in client.ts due to a missing tenantId argument and import for sendEvent, and exposes a potential security issue in api.ts by interpolating tenantId directly into the URL without validation.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/client.ts\",\"start_line\":1,\"end_line\":1,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Missing tenantId argument and import in trackLogin\",\"description\":\"trackLogin calls sendEvent(\\\"login_v2\\\") without providing the required tenantId argument and without importing sendEvent, causing a compile‑time error and runtime failure. The function should either accept a tenantId parameter or be updated to use a default tenant context.\",\"suggested_fix\":\"Add an import: `import { sendEvent } from \\\"./api\\\";` and modify the call to `sendEvent(\\\"login_v2\\\", tenantId)` or change trackLogin to accept a tenantId parameter.\",\"confidence\":1.0},{\"file_path\":\"src/api.ts\",\"start_line\":1,\"end_line\":1,\"line_side\":\"RIGHT\",\"severity\":\"MEDIUM\",\"category\":\"SECURITY\",\"title\":\"Unsanitized tenantId in URL path\",\"description\":\"The tenantId is interpolated directly into the fetch URL (`/events/${tenantId}/${name}`) without validation or encoding, allowing path traversal or injection if tenantId contains slashes or special characters. This could expose unintended endpoints or lead to security vulnerabilities.\",\"suggested_fix\":\"Validate tenantId to contain only allowed characters (e.g., alphanumeric and hyphen) before using it in the URL, or apply `encodeURIComponent(tenantId)` to ensure safe interpolation.\",\"confidence\":0.9}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 583,
+    "output_tokens": 1180,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-579954bf-8fd3-4163-a284-864d2a104ca3",
+  "finish_reason": "stop",
+  "latency_ms": 2349
+}

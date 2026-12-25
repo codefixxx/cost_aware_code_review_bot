@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Added an extra assertion to test_addition; no issues detected.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 532,
+    "output_tokens": 85,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-fa33fa07-e0b3-48a4-8c29-8a3c694661c2",
+  "finish_reason": "stop",
+  "latency_ms": 1115
+}

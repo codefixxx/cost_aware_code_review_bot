@@ -269,3 +269,40 @@ async def test_groq_raises_rate_limit_or_transient_when_retries_exhausted() -> N
             max_output_tokens=500,
             timeout_seconds=5.0,
         )
+
+
+@respx.mock
+async def test_groq_retries_429_using_message_try_again_delay() -> None:
+    route = respx.post("https://api.groq.com/openai/v1/chat/completions").mock(
+        side_effect=[
+            httpx.Response(
+                429,
+                json={"error": {"message": "Rate limit reached. Please try again in 10ms."}},
+            ),
+            httpx.Response(
+                200,
+                json={
+                    "id": "chatcmpl-retry-ok",
+                    "model": "openai/gpt-oss-20b",
+                    "choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}],
+                    "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+                },
+            ),
+        ]
+    )
+    provider = GroqProvider(
+        api_key="gsk_test",
+        base_url="https://api.groq.com/openai/v1",
+        allowed_model_ids={"openai/gpt-oss-20b"},
+        max_retries=2,
+        base_backoff_seconds=0.0,
+    )
+    resp = await provider.generate(
+        model="openai/gpt-oss-20b",
+        system_prompt="sys",
+        user_prompt="usr",
+        max_output_tokens=500,
+        timeout_seconds=5.0,
+    )
+    assert route.call_count == 2
+    assert resp.request_id == "chatcmpl-retry-ok"

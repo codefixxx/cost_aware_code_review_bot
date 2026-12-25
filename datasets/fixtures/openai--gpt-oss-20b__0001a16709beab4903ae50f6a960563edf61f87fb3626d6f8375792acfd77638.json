@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"No code changes affecting logic, runtime, security, performance, or reliability were introduced.\",\"review_status\":\"NO_ISSUES\",\"findings\":[]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 516,
+    "output_tokens": 98,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-40d3b46d-55ec-4fe2-88c2-563a553e51b3",
+  "finish_reason": "stop",
+  "latency_ms": 1009
+}

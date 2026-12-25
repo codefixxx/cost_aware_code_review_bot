@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The patch removes safe handling of None in normalize_email, causing a runtime error when None is passed.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/profile.py\",\"start_line\":2,\"end_line\":2,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"RUNTIME\",\"title\":\"Potential None dereference in normalize_email\",\"description\":\"The function no longer handles None input, leading to an AttributeError when email is None.\",\"suggested_fix\":\"return (email or '').strip().lower()\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 531,
+    "output_tokens": 440,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-fef9500a-8026-4b5f-9949-33de24068ada",
+  "finish_reason": "stop",
+  "latency_ms": 1334
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR introduces a logic bug that causes isFreeTier to always return true due to an assignment in the conditional.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/pricing.ts\",\"start_line\":2,\"end_line\":2,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Incorrect assignment in conditional\",\"description\":\"The code assigns the string \\\"free\\\" to the variable plan inside the if statement instead of comparing it, which always evaluates to true and makes the function return true for any input.\",\"suggested_fix\":\"Replace the assignment with a strict equality check: if (plan === \\\"free\\\") {\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 543,
+    "output_tokens": 605,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-f3d36647-33ce-424e-9259-0479fd652ab0",
+  "finish_reason": "stop",
+  "latency_ms": 1284
+}

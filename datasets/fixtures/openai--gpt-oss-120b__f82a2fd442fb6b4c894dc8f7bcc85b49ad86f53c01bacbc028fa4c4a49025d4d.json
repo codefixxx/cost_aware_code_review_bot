@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The conditional uses assignment instead of comparison, causing the function to always return true and mutate the input.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/pricing.ts\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect assignment in conditional\",\n      \"description\": \"The code `if ((plan = \\\"free\\\"))` assigns the string \\\"free\\\" to the parameter `plan` instead of comparing it. This makes the condition always truthy, causing `isFreeTier` to always return true and unintentionally mutates the caller's argument, leading to incorrect tier detection.\",\n      \"suggested_fix\": \"Replace the assignment with a strict equality comparison: `if (plan === \\\"free\\\") {`.\",\n      \"confidence\": 0.99\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 543,
+    "output_tokens": 512,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-eb6e2ae3-7404-4937-8554-6a680039a2a3",
+  "finish_reason": "stop",
+  "latency_ms": 1311
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR introduces a runtime defect by removing the safeguard against division by zero when computing the average of an empty list.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/metrics.py\",\"start_line\":2,\"end_line\":3,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"RUNTIME\",\"title\":\"Division by zero on empty list\",\"description\":\"The updated average function calculates total = sum(values) and then returns total / len(values) without checking if the list is empty. If values is an empty list, len(values) is 0, leading to a ZeroDivisionError at runtime. The original implementation avoided this by using max(len(values), 1).\",\"suggested_fix\":\"Add a guard: if not values: return 0.0 (or raise ValueError) before performing the division. For example:\\n\\n    if not values:\\n        return 0.0\\n    total = sum(values)\\n    return total / len(values)\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 541,
+    "output_tokens": 600,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-2742e457-e1c3-42cf-aae6-3bf1ea6a8c98",
+  "finish_reason": "stop",
+  "latency_ms": 1310
+}

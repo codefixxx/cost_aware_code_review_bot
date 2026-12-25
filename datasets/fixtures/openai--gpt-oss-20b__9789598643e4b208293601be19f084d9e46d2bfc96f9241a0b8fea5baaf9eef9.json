@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Added helper function and constant without ensuring required import; potential compile error.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"artifact/inmemory.go\",\"start_line\":43,\"end_line\":56,\"line_side\":\"RIGHT\",\"severity\":\"CRITICAL\",\"category\":\"RUNTIME\",\"title\":\"Missing import for strings package\",\"description\":\"The function fileHasUserNamespace uses strings.HasPrefix, but the strings package is not imported in this file, which will cause a compile-time error.\",\"suggested_fix\":\"Add `import \\\"strings\\\"` to the import block of artifact/inmemory.go.\",\"confidence\":0.9}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 587,
+    "output_tokens": 1212,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-28c999e6-5e21-4b2d-a7a7-9e1f7480accf",
+  "finish_reason": "stop",
+  "latency_ms": 2123
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Introduces use of dangerouslySetInnerHTML without sanitization, creating a potential XSS vulnerability.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/components/Bio.tsx\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Potential XSS via dangerouslySetInnerHTML\",\n      \"description\": \"The component now renders user-provided HTML using React's dangerouslySetInnerHTML. If the `html` prop contains malicious scripts, they will be executed in the browser, leading to cross‑site scripting (XSS) attacks. The previous implementation escaped the content safely.\",\n      \"suggested_fix\": \"Sanitize the `html` string before passing it to the component (e.g., using DOMPurify) or avoid using dangerouslySetInnerHTML altogether by rendering safe markup.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 542,
+    "output_tokens": 463,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-918d24af-e0cb-4802-90d5-d399b4afea42",
+  "finish_reason": "stop",
+  "latency_ms": 1208
+}

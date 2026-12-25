@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The updated sendEvent signature introduces a required tenantId parameter, but call sites were not updated, causing a missing argument error.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/client.ts\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Missing required argument after API change\",\n      \"description\": \"sendEvent now requires a tenantId argument, but trackLogin still calls it with only the event name. This will cause a compile-time error in TypeScript and a runtime error in JavaScript, breaking the login tracking functionality.\",\n      \"suggested_fix\": \"Pass a valid tenantId to sendEvent, e.g., `return sendEvent(\\\"login_v2\\\", tenantId);` where tenantId is obtained from the appropriate context or configuration.\",\n      \"confidence\": 0.97\n    },\n    {\n      \"file_path\": \"src/api.ts\",\n      \"start_line\": 1,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"INFO\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Function signature change requires caller updates\",\n      \"description\": \"The sendEvent function now includes a tenantId parameter, which mandates updating all its call sites to provide this value.\",\n      \"suggested_fix\": \"Audit the codebase for other usages of sendEvent and add the tenantId argument where needed, or provide an overload/default value if appropriate.\",\n      \"confidence\": 0.85\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 583,
+    "output_tokens": 635,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-ae994daa-14b6-424a-8bf2-aca8368692b3",
+  "finish_reason": "stop",
+  "latency_ms": 1780
+}

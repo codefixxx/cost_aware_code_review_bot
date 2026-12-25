@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The changes add additional test steps without introducing evident logic, runtime, security, performance, or reliability defects.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 899,
+    "output_tokens": 392,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-bc72d789-2e58-4f38-8b88-f94ba3cbb946",
+  "finish_reason": "stop",
+  "latency_ms": 1520
+}

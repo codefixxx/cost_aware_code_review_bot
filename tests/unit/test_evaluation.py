@@ -289,8 +289,9 @@ async def test_run_evaluation_and_compute_metrics_in_test_mode(tmp_path: Path) -
     assert metrics.clean_pr_fpr == pytest.approx(1.0)
     assert metrics.precision == pytest.approx(0.5)
     assert metrics.recall == pytest.approx(1.0)
+    assert metrics.line_match_recall == pytest.approx(1.0)
     md = format_markdown_report(metrics)
-    assert "Precision" in md and "Recall" in md
+    assert "Precision" in md and "Line-Match Recall (TP + Adj)" in md
 
 
 def test_committed_starter_dataset_v1_validates_cleanly() -> None:
