@@ -1,0 +1,11 @@
+diff --git a/pkg/config.go b/pkg/config.go
+index 111..222 100644
+--- a/pkg/config.go
++++ b/pkg/config.go
+@@ -1,4 +1,4 @@
+ func buildHeaders() map[string]string {
+-	h := make(map[string]string)
++	var h map[string]string
+ 	h["Accept"] = "application/json"
+ 	return h
+ }

@@ -1,0 +1,12 @@
+diff --git a/pkg/retry.go b/pkg/retry.go
+index 111..222 100644
+--- a/pkg/retry.go
++++ b/pkg/retry.go
+@@ -1,5 +1,5 @@
+ func shouldRetry(attempts int, maxRetries int) bool {
+-	if attempts < maxRetries {
++	if attempts > maxRetries {
+ 		return true
+ 	}
+ 	return false
+ }

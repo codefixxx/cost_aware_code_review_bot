@@ -1,0 +1,11 @@
+diff --git a/src/loader.py b/src/loader.py
+index 111..222 100644
+--- a/src/loader.py
++++ b/src/loader.py
+@@ -1,3 +1,5 @@
+ def parse_config(raw: str) -> dict:
+-    return json.loads(raw)
++    try:
++        return json.loads(raw)
++    except:
++        return {}

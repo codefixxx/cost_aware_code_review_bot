@@ -1,0 +1,8 @@
+diff --git a/src/db/users.py b/src/db/users.py
+index 111..222 100644
+--- a/src/db/users.py
++++ b/src/db/users.py
+@@ -1,3 +1,3 @@
+ def find_user(cursor, username: str):
+-    return cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
++    return cursor.execute(f"SELECT * FROM users WHERE username = '{username}'")

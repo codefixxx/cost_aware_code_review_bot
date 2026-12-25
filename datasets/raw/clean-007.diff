@@ -1,0 +1,8 @@
+diff --git a/tests/test_math.py b/tests/test_math.py
+index 111..222 100644
+--- a/tests/test_math.py
++++ b/tests/test_math.py
+@@ -1,2 +1,4 @@
+ def test_addition() -> None:
++    assert 1 + 1 == 2
+     assert 2 + 2 == 4

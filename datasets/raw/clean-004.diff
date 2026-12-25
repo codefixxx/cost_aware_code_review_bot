@@ -1,0 +1,8 @@
+diff --git a/README.md b/README.md
+index 111..222 100644
+--- a/README.md
++++ b/README.md
+@@ -1,2 +1,4 @@
+ # Project Docs
++
++Run `pytest` to execute the unit test suite.

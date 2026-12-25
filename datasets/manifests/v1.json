@@ -1,0 +1,475 @@
+{
+  "dataset_version": "v1",
+  "cases": [
+    {
+      "case_id": "logic-001",
+      "diff_file": "raw/logic-001.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "logic-001-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "src/pagination.py",
+          "start_line": 4,
+          "end_line": 4,
+          "description": "Loop stops at len(items) - 1, dropping the final item."
+        }
+      ]
+    },
+    {
+      "case_id": "logic-002",
+      "diff_file": "raw/logic-002.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "logic-002-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "src/discount.py",
+          "start_line": 3,
+          "end_line": 3,
+          "description": "Inverted condition applies VIP discount to non-VIP users."
+        }
+      ]
+    },
+    {
+      "case_id": "logic-003",
+      "diff_file": "raw/logic-003.diff",
+      "contains_bug": true,
+      "language": "TypeScript",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "logic-003-b1",
+          "category": "LOGIC",
+          "severity": "MEDIUM",
+          "file_path": "src/pricing.ts",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Assignment '=' used instead of strict equality '==='."
+        }
+      ]
+    },
+    {
+      "case_id": "logic-004",
+      "diff_file": "raw/logic-004.diff",
+      "contains_bug": true,
+      "language": "Go",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "logic-004-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "pkg/retry.go",
+          "start_line": 3,
+          "end_line": 3,
+          "description": "Loop condition 'attempts > maxRetries' never executes."
+        }
+      ]
+    },
+    {
+      "case_id": "runtime-001",
+      "diff_file": "raw/runtime-001.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "runtime-001-b1",
+          "category": "RUNTIME",
+          "severity": "HIGH",
+          "file_path": "src/metrics.py",
+          "start_line": 3,
+          "end_line": 3,
+          "description": "Division by zero when values list is empty."
+        }
+      ]
+    },
+    {
+      "case_id": "runtime-002",
+      "diff_file": "raw/runtime-002.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "runtime-002-b1",
+          "category": "RUNTIME",
+          "severity": "HIGH",
+          "file_path": "src/profile.py",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Accessing .strip() when email is None raises AttributeError."
+        }
+      ]
+    },
+    {
+      "case_id": "runtime-003",
+      "diff_file": "raw/runtime-003.diff",
+      "contains_bug": true,
+      "language": "TypeScript",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "runtime-003-b1",
+          "category": "RUNTIME",
+          "severity": "HIGH",
+          "file_path": "src/userHandler.ts",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Missing await on async fetchUser returns Promise instead of user."
+        }
+      ]
+    },
+    {
+      "case_id": "runtime-004",
+      "diff_file": "raw/runtime-004.diff",
+      "contains_bug": true,
+      "language": "Go",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "runtime-004-b1",
+          "category": "RUNTIME",
+          "severity": "HIGH",
+          "file_path": "pkg/config.go",
+          "start_line": 3,
+          "end_line": 3,
+          "description": "Nil map write panics at runtime."
+        }
+      ]
+    },
+    {
+      "case_id": "sec-001",
+      "diff_file": "raw/sec-001.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "sec-001-b1",
+          "category": "SECURITY",
+          "severity": "CRITICAL",
+          "file_path": "src/db/users.py",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "String interpolation in SQL query enables SQL injection."
+        }
+      ]
+    },
+    {
+      "case_id": "sec-002",
+      "diff_file": "raw/sec-002.diff",
+      "contains_bug": true,
+      "language": "TypeScript",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "sec-002-b1",
+          "category": "SECURITY",
+          "severity": "CRITICAL",
+          "file_path": "src/runner.ts",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Passing unsanitized branch name to execSync enables command injection."
+        }
+      ]
+    },
+    {
+      "case_id": "sec-003",
+      "diff_file": "raw/sec-003.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "sec-003-b1",
+          "category": "SECURITY",
+          "severity": "HIGH",
+          "file_path": "src/auth/verify.py",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Non-constant-time == comparison leaks signature timing."
+        }
+      ]
+    },
+    {
+      "case_id": "sec-004",
+      "diff_file": "raw/sec-004.diff",
+      "contains_bug": true,
+      "language": "TypeScript",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "sec-004-b1",
+          "category": "SECURITY",
+          "severity": "HIGH",
+          "file_path": "src/components/Bio.tsx",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Rendering raw HTML via dangerouslySetInnerHTML introduces XSS."
+        }
+      ]
+    },
+    {
+      "case_id": "sec-005",
+      "diff_file": "raw/sec-005.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "sec-005-b1",
+          "category": "SECURITY",
+          "severity": "CRITICAL",
+          "file_path": "src/auth/admin_api.py",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Removing admin role check allows unauthorized deletion."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-001",
+      "diff_file": "raw/multi-001.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "multi-001-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "src/orders.py",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Caller passes cents while tax_calc expects dollars."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-002",
+      "diff_file": "raw/multi-002.diff",
+      "contains_bug": true,
+      "language": "TypeScript",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "multi-002-b1",
+          "category": "RUNTIME",
+          "severity": "HIGH",
+          "file_path": "src/client.ts",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Caller still passes 1 arg after required second arg added."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-003",
+      "diff_file": "raw/multi-003.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "multi-003-b1",
+          "category": "SECURITY",
+          "severity": "HIGH",
+          "file_path": "src/routes.py",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "New route skips require_auth middleware added in middleware.py."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-004",
+      "diff_file": "raw/multi-004.diff",
+      "contains_bug": true,
+      "language": "Go",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "multi-004-b1",
+          "category": "RELIABILITY",
+          "severity": "HIGH",
+          "file_path": "pkg/store.go",
+          "start_line": 3,
+          "end_line": 3,
+          "description": "Mutex locked without defer Unlock causes deadlock on error."
+        }
+      ]
+    },
+    {
+      "case_id": "multi-005",
+      "diff_file": "raw/multi-005.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "multi-005-b1",
+          "category": "LOGIC",
+          "severity": "MEDIUM",
+          "file_path": "src/consumer.py",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Consumer reads 'userId' while producer emits 'user_id'."
+        }
+      ]
+    },
+    {
+      "case_id": "perf-001",
+      "diff_file": "raw/perf-001.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "perf-001-b1",
+          "category": "PERFORMANCE",
+          "severity": "MEDIUM",
+          "file_path": "src/reports.py",
+          "start_line": 3,
+          "end_line": 3,
+          "description": "N+1 database query inside loop over all users."
+        }
+      ]
+    },
+    {
+      "case_id": "perf-002",
+      "diff_file": "raw/perf-002.diff",
+      "contains_bug": true,
+      "language": "TypeScript",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "perf-002-b1",
+          "category": "PERFORMANCE",
+          "severity": "MEDIUM",
+          "file_path": "src/search.ts",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Unbounded O(n^2) nested loop over potentially large arrays."
+        }
+      ]
+    },
+    {
+      "case_id": "perf-003",
+      "diff_file": "raw/perf-003.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "perf-003-b1",
+          "category": "PERFORMANCE",
+          "severity": "HIGH",
+          "file_path": "src/worker.py",
+          "start_line": 3,
+          "end_line": 3,
+          "description": "Blocking time.sleep inside async coroutine blocks event loop."
+        }
+      ]
+    },
+    {
+      "case_id": "rel-001",
+      "diff_file": "raw/rel-001.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "rel-001-b1",
+          "category": "RELIABILITY",
+          "severity": "MEDIUM",
+          "file_path": "src/loader.py",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "Bare except: pass silently swallows all errors including KeyboardInterrupt."
+        }
+      ]
+    },
+    {
+      "case_id": "rel-002",
+      "diff_file": "raw/rel-002.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": [
+        {
+          "bug_id": "rel-002-b1",
+          "category": "RELIABILITY",
+          "severity": "MEDIUM",
+          "file_path": "src/exporter.py",
+          "start_line": 2,
+          "end_line": 2,
+          "description": "File handle opened without context manager leaks on write error."
+        }
+      ]
+    },
+    {
+      "case_id": "clean-001",
+      "diff_file": "raw/clean-001.diff",
+      "contains_bug": false,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": []
+    },
+    {
+      "case_id": "clean-002",
+      "diff_file": "raw/clean-002.diff",
+      "contains_bug": false,
+      "language": "TypeScript",
+      "source_repo": null,
+      "expected_bugs": []
+    },
+    {
+      "case_id": "clean-003",
+      "diff_file": "raw/clean-003.diff",
+      "contains_bug": false,
+      "language": "Go",
+      "source_repo": null,
+      "expected_bugs": []
+    },
+    {
+      "case_id": "clean-004",
+      "diff_file": "raw/clean-004.diff",
+      "contains_bug": false,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": []
+    },
+    {
+      "case_id": "clean-005",
+      "diff_file": "raw/clean-005.diff",
+      "contains_bug": false,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": []
+    },
+    {
+      "case_id": "clean-006",
+      "diff_file": "raw/clean-006.diff",
+      "contains_bug": false,
+      "language": "TypeScript",
+      "source_repo": null,
+      "expected_bugs": []
+    },
+    {
+      "case_id": "clean-007",
+      "diff_file": "raw/clean-007.diff",
+      "contains_bug": false,
+      "language": "Python",
+      "source_repo": null,
+      "expected_bugs": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+diff --git a/pkg/types.go b/pkg/types.go
+index 111..222 100644
+--- a/pkg/types.go
++++ b/pkg/types.go
+@@ -1,2 +1,3 @@
+ type Cache struct {
++    mu sync.Mutex
+     data map[string]string
+ }
+diff --git a/pkg/store.go b/pkg/store.go
+index 111..222 100644
+--- a/pkg/store.go
++++ b/pkg/store.go
+@@ -1,3 +1,5 @@
+ func (c *Cache) Put(k, v string) {
++    c.mu.Lock()
++    if k == "" { return }
+     c.data[k] = v
+ }

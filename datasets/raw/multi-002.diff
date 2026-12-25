@@ -1,0 +1,18 @@
+diff --git a/src/api.ts b/src/api.ts
+index 111..222 100644
+--- a/src/api.ts
++++ b/src/api.ts
+@@ -1,2 +1,2 @@
+-export function sendEvent(name: string) {
++export function sendEvent(name: string, tenantId: string) {
+   return fetch(`/events/${tenantId}/${name}`);
+ }
+diff --git a/src/client.ts b/src/client.ts
+index 111..222 100644
+--- a/src/client.ts
++++ b/src/client.ts
+@@ -1,2 +1,2 @@
+ export function trackLogin() {
+-  return sendEvent("login");
++  return sendEvent("login_v2");
+ }

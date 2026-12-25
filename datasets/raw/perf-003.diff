@@ -1,0 +1,10 @@
+diff --git a/src/worker.py b/src/worker.py
+index 111..222 100644
+--- a/src/worker.py
++++ b/src/worker.py
+@@ -1,4 +1,5 @@
++import time
+ async def poll_job() -> None:
+-    await asyncio.sleep(2)
++    time.sleep(2)
+     return None

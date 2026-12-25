@@ -1,0 +1,10 @@
+diff --git a/src/discount.py b/src/discount.py
+index 111..222 100644
+--- a/src/discount.py
++++ b/src/discount.py
+@@ -1,4 +1,4 @@
+ def apply_discount(total: float, is_vip: bool) -> float:
+-    if is_vip:
++    if not is_vip:
+         return total * 0.8
+     return total

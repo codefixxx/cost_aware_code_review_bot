@@ -1,0 +1,9 @@
+diff --git a/src/safe_div.py b/src/safe_div.py
+index 111..222 100644
+--- a/src/safe_div.py
++++ b/src/safe_div.py
+@@ -1,2 +1,4 @@
+ def safe_divide(a: float, b: float) -> float | None:
++    if b == 0:
++        return None
+     return a / b
