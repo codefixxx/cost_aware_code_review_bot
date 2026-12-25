@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The `getUserEmail` function removes the `await` keyword before `fetchUser(id)`, causing `user` to be a Promise rather than the user object, leading to a runtime error when trying to access `.email`.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/userHandler.ts\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Missing await on asynchronous function call\",\n      \"description\": \"Removing `await` from `fetchUser(id)` means `user` is a Promise<User> instead of the resolved User object. Accessing `user.email` will result in `undefined` and throw a runtime error.\",\n      \"suggested_fix\": \"Restore the `await` keyword: `const user = await fetchUser(id);`\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 585,
+    "output_tokens": 251,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "PXIua5rbOOC4694PzavsmQU",
+  "finish_reason": "stop",
+  "latency_ms": 1988
+}

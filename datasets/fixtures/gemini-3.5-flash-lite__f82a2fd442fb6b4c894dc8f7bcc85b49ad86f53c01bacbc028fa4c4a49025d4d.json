@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"A bug was introduced in the plan-checking logic where the equality comparison operator was replaced by an assignment operator.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/pricing.ts\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Assignment instead of comparison in if condition\",\n      \"description\": \"The conditional statement uses an assignment operator (`=`) instead of a strict equality operator (`===`), which will always evaluate to truthy and assign 'free' to the plan variable.\",\n      \"suggested_fix\": \"Change `if ((plan = \\\"free\\\"))` to `if (plan === \\\"free\\\")`.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 586,
+    "output_tokens": 220,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "IXIua4qJD8W_4t4PgL7O6Qk",
+  "finish_reason": "stop",
+  "latency_ms": 2281
+}

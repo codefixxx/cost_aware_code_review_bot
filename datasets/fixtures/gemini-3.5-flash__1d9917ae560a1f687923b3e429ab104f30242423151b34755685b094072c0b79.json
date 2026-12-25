@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR removes the authorization check from `delete_account`, allowing non-admin users to delete accounts.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/auth/admin_api.py\",\n      \"start_line\": 1,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Missing authorization check for account deletion\",\n      \"description\": \"Removing the `actor.is_admin` check allows unauthorized callers to delete accounts without admin privileges.\",\n      \"suggested_fix\": \"Reintroduce the admin permission check `if not actor.is_admin: raise PermissionError(\\\"Admin required\\\")` before invoking `repo.delete(account_id)`.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 589,
+    "output_tokens": 214,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "XHUua7fdPOzdg8UP-YPnmQU",
+  "finish_reason": "stop",
+  "latency_ms": 27200
+}

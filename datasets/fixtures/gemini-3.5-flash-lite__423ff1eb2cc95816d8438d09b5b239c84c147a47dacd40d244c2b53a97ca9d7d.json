@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR adds an import statement outside of an import block and before the function declaration, which causes a Go compilation error.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pkg/strings.go\",\n      \"start_line\": 1,\n      \"end_line\": 1,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Invalid package import placement\",\n      \"description\": \"In Go, imports must be placed in an import block or directly beneath the package declaration at the top of the file, not immediately above a function declaration.\",\n      \"suggested_fix\": \"Move `import \\\"strings\\\"` to the top of the file underneath the package clause.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 575,
+    "output_tokens": 204,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "2HIua466FIO5694P3M2zsQQ",
+  "finish_reason": "stop",
+  "latency_ms": 1589
+}

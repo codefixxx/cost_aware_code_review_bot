@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The producer changed the event key from 'userId' to 'user_id', but the consumer was updated to cast 'userId' to an integer instead of reading the new key.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/consumer.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"KeyError due to key mismatch with producer\",\n      \"description\": \"The consumer attempts to access event['userId'], but the producer now generates events with the key 'user_id', which will cause a KeyError at runtime.\",\n      \"suggested_fix\": \"Update the consumer to access event['user_id'] instead of event['userId'].\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 634,
+    "output_tokens": 225,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "lHIua5aeG-7g694PvuOFwQU",
+  "finish_reason": "stop",
+  "latency_ms": 4048
+}

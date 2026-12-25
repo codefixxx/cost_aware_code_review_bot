@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR adds error handling to DB.__getitem__ to raise KeyError on missing files and ensures DB.__setitem__ converts values to strings before writing.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 748,
+    "output_tokens": 63,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "EXYua5DJAvak694Phv3lmQg",
+  "finish_reason": "stop",
+  "latency_ms": 3803
+}

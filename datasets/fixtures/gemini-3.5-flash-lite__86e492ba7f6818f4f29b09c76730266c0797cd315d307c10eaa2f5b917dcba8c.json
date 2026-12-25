@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Replaced a safe context manager file write with manual file operations, risking unclosed file handles on exceptions.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/exporter.py\",\n      \"start_line\": 2,\n      \"end_line\": 4,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RELIABILITY\",\n      \"title\": \"Unclosed file handle on exception\",\n      \"description\": \"Manual file opening and closing without a try-finally block or context manager means the file handle will remain open if f.write(data) throws an exception.\",\n      \"suggested_fix\": \"Use a context manager (`with open(path, \\\"w\\\", encoding=\\\"utf-8\\\") as f:\\\") to ensure the file is properly closed.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 617,
+    "output_tokens": 224,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "wXIua-KCPJmi694P2OmfuQQ",
+  "finish_reason": "stop",
+  "latency_ms": 1846
+}

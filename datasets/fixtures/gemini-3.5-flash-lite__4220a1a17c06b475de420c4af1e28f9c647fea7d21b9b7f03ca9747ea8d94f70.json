@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR introduces a runtime panic by attempting to write to an uninitialized map.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pkg/config.go\",\n      \"start_line\": 2,\n      \"end_line\": 4,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Assignment to nil map causes runtime panic\",\n      \"description\": \"Declaring a map with `var h map[string]string` leaves it as `nil`. Assigning to a key in a nil map causes a runtime panic.\",\n      \"suggested_fix\": \"Initialize the map using `h := make(map[string]string)` instead of `var h map[string]string`.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 590,
+    "output_tokens": 211,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "RHIua4LjNu7dg8UPsKeYwAc",
+  "finish_reason": "stop",
+  "latency_ms": 4294
+}

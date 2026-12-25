@@ -1,0 +1,27 @@
+version: "models-v1-gemini"
+provider: "gemini"
+allowed_model_ids:
+  - "gemini-3.5-flash-lite"
+  - "gemini-3.5-flash"
+
+tiers:
+  small:
+    model_id: "gemini-3.5-flash-lite"
+    max_output_tokens: 2048
+    timeout_seconds: 45.0
+    limits:
+      requests_per_minute: 15
+      requests_per_day: 500
+      tokens_per_minute: 250000
+      tokens_per_day: 1000000
+      context_window: 1048576
+  large:
+    model_id: "gemini-3.5-flash"
+    max_output_tokens: 4096
+    timeout_seconds: 60.0
+    limits:
+      requests_per_minute: 10
+      requests_per_day: 500
+      tokens_per_minute: 250000
+      tokens_per_day: 1000000
+      context_window: 1048576

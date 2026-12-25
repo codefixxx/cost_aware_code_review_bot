@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Removing the fallback for None values in normalize_email introduces a potential runtime exception when handling missing emails.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/profile.py\",\n      \"start_line\": 2,\n      \"end_line\": 3,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"AttributeError on None input\",\n      \"description\": \"The function signature accepts 'str | None', but removing 'or \\\"\\\"' causes an AttributeError if 'email' is passed as None.\",\n      \"suggested_fix\": \"Restore the fallback to handle None inputs safely: return (email or \\\"\\\").strip().lower()\",\n      \"confidence\": 0.99\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 573,
+    "output_tokens": 206,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "NnIua82_E8az694Py7LnoA4",
+  "finish_reason": "stop",
+  "latency_ms": 2928
+}

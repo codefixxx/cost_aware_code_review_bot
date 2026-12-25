@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR replaces safe argument-array execution with a shell string interpolation, introducing a command injection vulnerability.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/runner.ts\",\n      \"start_line\": 3,\n      \"end_line\": 4,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Command Injection via unsanitized branch parameter\",\n      \"description\": \"Using execSync with a template literal allows arbitrary shell command execution if the branch parameter contains shell metacharacters.\",\n      \"suggested_fix\": \"Revert to using execFileSync with an argument array: execFileSync(\\\"git\\\", [\\\"checkout\\\", branch]);\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 588,
+    "output_tokens": 206,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "VnIua6aEN9OiqfkP4ev8gAw",
+  "finish_reason": "stop",
+  "latency_ms": 1265
+}

@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR introduces an uninitialized variable/structure usage where `initial_cursor_info` is instantiated but never populated via Win32 API calls before its intended use.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"rich/_win32_console.py\",\n      \"start_line\": 369,\n      \"end_line\": 369,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Unpopulated CONSOLE_CURSOR_INFO structure\",\n      \"description\": \"The `initial_cursor_info` variable is instantiated as `CONSOLE_CURSOR_INFO()`, but there is no subsequent call to `GetConsoleCursorInfo` to populate it with the console's actual cursor information.\",\n      \"suggested_fix\": \"Call GetConsoleCursorInfo(handle, ctypes.byref(initial_cursor_info)) immediately after initialization.\",\n      \"confidence\": 0.9\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 646,
+    "output_tokens": 251,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "6nUua878H4rYjNAPmJTd0AU",
+  "finish_reason": "stop",
+  "latency_ms": 3528
+}

@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes the implementation of the `brief` method from `SystemSettings` without providing any replacement or context.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 588,
+    "output_tokens": 56,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "1HUua4WLL4mS694PobHZqQo",
+  "finish_reason": "stop",
+  "latency_ms": 1590
+}

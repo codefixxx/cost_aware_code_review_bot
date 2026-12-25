@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR adds a bare except clause in `parse_config` which catches all exceptions including system exits and keyboard interrupts, masking potential bugs.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/loader.py\",\n      \"start_line\": 3,\n      \"end_line\": 6,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RELIABILITY\",\n      \"title\": \"Bare except clause masks all exceptions\",\n      \"description\": \"Catching all exceptions with a bare `except:` block hides unexpected errors and runtime issues like KeyboardInterrupt or SystemExit.\",\n      \"suggested_fix\": \"Catch only `json.JSONDecodeError` instead of using a bare except.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 585,
+    "output_tokens": 208,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "t3Iua5bNC9Gy694PxYBI",
+  "finish_reason": "stop",
+  "latency_ms": 1647
+}

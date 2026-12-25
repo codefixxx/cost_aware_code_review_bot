@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR introduces a logic bug in `shouldRetry` by inverting the comparison operator.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pkg/retry.go\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Inverted retry condition\",\n      \"description\": \"The condition was changed to `attempts > maxRetries`, which prevents retries when attempts are below the threshold and allows retries only after exceeding maxRetries.\",\n      \"suggested_fix\": \"Change the condition back to `if attempts < maxRetries {`.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 587,
+    "output_tokens": 202,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "f3Mua_KaAfi5694PkPT8iAY",
+  "finish_reason": "stop",
+  "latency_ms": 12404
+}

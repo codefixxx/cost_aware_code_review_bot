@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR changes the retry condition from less than to greater than maxRetries, which breaks the retry logic.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pkg/retry.go\",\n      \"start_line\": 2,\n      \"end_line\": 4,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect retry condition breaks retry logic\",\n      \"description\": \"Changing the condition to 'attempts > maxRetries' means retries will only occur after the maximum retry limit has already been exceeded, preventing normal retries while allowing runaway attempts.\",\n      \"suggested_fix\": \"Change the condition back to 'attempts < maxRetries'.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 587,
+    "output_tokens": 205,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "KHIua6-3L_iyg8UP5N-NwAU",
+  "finish_reason": "stop",
+  "latency_ms": 2120
+}

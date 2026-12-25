@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR introduces a severe security vulnerability by replacing parameterized execution with execSync using string interpolation.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/runner.ts\",\n      \"start_line\": 3,\n      \"end_line\": 3,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Command Injection via execSync\",\n      \"description\": \"Replacing execFileSync with execSync using template string interpolation executes the command inside a shell, allowing arbitrary command execution if the branch parameter contains shell metacharacters.\",\n      \"suggested_fix\": \"Use execFileSync(\\\"git\\\", [\\\"checkout\\\", branch]) to safely pass arguments without invoking a shell.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 588,
+    "output_tokens": 203,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "8nQua7LuOoDfg8UP492l-Q8",
+  "finish_reason": "stop",
+  "latency_ms": 37433
+}

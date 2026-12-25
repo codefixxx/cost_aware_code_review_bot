@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR inverts the VIP discount logic, incorrectly applying the 20% discount to non-VIP customers instead of VIP customers.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/discount.py\",\n      \"start_line\": 2,\n      \"end_line\": 3,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Inverted VIP discount condition\",\n      \"description\": \"The condition checks `if not is_vip:` before applying the 20% discount, which grants the discount to non-VIPs and charges VIPs full price.\",\n      \"suggested_fix\": \"Change the condition back to `if is_vip:` so discounts are applied correctly to VIP users.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 585,
+    "output_tokens": 219,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "F3Iua7jyLtOl694Ph9GR-Q4",
+  "finish_reason": "stop",
+  "latency_ms": 4717
+}

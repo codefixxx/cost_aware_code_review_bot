@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR updates the Bio component to render raw HTML via `dangerouslySetInnerHTML`, which introduces a potential Cross-Site Scripting (XSS) vulnerability.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/components/Bio.tsx\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Cross-Site Scripting (XSS) vulnerability via dangerouslySetInnerHTML\",\n      \"description\": \"Passing raw HTML directly into `dangerouslySetInnerHTML` without sanitization allows execution of arbitrary JavaScript if untrusted user input is passed to the `html` prop.\",\n      \"suggested_fix\": \"Sanitize the `html` string using a sanitization library (e.g., `DOMPurify.sanitize(html)`) before passing it to `dangerouslySetInnerHTML`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 581,
+    "output_tokens": 251,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "PXUua8_8GcKk694Px4Sf0AU",
+  "finish_reason": "stop",
+  "latency_ms": 26212
+}

@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Added a utility function to detect CJK characters using regex.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 843,
+    "output_tokens": 45,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "8XUua4KuA-q94t4P5LSdOQ",
+  "finish_reason": "stop",
+  "latency_ms": 2495
+}

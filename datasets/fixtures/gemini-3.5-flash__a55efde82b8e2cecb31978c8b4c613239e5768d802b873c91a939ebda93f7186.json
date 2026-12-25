@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR introduces a runtime logic error by removing the await keyword from an asynchronous fetchUser call.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/userHandler.ts\",\n      \"start_line\": 2,\n      \"end_line\": 3,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Missing await keyword on asynchronous fetchUser call\",\n      \"description\": \"Removing await from fetchUser(id) causes user to hold a Promise instance rather than the resolved user object, leading to user.email returning undefined.\",\n      \"suggested_fix\": \"const user = await fetchUser(id);\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 585,
+    "output_tokens": 194,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "OnQua_jwJfXFg8UPkezAsAw",
+  "finish_reason": "stop",
+  "latency_ms": 39433
+}

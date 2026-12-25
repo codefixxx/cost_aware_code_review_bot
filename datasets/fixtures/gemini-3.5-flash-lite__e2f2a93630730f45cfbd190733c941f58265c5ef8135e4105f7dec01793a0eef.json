@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR introduces a SQL injection vulnerability by replacing a parameterized query with string formatting.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/db/users.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"SECURITY\",\n      \"title\": \"SQL Injection Vulnerability\",\n      \"description\": \"Using an f-string to embed the 'username' variable directly into the SQL query allows attackers to manipulate the query structure via SQL injection.\",\n      \"suggested_fix\": \"return cursor.execute(\\\"SELECT * FROM users WHERE username = %s\\\", (username,))\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 592,
+    "output_tokens": 202,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "TnIua4GrC7C24t4PttWjqAs",
+  "finish_reason": "stop",
+  "latency_ms": 3649
+}

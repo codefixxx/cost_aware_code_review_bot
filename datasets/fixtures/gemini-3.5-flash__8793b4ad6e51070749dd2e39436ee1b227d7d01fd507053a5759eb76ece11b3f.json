@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR updates the tax rate but introduces a logic bug in order checkout by passing amount in cents directly into a dollar-based tax calculation.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/orders.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing unit conversion from cents to dollars\",\n      \"description\": \"`checkout` passes `amount_cents` directly to `compute_tax` without dividing by 100, causing tax to be calculated as if the amount were in dollars and overcharging tax by 100x.\",\n      \"suggested_fix\": \"return compute_tax(amount_cents / 100)\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 656,
+    "output_tokens": 222,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "fHUua-TPN9CkqfkP4deZsQ0",
+  "finish_reason": "stop",
+  "latency_ms": 29710
+}

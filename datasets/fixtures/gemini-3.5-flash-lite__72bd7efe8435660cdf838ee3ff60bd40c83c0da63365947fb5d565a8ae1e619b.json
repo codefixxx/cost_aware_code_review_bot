@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Added a basic assertion to a math unit test.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 571,
+    "output_tokens": 38,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "9nIua6OyFr2_4t4Pwerv0Ac",
+  "finish_reason": "stop",
+  "latency_ms": 1105
+}

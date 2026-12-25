@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR introduces an N+1 query pattern by executing a database query inside a loop over user IDs.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/reports.py\",\n      \"start_line\": 3,\n      \"end_line\": 5,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"PERFORMANCE\",\n      \"title\": \"N+1 Query Pattern in load_user_orders\",\n      \"description\": \"Iterating over 'user_ids' and executing a database query inside the loop causes N+1 queries, which can severely degrade performance as the number of users grows.\",\n      \"suggested_fix\": \"Replace the loop with a single bulk query using the SQL IN clause, e.g., db.query('SELECT * FROM orders WHERE user_id = ANY(%s)', (user_ids,))\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 605,
+    "output_tokens": 240,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "nXIua9_MC5Sm694PrfuC-As",
+  "finish_reason": "stop",
+  "latency_ms": 2397
+}

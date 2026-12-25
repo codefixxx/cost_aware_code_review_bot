@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR modifies `toIsoDate` to truncate full ISO strings to just the date portion (`YYYY-MM-DD`), which is a valid behavior change for date-only formatting.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 576,
+    "output_tokens": 65,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "znIua_yrKaC4694Pvr-cwQw",
+  "finish_reason": "stop",
+  "latency_ms": 4629
+}

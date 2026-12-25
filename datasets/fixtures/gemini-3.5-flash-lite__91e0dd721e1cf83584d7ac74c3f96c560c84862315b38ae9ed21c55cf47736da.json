@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Adding a mutex lock before a guard clause leads to a deadlock when the guard returns early without unlocking.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pkg/store.go\",\n      \"start_line\": 2,\n      \"end_line\": 5,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"CONCURRENCY\",\n      \"title\": \"Mutex lock not released on early return\",\n      \"description\": \"The function locks the mutex and then checks if 'k == \\\"\\\"'. If true, it returns early without calling c.mu.Unlock(), causing a permanent deadlock for subsequent callers.\",\n      \"suggested_fix\": \"Move the guard clause 'if k == \\\"\\\" { return }' before c.mu.Lock(), or add 'defer c.mu.Unlock()' immediately after locking.\",\n      \"confidence\": 0.99\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 630,
+    "output_tokens": 234,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "inIua7z2CtOl694Ph9GR-Q4",
+  "finish_reason": "stop",
+  "latency_ms": 4909
+}

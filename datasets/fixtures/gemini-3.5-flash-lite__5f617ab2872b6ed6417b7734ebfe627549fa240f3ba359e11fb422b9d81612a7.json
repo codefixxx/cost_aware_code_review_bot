@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR adds functional test updates with mismatched coinbase height assignments that could cause test failures.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"qa/rpc-tests/p2p-acceptblock.py\",\n      \"start_line\": 305,\n      \"end_line\": 305,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"LOW\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Mismatched block height in coinbase creation\",\n      \"description\": \"block_1442f is created with block height 1440 instead of matching its actual sequence/height context.\",\n      \"suggested_fix\": \"Change create_coinbase(1440) to create_coinbase(1442) or the correct expected height.\",\n      \"confidence\": 0.8\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1082,
+    "output_tokens": 225,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "DHYua9PeJei94t4Pnbjq4A8",
+  "finish_reason": "stop",
+  "latency_ms": 1392
+}

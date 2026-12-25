@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The `AuthInterceptor.Intercept` method fails to return the `reqCtx` or modify it properly within the request context flow, and silently injects a hardcoded user ID without returning an error or performing actual validation.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"examples/web/main.go\",\n      \"start_line\": 54,\n      \"end_line\": 61,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Hardcoded authentication context injection\",\n      \"description\": \"The interceptor unconditionally assigns a hardcoded user ID ('user') to the request metadata without performing any authentication checks, which could lead to improper authorization if used in production.\",\n      \"suggested_fix\": \"Implement proper token or credential validation before populating metadata with a user ID.\",\n      \"confidence\": 0.8\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 690,
+    "output_tokens": 233,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "33Uua5ajGq7VqfkP7ebCsQo",
+  "finish_reason": "stop",
+  "latency_ms": 3182
+}

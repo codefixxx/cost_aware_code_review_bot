@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR introduces a SQL injection vulnerability by changing a parameterized database query to use f-string interpolation.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/db/users.py\",\n      \"start_line\": 2,\n      \"end_line\": 2,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"SECURITY\",\n      \"title\": \"SQL Injection vulnerability introduced by string interpolation\",\n      \"description\": \"Replacing parameterized SQL execution with f-string formatting exposes the database query to SQL injection via the username parameter.\",\n      \"suggested_fix\": \"return cursor.execute(\\\"SELECT * FROM users WHERE username = %s\\\", (username,))\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 592,
+    "output_tokens": 197,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "k3Qua-GtJ46Jg8UP6d2c2AI",
+  "finish_reason": "stop",
+  "latency_ms": 27608
+}
