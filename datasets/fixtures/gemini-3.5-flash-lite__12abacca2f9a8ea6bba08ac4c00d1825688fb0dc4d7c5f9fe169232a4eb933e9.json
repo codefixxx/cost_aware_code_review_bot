@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR removes 'Q' format support from variable-length array FITS diffing, which may cause unhandled diff logic or crashes for 64-bit variable-length array columns.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/io/fits/diff.py\",\n      \"start_line\": 1452,\n      \"end_line\": 1452,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removal of Q format support in FITS diff\",\n      \"description\": \"Removing 'Q' from the conditional check removes support for 64-bit variable-length arrays (heap descriptors), which can cause incorrect diff fallback behavior for tables using the 'Q' format.\",\n      \"suggested_fix\": \"Restore 'or \\\"Q\\\" in col.format' to ensure both 'P' and 'Q' variable-length array formats are handled correctly.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 644,
+    "output_tokens": 257,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "Fa0ua_rXOpmi694PsaGS8Qk",
+  "finish_reason": "stop",
+  "latency_ms": 1728
+}

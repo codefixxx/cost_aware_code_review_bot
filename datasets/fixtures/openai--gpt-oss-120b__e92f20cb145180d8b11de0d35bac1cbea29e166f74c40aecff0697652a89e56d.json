@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Modified docstring check incorrectly drops datadescriptor handling, reducing documentation validation.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/utils/misc.py\",\n      \"start_line\": 527,\n      \"end_line\": 531,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing datadescriptor docstring check\",\n      \"description\": \"The updated condition only tests `inspect.isfunction(val)`, omitting `inspect.isdatadescriptor(val)`. This prevents the function from flagging public data descriptors (e.g., properties) that lack docstrings, weakening API documentation enforcement.\",\n      \"suggested_fix\": \"Restore the original combined check, e.g., `if ((inspect.isfunction(val) or inspect.isdatadescriptor(val)) and is_public_member(key) and val.__doc__ is None):`.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 808,
+    "output_tokens": 447,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-7e6796d9-a274-4b5f-8b6d-414c38c8f1e3",
+  "finish_reason": "stop",
+  "latency_ms": 2218
+}

@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes case-insensitive matching for QDP commands and 'NO' values, which introduces a regression as QDP format specifications or user files commonly use uppercase/lowercase variations.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/io/ascii/qdp.py\",\n      \"start_line\": 71,\n      \"end_line\": 71,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removed case-insensitive flag from regular expression\",\n      \"description\": \"Removing `re.IGNORECASE` from `_line_type_re` prevents valid QDP commands or markers written in uppercase or mixed case from being recognized properly.\",\n      \"suggested_fix\": \"Restore `re.IGNORECASE` when compiling `_type_re`.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"file_path\": \"astropy/io/ascii/qdp.py\",\n      \"start_line\": 309,\n      \"end_line\": 309,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Strict case check for 'NO' data value\",\n      \"description\": \"Changing `v.upper() == 'NO'` to `v == 'NO'` causes lowercase or mixed-case 'no' values to be parsed as numbers instead of masked values.\",\n      \"suggested_fix\": \"Change the check back to `v.upper() == 'NO'`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 841,
+    "output_tokens": 404,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "Cq0ua4_ZCOveg8UPusGxwAQ",
+  "finish_reason": "stop",
+  "latency_ms": 3215
+}

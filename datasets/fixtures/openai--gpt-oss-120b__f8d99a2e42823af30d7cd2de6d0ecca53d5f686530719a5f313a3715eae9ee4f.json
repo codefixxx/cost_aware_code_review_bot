@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removed essential data initialization causing potential runtime failures.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/io/ascii/html.py\",\n      \"start_line\": 352,\n      \"end_line\": 354,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Missing column data setup\",\n      \"description\": \"The patch deletes `self.data.cols = cols` and the call to `self.data._set_col_formats()`. Subsequent code expects `self.data.cols` and column format information to be populated, so their removal can raise AttributeError or produce malformed HTML output.\",\n      \"suggested_fix\": \"Re‑introduce the removed lines or ensure equivalent initialization of `self.data.cols` and column formats before they are used.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 641,
+    "output_tokens": 841,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-b04996a2-b940-45cd-8acf-007bf310e19e",
+  "finish_reason": "stop",
+  "latency_ms": 1915
+}

@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The code modification introduces a syntax error by leaving the `if` statement incomplete with an open parenthesis and missing return statement.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/io/fits/connect.py\",\n      \"start_line\": 68,\n      \"end_line\": 71,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Syntax error due to malformed conditional statement\",\n      \"description\": \"The `if` condition is incorrectly formatted with an open parenthesis after `endswith`, splitting the tuple onto the next line without closing the condition or providing a block body, leading to a `SyntaxError` at runtime.\",\n      \"suggested_fix\": \"Restore the correct conditional structure, e.g., `if filepath.lower().endswith(('.fits', '.fits.gz', '.fit', '.fit.gz', '.fts', '.fts.gz')):` followed by `return True`.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 679,
+    "output_tokens": 264,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "BK0ua8CcDbang8UPq5Pt2Qg",
+  "finish_reason": "stop",
+  "latency_ms": 2814
+}

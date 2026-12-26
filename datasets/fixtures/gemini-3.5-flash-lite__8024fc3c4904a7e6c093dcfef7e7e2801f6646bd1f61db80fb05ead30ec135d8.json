@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR modifies `_cstack` in `astropy/modeling/separable.py` by assigning 1 instead of the `right` matrix block into `cright`, which breaks coordinate separability matrix construction.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/modeling/separable.py\",\n      \"start_line\": 245,\n      \"end_line\": 245,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect matrix block assignment in _cstack\",\n      \"description\": \"Assigning the scalar `1` instead of the `right` array into the `cright` matrix block will corrupt the coordinate mapping/separability matrix calculation for models.\",\n      \"suggested_fix\": \"cright[-right.shape[0]:, -right.shape[1]:] = right\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 659,
+    "output_tokens": 248,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "4qwua56EL_i5694PkPT8iAY",
+  "finish_reason": "stop",
+  "latency_ms": 2521
+}

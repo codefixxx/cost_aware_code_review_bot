@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Added structured ndarray handling introduces a runtime TypeError for regular ndarrays.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/table/table.py\",\n      \"start_line\": 1240,\n      \"end_line\": 1245,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Unsafe use of len() on numpy dtype\",\n      \"description\": \"The condition `len(data.dtype) > 1` raises a TypeError for non‑structured ndarrays because numpy dtype objects do not implement __len__, causing the function to fail at runtime.\",\n      \"suggested_fix\": \"Replace the length check with a safe structured‑dtype test, e.g., `if data.dtype.names is not None:` or `if data.dtype.fields is not None:`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 722,
+    "output_tokens": 646,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-4e228213-21ad-4641-8de6-2be8d41bfa87",
+  "finish_reason": "stop",
+  "latency_ms": 1556
+}

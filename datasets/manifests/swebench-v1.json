@@ -1,0 +1,275 @@
+{
+  "dataset_version": "swebench-verified-v1",
+  "cases": [
+    {
+      "case_id": "swe-001",
+      "diff_file": "raw/swe-001.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-001-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/modeling/separable.py",
+          "start_line": 242,
+          "end_line": 248,
+          "description": "Modeling's `separability_matrix` does not compute separability correctly for nested CompoundModels"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-002",
+      "diff_file": "raw/swe-002.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-002-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/timeseries/core.py",
+          "start_line": 55,
+          "end_line": 84,
+          "description": "TimeSeries: misleading exception when required column check fails."
+        }
+      ]
+    },
+    {
+      "case_id": "swe-003",
+      "diff_file": "raw/swe-003.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-003-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/table/table.py",
+          "start_line": 1239,
+          "end_line": 1251,
+          "description": "Consider removing auto-transform of structured column into NdarrayMixin"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-004",
+      "diff_file": "raw/swe-004.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-004-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/io/ascii/html.py",
+          "start_line": 349,
+          "end_line": 359,
+          "description": "ASCII table output to HTML does not support supplied \"formats\""
+        }
+      ]
+    },
+    {
+      "case_id": "swe-005",
+      "diff_file": "raw/swe-005.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-005-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/wcs/wcsapi/wrappers/sliced_wcs.py",
+          "start_line": 243,
+          "end_line": 257,
+          "description": "Inconsistent behavior of `world_to_pixel` in `SlicedLowLevelWCS` "
+        }
+      ]
+    },
+    {
+      "case_id": "swe-006",
+      "diff_file": "raw/swe-006.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-006-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/coordinates/sky_coordinate.py",
+          "start_line": 894,
+          "end_line": 903,
+          "description": "Subclassed SkyCoord gives misleading attribute access message"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-007",
+      "diff_file": "raw/swe-007.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-007-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/io/fits/connect.py",
+          "start_line": 65,
+          "end_line": 74,
+          "description": "IndexError: tuple index out of range in identify_format (io.registry)"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-008",
+      "diff_file": "raw/swe-008.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-008-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/io/ascii/qdp.py",
+          "start_line": 68,
+          "end_line": 312,
+          "description": "ascii.qdp Table format assumes QDP commands are upper case"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-009",
+      "diff_file": "raw/swe-009.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-009-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/io/fits/card.py",
+          "start_line": 1298,
+          "end_line": 1328,
+          "description": "`io.fits.Card` may use a string representation of floats that is larger than necessary"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-010",
+      "diff_file": "raw/swe-010.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-010-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/io/fits/diff.py",
+          "start_line": 1449,
+          "end_line": 1455,
+          "description": "`io.fits.FITSDiff` may sometimes report differences between identical files"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-011",
+      "diff_file": "raw/swe-011.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-011-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/io/fits/card.py",
+          "start_line": 66,
+          "end_line": 865,
+          "description": "Inconsistency in double single-quote ('') management in FITS Card"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-012",
+      "diff_file": "raw/swe-012.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-012-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/nddata/mixins/ndarithmetic.py",
+          "start_line": 520,
+          "end_line": 529,
+          "description": "In v5.3, NDDataRef mask propagation fails when one of the operand does not have a mask"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-013",
+      "diff_file": "raw/swe-013.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-013-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/utils/misc.py",
+          "start_line": 4,
+          "end_line": 536,
+          "description": "InheritDocstrings metaclass doesn't work for properties"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-014",
+      "diff_file": "raw/swe-014.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-014-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/units/decorators.py",
+          "start_line": 220,
+          "end_line": 226,
+          "description": "units.quantity_input decorator fails for constructors with type hinted return value -> None"
+        }
+      ]
+    },
+    {
+      "case_id": "swe-015",
+      "diff_file": "raw/swe-015.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "astropy/astropy",
+      "expected_bugs": [
+        {
+          "bug_id": "swe-015-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "astropy/units/core.py",
+          "start_line": 728,
+          "end_line": 1717,
+          "description": "Unit equality comparison with None raises TypeError for UnrecognizedUnit"
+        }
+      ]
+    }
+  ]
+}
