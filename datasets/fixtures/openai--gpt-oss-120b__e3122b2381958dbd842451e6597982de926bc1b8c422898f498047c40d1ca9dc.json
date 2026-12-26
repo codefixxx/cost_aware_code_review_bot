@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The changes unintentionally tighten case handling, causing parsing failures for case‑variant inputs.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/io/ascii/qdp.py\",\n      \"start_line\": 68,\n      \"end_line\": 68,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removed case‑insensitive regex flag\",\n      \"description\": \"The regular expression for line type detection was compiled without re.IGNORECASE, making command and data detection case‑sensitive and potentially misclassifying valid lines that use lower‑case keywords.\",\n      \"suggested_fix\": \"Add re.IGNORECASE back to the re.compile call, e.g., _line_type_re = re.compile(_type_re, re.IGNORECASE).\",\n      \"confidence\": 0.96\n    },\n    {\n      \"file_path\": \"astropy/io/ascii/qdp.py\",\n      \"start_line\": 306,\n      \"end_line\": 306,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Case‑sensitive \\\"NO\\\" token check\",\n      \"description\": \"The parser now only treats the exact string \\\"NO\\\" as a missing value; previously any case variation (e.g., \\\"no\\\", \\\"No\\\") was accepted, so files using other capitalizations will raise errors or produce incorrect data.\",\n      \"suggested_fix\": \"Restore case‑insensitive comparison, e.g., if v.upper() == \\\"NO\\\":\",\n      \"confidence\": 0.98\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 805,
+    "output_tokens": 587,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-1a531f82-98ce-4d19-b5f2-500cd0071a39",
+  "finish_reason": "stop",
+  "latency_ms": 1737
+}

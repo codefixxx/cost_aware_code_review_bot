@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The floating-point formatting function truncates strings longer than 20 characters incorrectly when scientific notation is present, potentially cutting off the exponent or resulting in invalid syntax.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/io/fits/card.py\",\n      \"start_line\": 1319,\n      \"end_line\": 1327,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect truncation logic for scientific notation strings exceeding 20 characters\",\n      \"description\": \"When `str_len > 20`, the slice `value_str[: 20 - (str_len - idx)]` reduces the significand length by the entire overflow amount (`str_len - idx`), but then appends `value_str[idx:]` (which includes the entire exponent of length `str_len - idx`), making the final string length longer than 20 characters instead of truncating it.\",\n      \"suggested_fix\": \"Truncate the significand to fit within 20 characters while preserving the exponent properly, e.g., by calculating the maximum allowed significand length directly: `max_sig_len = 20 - (str_len - idx); value_str = value_str[:max_sig_len] + value_str[idx:]`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 982,
+    "output_tokens": 347,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "EK0ua5zmE_nL4t4PxuShyAY",
+  "finish_reason": "stop",
+  "latency_ms": 2587
+}

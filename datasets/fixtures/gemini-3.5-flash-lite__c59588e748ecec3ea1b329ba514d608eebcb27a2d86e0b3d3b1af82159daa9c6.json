@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Added logic to convert structured numpy arrays into NdarrayMixin columns automatically.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 734,
+    "output_tokens": 47,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "7awua7SLJsKk694Px4Sf0AU",
+  "finish_reason": "stop",
+  "latency_ms": 1548
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Logic error introduced in `world_to_pixel_values` by replacing proper sliced coordinate handling with a constant value.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/wcs/wcsapi/wrappers/sliced_wcs.py\",\n      \"start_line\": 247,\n      \"end_line\": 255,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect placeholder for sliced world coordinates\",\n      \"description\": \"The original code computed `sliced_out_world_coords` using `_pixel_to_world_values_all` to provide valid placeholder values for dimensions that are sliced out. The change replaces this with a hard‑coded `1.` which may have the wrong shape, type, or physical meaning, leading to incorrect pixel results or broadcasting errors.\",\n      \"suggested_fix\": \"Restore the computation of `sliced_out_world_coords` (or an equivalent call that generates correctly shaped placeholder world coordinates) and append the appropriate element from that array instead of the constant `1.`.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 750,
+    "output_tokens": 435,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-0b9bbc92-0121-492e-8700-d6ecd2becf3b",
+  "finish_reason": "stop",
+  "latency_ms": 1172
+}

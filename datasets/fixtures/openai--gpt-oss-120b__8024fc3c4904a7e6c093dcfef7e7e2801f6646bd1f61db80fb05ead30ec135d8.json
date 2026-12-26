@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Logic error: replaces copying of `right` matrix with constant 1, breaking coordinate construction.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/modeling/separable.py\",\n      \"start_line\": 243,\n      \"end_line\": 243,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect assignment to `cright` slice\",\n      \"description\": \"The code now fills the bottom‑right block of `cright` with the scalar value 1 instead of copying the `right` array, altering the intended coordinate matrix and likely causing incorrect model behavior.\",\n      \"suggested_fix\": \"Replace the line with `cright[-right.shape[0]:, -right.shape[1]:] = right` to restore the original functionality.\",\n      \"confidence\": 0.98\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 661,
+    "output_tokens": 740,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-96395350-6e20-42c8-a7f6-d2be365b441e",
+  "finish_reason": "stop",
+  "latency_ms": 1700
+}

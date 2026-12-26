@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The modified return annotation check incorrectly includes None, causing potential runtime errors when calling .to(None).\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/units/decorators.py\",\n      \"start_line\": 222,\n      \"end_line\": 224,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect return annotation condition\",\n      \"description\": \"The new condition only checks for `inspect.Signature.empty` and omits the `None` case, so when the function's return annotation is `None` the code attempts `return_.to(None)`, which will raise an exception.\",\n      \"suggested_fix\": \"Change the condition to `if wrapped_signature.return_annotation not in (inspect.Signature.empty, None):` or explicitly check for `None` before calling `.to`.\",\n      \"confidence\": 0.98\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 663,
+    "output_tokens": 678,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-e163324f-a321-4486-b074-c0e9ff7d7f55",
+  "finish_reason": "stop",
+  "latency_ms": 1602
+}

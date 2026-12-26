@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Replaced the standard `__getattribute__` fallback with an unconditional `AttributeError`, which breaks default python attribute lookup behavior for valid attributes or descriptors.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/coordinates/sky_coordinate.py\",\n      \"start_line\": 897,\n      \"end_line\": 901,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Unconditional AttributeError breaks standard attribute lookup\",\n      \"description\": \"By removing `return self.__getattribute__(attr)` and replacing it with a direct `AttributeError`, any attribute lookup that misses the custom frame checks will fail immediately, preventing normal python attribute access and inheritance.\",\n      \"suggested_fix\": \"Restore the `return self.__getattribute__(attr)` call so standard python attribute resolution can proceed.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 686,
+    "output_tokens": 236,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "_6wua5WqMo-g4t4Pqo3qsQg",
+  "finish_reason": "stop",
+  "latency_ms": 1404
+}

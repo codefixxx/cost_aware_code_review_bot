@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Logic error introduced by replacing the `operand.mask is None` check with `operand is None`, causing potential AttributeError when operand exists without a mask.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/nddata/mixins/ndarithmetic.py\",\n      \"start_line\": 525,\n      \"end_line\": 540,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect mask handling condition\",\n      \"description\": \"The original code handled the case where `operand.mask` is `None`. The new code replaces this with `operand is None`, which does not cover the scenario where `operand` exists but its mask is `None`. This leads to the `else` branch calling `handle_mask(self.mask, operand.mask, **kwds)` with `operand.mask` being `None`, potentially raising an AttributeError or producing incorrect mask results.\",\n      \"suggested_fix\": \"Restore the original condition `elif operand.mask is None:` (or add it back) and, if needed, handle `operand is None` as a separate case before accessing `operand.mask`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 712,
+    "output_tokens": 887,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-a23358d7-4b21-4315-8ecb-27a2992bb69b",
+  "finish_reason": "stop",
+  "latency_ms": 1984
+}

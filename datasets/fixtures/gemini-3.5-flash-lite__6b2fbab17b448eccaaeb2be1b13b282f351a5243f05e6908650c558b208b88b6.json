@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes the end-of-string anchor from a regular expression and adds string unquoting for FITS card values, which may alter how trailing content and double single-quotes are parsed.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 818,
+    "output_tokens": 72,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "Gq0ua5HvJvGK4t4P3K300AM",
+  "finish_reason": "stop",
+  "latency_ms": 2809
+}

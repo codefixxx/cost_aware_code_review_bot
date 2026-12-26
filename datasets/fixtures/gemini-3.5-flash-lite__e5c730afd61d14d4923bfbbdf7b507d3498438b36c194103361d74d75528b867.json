@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR changes the fallback value for sliced-out world coordinates in `world_to_pixel_values` from computed WCS values to a hardcoded `1.`.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/wcs/wcsapi/wrappers/sliced_wcs.py\",\n      \"start_line\": 254,\n      \"end_line\": 254,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Hardcoded coordinate value breaks non-trivial WCS slicing transformations\",\n      \"description\": \"Replacing dynamically evaluated sliced-out world coordinates with a hardcoded `1.` can cause incorrect coordinate transformations when the WCS expects specific reference values (e.g., 0 or projection reference values) for dropped dimensions.\",\n      \"suggested_fix\": \"Restore the original computation of sliced_out_world_coords using `self._pixel_to_world_values_all`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 819,
+    "output_tokens": 269,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "-Kwua_K7L4O5694P3M2zsQQ",
+  "finish_reason": "stop",
+  "latency_ms": 4182
+}

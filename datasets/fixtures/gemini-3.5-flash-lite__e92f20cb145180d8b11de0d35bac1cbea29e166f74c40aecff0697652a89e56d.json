@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Review of astropy/utils/misc.py shows only formatting changes and the removal of datadescriptors from InheritDocstrings.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 841,
+    "output_tokens": 60,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "Ja0ua9W0Dc7f694PyYnc4Qg",
+  "finish_reason": "stop",
+  "latency_ms": 1153
+}

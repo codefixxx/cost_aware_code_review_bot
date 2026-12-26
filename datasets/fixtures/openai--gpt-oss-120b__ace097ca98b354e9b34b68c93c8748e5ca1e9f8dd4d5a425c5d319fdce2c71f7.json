@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Equality methods altered to return False or raise exceptions, breaking Python equality protocol and causing potential runtime errors.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/units/core.py\",\n      \"start_line\": 732,\n      \"end_line\": 732,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect fallback in Unit __eq__\",\n      \"description\": \"Returning False on conversion failure prevents Python from trying the reflected __eq__ of the other object, violating the equality contract and can lead to asymmetric comparisons.\",\n      \"suggested_fix\": \"Replace `return False` with `return NotImplemented` to allow the other operand a chance to handle equality.\",\n      \"confidence\": 0.96\n    },\n    {\n      \"file_path\": \"astropy/units/core.py\",\n      \"start_line\": 1712,\n      \"end_line\": 1714,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Uncaught exception in UnrecognizedUnit __eq__\",\n      \"description\": \"Directly calling `Unit(other, parse_strict='silent')` without handling conversion errors can raise ValueError, UnitsError, or TypeError, causing equality checks to crash instead of returning NotImplemented.\",\n      \"suggested_fix\": \"Wrap the conversion in a try/except block catching (ValueError, UnitsError, TypeError) and return NotImplemented on failure, mirroring the original behavior.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 784,
+    "output_tokens": 765,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-5530478d-76a2-48a7-84ca-93f58d05ffcf",
+  "finish_reason": "stop",
+  "latency_ms": 1918
+}

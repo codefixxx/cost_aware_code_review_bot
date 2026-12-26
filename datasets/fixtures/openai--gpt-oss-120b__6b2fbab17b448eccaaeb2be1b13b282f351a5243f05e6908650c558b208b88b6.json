@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Potential parsing and data integrity issues introduced by regex change and premature quote replacement.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/io/fits/card.py\",\n      \"start_line\": 66,\n      \"end_line\": 66,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removed end-of-string anchor from _strg_comment_RE\",\n      \"description\": \"The regex no longer enforces matching to the end of the string, allowing extra characters after a comment to be silently accepted and potentially corrupting FITS card parsing.\",\n      \"suggested_fix\": \"Retain the `$` anchor (e.g., `re.compile(f\\\"({_strg})? *{_comm_field}?$\\\")`) unless a specific need for partial matches is documented.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"file_path\": \"astropy/io/fits/card.py\",\n      \"start_line\": 860,\n      \"end_line\": 860,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Premature replacement of double single quotes in string values\",\n      \"description\": \"Replacing \\\"''\\\" with \\\"'\\\" during value stripping may alter legitimate escaped quotes in FITS string fields, leading to data corruption.\",\n      \"suggested_fix\": \"Remove the `.replace(\\\"''\\\", \\\"'\\\")` transformation here and handle quote unescaping at a later, appropriate stage.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 794,
+    "output_tokens": 674,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-df18e551-6645-478b-864e-71d121285c8e",
+  "finish_reason": "stop",
+  "latency_ms": 1697
+}

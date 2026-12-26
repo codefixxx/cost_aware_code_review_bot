@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"A conditional check in NDArithmeticMixin._arithmetic_mask was modified from checking `operand.mask is None` to `operand is None`, which could cause an AttributeError if `operand` is an object without a `mask` attribute.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/nddata/mixins/ndarithmetic.py\",\n      \"start_line\": 523,\n      \"end_line\": 525,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Potential AttributeError when accessing mask of operand\",\n      \"description\": \"Changing the condition from `elif operand.mask is None:` to `elif operand is None:` means that if `operand` is not None but does not have a `mask` attribute, subsequent operations or assumptions might fail or the logic will fall through to `handle_mask(self.mask, operand.mask, **kwds)` where `operand.mask` will raise an AttributeError.\",\n      \"suggested_fix\": \"Change the condition back to `elif operand.mask is None:` to safely check if the operand's mask is None.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 728,
+    "output_tokens": 304,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "IK0ua8WnHMGlg8UP0ZWWgAM",
+  "finish_reason": "stop",
+  "latency_ms": 1776
+}

@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes `None` from the allowed return annotations check, causing a `TypeError` if a function's return type is explicitly annotated as `None` and returns a Quantity.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/units/decorators.py\",\n      \"start_line\": 223,\n      \"end_line\": 224,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Failure when return annotation is None\",\n      \"description\": \"Removing `None` from the check means that if a function's return annotation is `None`, the code will attempt to call `.to(None)` on the returned Quantity, raising an AttributeError or TypeError.\",\n      \"suggested_fix\": \"Restore `None` to the exclusion tuple: `if wrapped_signature.return_annotation not in (inspect.Signature.empty, None):`\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 670,
+    "output_tokens": 255,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "Ka0ua7XpFu2q694Pi4vbkA4",
+  "finish_reason": "stop",
+  "latency_ms": 2442
+}

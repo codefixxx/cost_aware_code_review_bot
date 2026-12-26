@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The new float formatting logic does not correctly handle special float values like NaN or Infinity, potentially producing invalid FITS card strings.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/io/fits/card.py\",\n      \"start_line\": 1305,\n      \"end_line\": 1325,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Improper handling of NaN/Infinity in _format_float\",\n      \"description\": \"The function formats any float using f\\\"{value:.16G}\\\" and then forces a decimal point when neither '.' nor 'E' are present. For special values like NaN or Infinity, the formatted string is 'nan' or 'inf', which then becomes 'nan.0'/'inf.0', producing invalid FITS card values and possible downstream errors.\",\n      \"suggested_fix\": \"Add explicit handling for math.isnan(value) and math.isinf(value) to return appropriate FITS representations (e.g., 'NaN' or a defined placeholder) before applying the normal formatting logic.\",\n      \"confidence\": 0.96\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 923,
+    "output_tokens": 989,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-08875a62-7888-4d3a-b982-d8acf6f3b775",
+  "finish_reason": "stop",
+  "latency_ms": 2249
+}

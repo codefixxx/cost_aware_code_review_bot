@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Logic regression: removal of \\\"Q\\\" column format handling may cause missing diff detection.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"astropy/io/fits/diff.py\",\n      \"start_line\": 1450,\n      \"end_line\": 1450,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing handling for \\\"Q\\\" column format\",\n      \"description\": \"The conditional was changed from `elif \\\"P\\\" in col.format or \\\"Q\\\" in col.format:` to only check for \\\"P\\\", so columns with format \\\"Q\\\" will no longer have diffs computed, potentially leading to incorrect FITS diff results.\",\n      \"suggested_fix\": \"Restore the original condition or explicitly handle \\\"Q\\\" formats, e.g., `elif \\\"P\\\" in col.format or \\\"Q\\\" in col.format:`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 644,
+    "output_tokens": 623,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-70f085ce-0406-4d05-9c71-f5e7d156f989",
+  "finish_reason": "stop",
+  "latency_ms": 1583
+}
